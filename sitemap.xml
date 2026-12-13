@@ -1,15 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://cyphermonkeylabs.com/</loc>
-    <lastmod>2026-10-15</lastmod>
-  </url>
-  <url>
-    <loc>https://cyphermonkeylabs.com/privacy.html</loc>
-    <lastmod>2026-10-15</lastmod>
-  </url>
-  <url>
-    <loc>https://cyphermonkeylabs.com/nav-preview.html</loc>
-    <lastmod>2026-10-15</lastmod>
-  </url>
+  <url><loc>https://cyphermonkeylabs.com/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/uc/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/amazon-connect/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/microsoft-voice-cc/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/webex/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/five9/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/genesys-cloud/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/nice-cxone/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/sip-universe/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/ai-lab/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/ba-lab/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/sutra-nexus/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/zoom-talkdesk-avaya/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/cpaas/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/python-lab/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/labs/gemini-gems/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/ecosystem/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/open-source/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/community/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/about/</loc><lastmod>2026-12-13</lastmod></url>
+  <url><loc>https://cyphermonkeylabs.com/privacy.html</loc><lastmod>2026-12-13</lastmod></url>
 </urlset>

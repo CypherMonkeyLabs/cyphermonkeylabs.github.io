@@ -363,7 +363,7 @@ html[data-rail="button"] .cm-rail-launch {
   color: inherit;
 }
 
-.cm-rail-drawer::backdrop { background: rgb(8 8 24 / 45%); }
+.cm-rail-drawer::backdrop { background: color-mix(in srgb, var(--ink) 12%, transparent); }
 
 .cm-rail-drawer .cm-rail {
   position: relative;
@@ -572,7 +572,7 @@ html:has(dialog[open]) .cm-dock {
   box-shadow: var(--shadow);
 }
 
-.cm-dialog::backdrop { background: rgba(30, 27, 58, 0.35); }
+.cm-dialog::backdrop { background: color-mix(in srgb, var(--ink) 12%, transparent); }
 
 .cm-sheet {
   position: fixed;

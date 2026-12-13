@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-theme="meadow" data-motion="full">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Labs · CypherMonkey Labs</title>
+<meta name="description" content="Filter free community labs by domain, level, and time.">
+<link rel="canonical" href="https://cyphermonkeylabs.com/labs/">
+<meta name="theme-color" id="theme-color" content="#FFFDF7">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="cml-contact-mode" content="worker">
+<meta name="cml-contact-endpoint" content="https://contact.cyphermonkeylabs.com">
+<meta name="cml-turnstile-sitekey" content="0x4AAAAAAFX-0D95hXYzwVx-">
+<meta property="og:title" content="Labs · CypherMonkey Labs">
+<meta property="og:description" content="Filter free community labs by domain, level, and time.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cyphermonkeylabs.com/labs/">
+<meta property="og:image" content="https://cyphermonkeylabs.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Labs · CypherMonkey Labs">
+<meta name="twitter:description" content="Filter free community labs by domain, level, and time.">
+<meta name="twitter:image" content="https://cyphermonkeylabs.com/og.png">
+
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/shell.css">
+<link rel="stylesheet" href="/assets/css/pages.css">
+<script src="/assets/js/boot.js"></script>
+
+</head>
+<body data-page="labs">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar">
+  <a class="logo" href="/"><span class="logo-mark" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24"><circle class="swatch swatch-lemon" cx="12" cy="12" r="10"></circle><path d="M8 14c1.2 1.4 6.8 1.4 8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+  </span>CypherMonkey Labs</a>
+  <nav class="topnav" aria-label="Primary"><a href="/labs/" aria-current="page">Labs</a><a href="/ecosystem/">Ecosystem</a><a href="/open-source/">Open Source</a><a href="/community/">Community</a></nav>
+  <div class="top-actions">
+    <button type="button" class="icon-btn" data-cmd="palette" aria-keyshortcuts="Meta+K Control+K">Search <kbd class="kbd-desktop">⌘K</kbd></button>
+    <button type="button" class="icon-btn" data-cmd="dock" aria-pressed="true" aria-keyshortcuts=".">Dock</button>
+  </div>
+</header>
+<div class="frame">
+  <main id="main" class="page-main" tabindex="-1" data-pagefind-body>
+    <header class="prose">
+      <p class="eyebrow">Labs</p>
+      <h1>Lab hub</h1>
+      <p>Fifteen free labs and one gallery. Filter by domain, level, or time. The address updates so you can share the view.</p>
+      <p id="lab-count">15 labs</p>
+    </header>
+    <form id="lab-filters" class="filter-bar" action="/labs/" method="get">
+      <label>Domain <select name="domain"><option value="">Any</option><option value="unified-comms">unified-comms</option><option value="contact-center">contact-center</option><option value="protocols">protocols</option><option value="ai">ai</option><option value="tools">tools</option><option value="texts">texts</option></select></label>
+      <label>Level <select name="level"><option value="">Any</option><option value="starter">starter</option><option value="explorer">explorer</option><option value="navigator">navigator</option></select></label>
+      <label>Time <select name="time"><option value="">Any</option><option value="short">short</option><option value="medium">medium</option><option value="long">long</option></select></label>
+      <button class="btn" type="submit">Apply</button>
+    </form>
+    <div class="bento" id="lab-grid"><article class="card" data-domain="unified-comms" data-level="navigator" data-time="medium" data-track="voice">
+    <svg class="emblem swatch-blush" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M8 4h2.2c.4 0 .7.3.8.7l.6 2.4a1 1 0 0 1-.5 1.1L9.6 9.8a10 10 0 0 0 4.6 4.6l1.6-1.5a1 1 0 0 1 1.1-.2l2.4.8c.4.1.7.5.7.9V17a2 2 0 0 1-2 2A13 13 0 0 1 5 8a2 2 0 0 1 2-2z"/></svg>
+    <h3><a href="/labs/uc/">Unified Communications Lab</a></h3>
+    <p>See how phones, meetings, and teams share one campus.</p>
+    <p class="meta"><span>navigator</span><span>3 hours</span><span>voice</span></p>
+  </article><article class="card" data-domain="contact-center" data-level="explorer" data-time="medium" data-track="contact-center">
+    <svg class="emblem swatch-peach" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M7 17h10a4 4 0 0 0 .4-8 5 5 0 0 0-9.6-1.5A3.5 3.5 0 0 0 7 17z"/><path d="M12 13v3M10.5 14.5h3"/></svg>
+    <h3><a href="/labs/amazon-connect/">Amazon Connect Lab</a></h3>
+    <p>Build a cloud contact center, one friendly mission at a time.</p>
+    <p class="meta"><span>explorer</span><span>2 hours</span><span>contact-center</span></p>
+  </article><article class="card" data-domain="unified-comms" data-level="explorer" data-time="medium" data-track="voice">
+    <svg class="emblem swatch-lemon" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v3.5A1.5 1.5 0 0 0 5.5 18H7v-5"/><path d="M20 13v3.5A1.5 1.5 0 0 1 18.5 18H17v-5"/></svg>
+    <h3><a href="/labs/microsoft-voice-cc/">Microsoft Voice &amp; Contact Center Lab</a></h3>
+    <p>Follow voice and contact-center ideas across Microsoft tools.</p>
+    <p class="meta"><span>explorer</span><span>2 hours</span><span>voice</span></p>
+  </article><article class="card" data-domain="unified-comms" data-level="navigator" data-time="medium" data-track="voice">
+    <svg class="emblem swatch-mint" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg>
+    <h3><a href="/labs/webex/">Webex Lab</a></h3>
+    <p>Walk Control Hub, calling, and contact center in Webex.</p>
+    <p class="meta"><span>navigator</span><span>3 hours</span><span>voice</span></p>
+  </article><article class="card" data-domain="contact-center" data-level="explorer" data-time="medium" data-track="contact-center">
+    <svg class="emblem swatch-sky" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v3.5A1.5 1.5 0 0 0 5.5 18H7v-5"/><path d="M20 13v3.5A1.5 1.5 0 0 1 18.5 18H17v-5"/></svg>
+    <h3><a href="/labs/five9/">Five9 Lab</a></h3>
+    <p>See how a Five9 contact center fits together.</p>
+    <p class="meta"><span>explorer</span><span>2 hours</span><span>contact-center</span></p>
+  </article><article class="card" data-domain="contact-center" data-level="explorer" data-time="medium" data-track="contact-center">
+    <svg class="emblem swatch-lilac" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 7c6 0 4 10 8 10"/></svg>
+    <h3><a href="/labs/genesys-cloud/">Genesys Cloud Lab</a></h3>
+    <p>Trace flows, queues, and routing in Genesys Cloud.</p>
+    <p class="meta"><span>explorer</span><span>2 hours</span><span>contact-center</span></p>
+  </article><article class="card" data-domain="contact-center" data-level="explorer" data-time="medium" data-track="contact-center">
+    <svg class="emblem swatch-blush" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M5 6h14v9H8l-3 3z"/></svg>
+    <h3><a href="/labs/nice-cxone/">NICE CXone Lab</a></h3>
+    <p>Explore routing, phone menus, and digital paths in CXone.</p>
+    <p class="meta"><span>explorer</span><span>2 hours</span><span>contact-center</span></p>
+  </article><article class="card featured" data-domain="protocols" data-level="starter" data-time="short" data-track="voice">
+    <svg class="emblem swatch-peach" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><circle cx="6" cy="12" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 12h8M16.2 8.2 8.6 11M16.2 15.8 8.6 13"/></svg>
+    <h3><a href="/labs/sip-universe/">SIP Universe</a></h3>
+    <p>Watch a phone call start its trip across the internet.</p>
+    <p class="meta"><span>starter</span><span>45 min</span><span>voice</span></p>
+  </article><article class="card" data-domain="ai" data-level="explorer" data-time="medium" data-track="ai">
+    <svg class="emblem swatch-lemon" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M12 3.2 13.2 8.4 18.5 9.6 13.2 10.8 12 16l-1.2-5.2L5.5 9.6l5.3-1.2z"/></svg>
+    <h3><a href="/labs/ai-lab/">AI Lab</a></h3>
+    <p>Try prompts, agents, and tools with the sources in view.</p>
+    <p class="meta"><span>explorer</span><span>2 hours</span><span>ai</span></p>
+  </article><article class="card" data-domain="tools" data-level="starter" data-time="short" data-track="analysis">
+    <svg class="emblem swatch-mint" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 7c6 0 4 10 8 10"/></svg>
+    <h3><a href="/labs/ba-lab/">BA Lab</a></h3>
+    <p>Practice business analysis: requirements, stories, and process maps.</p>
+    <p class="meta"><span>starter</span><span>90 min</span><span>analysis</span></p>
+  </article><article class="card" data-domain="texts" data-level="starter" data-time="short" data-track="languages">
+    <svg class="emblem swatch-sky" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 5.5V21"/></svg>
+    <h3><a href="/labs/sutra-nexus/">Sutra Nexus</a></h3>
+    <p>Ancient sutras as files, cards, PDFs, and HTML.</p>
+    <p class="meta"><span>starter</span><span>45 min</span><span>languages</span></p>
+  </article><article class="card" data-domain="contact-center" data-level="explorer" data-time="long" data-track="contact-center">
+    <svg class="emblem swatch-lilac" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v3.5A1.5 1.5 0 0 0 5.5 18H7v-5"/><path d="M20 13v3.5A1.5 1.5 0 0 1 18.5 18H17v-5"/></svg>
+    <h3><a href="/labs/zoom-talkdesk-avaya/">Zoom, Talkdesk and Avaya Lab</a></h3>
+    <p>Twelve tracks and 36 lessons on Zoom, Talkdesk, and Avaya.</p>
+    <p class="meta"><span>explorer</span><span>4 hours</span><span>contact-center</span></p>
+  </article><article class="card" data-domain="protocols" data-level="explorer" data-time="medium" data-track="voice">
+    <svg class="emblem swatch-blush" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h2"/></svg>
+    <h3><a href="/labs/cpaas/">CPaaS Lab</a></h3>
+    <p>Twelve tracks and 36 lessons on communications APIs.</p>
+    <p class="meta"><span>explorer</span><span>3 hours</span><span>voice</span></p>
+  </article><article class="card" data-domain="ai" data-level="starter" data-time="medium" data-track="ai">
+    <svg class="emblem swatch-peach" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M12 3.2 13.2 8.4 18.5 9.6 13.2 10.8 12 16l-1.2-5.2L5.5 9.6l5.3-1.2z"/></svg>
+    <h3><a href="/labs/python-lab/">Python Lab</a></h3>
+    <p>Learn Python in the browser, from print to projects.</p>
+    <p class="meta"><span>starter</span><span>3 hours</span><span>ai</span></p>
+  </article><article class="card" data-domain="ai" data-level="starter" data-time="short" data-track="ai">
+    <svg class="emblem swatch-lemon" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M7 4h10l3 5-8 11L4 9z"/><path d="M4 9h16M9 4l3 5 3-5"/></svg>
+    <h3><a href="/labs/gemini-gems/">Gemini Gems Gallery</a></h3>
+    <p>Read and copy free Gemini Gem desks, with sources left in view.</p>
+    <p class="meta"><span>starter</span><span>45 min</span><span>ai</span></p>
+  </article></div></main>
+  <aside class="dock" id="dock" aria-label="Utility dock" data-pagefind-ignore>
+    <div class="dock-tabs" role="tablist" aria-label="Dock">
+      <button type="button" role="tab" data-dock-tab="switcher" aria-selected="true">Labs</button>
+      <button type="button" role="tab" data-dock-tab="settings" aria-selected="false">Settings</button>
+      <button type="button" role="tab" data-dock-tab="keys" aria-selected="false">Keys</button>
+      <button type="button" role="tab" data-dock-tab="progress" aria-selected="false">Progress</button>
+      <button type="button" role="tab" data-dock-tab="map" aria-selected="false">Map</button>
+    </div>
+    <div class="dock-panel" data-dock-panel="switcher" role="tabpanel">
+      <h2>Quick lab switcher</h2>
+      <ul class="switcher"><li><a href="/labs/uc/">UC<span>navigator</span></a></li><li><a href="/labs/amazon-connect/">Connect<span>explorer</span></a></li><li><a href="/labs/microsoft-voice-cc/">Microsoft Voice<span>explorer</span></a></li><li><a href="/labs/webex/">Webex<span>navigator</span></a></li><li><a href="/labs/five9/">Five9<span>explorer</span></a></li><li><a href="/labs/genesys-cloud/">Genesys Cloud<span>explorer</span></a></li><li><a href="/labs/nice-cxone/">NICE CXone<span>explorer</span></a></li><li><a href="/labs/sip-universe/">SIP Universe<span>starter</span></a></li><li><a href="/labs/ai-lab/">AI Lab<span>explorer</span></a></li><li><a href="/labs/ba-lab/">BA<span>starter</span></a></li><li><a href="/labs/sutra-nexus/">Sutras<span>starter</span></a></li><li><a href="/labs/zoom-talkdesk-avaya/">Zoom TD Avaya<span>explorer</span></a></li><li><a href="/labs/cpaas/">CPaaS<span>explorer</span></a></li><li><a href="/labs/python-lab/">Python<span>starter</span></a></li><li><a href="/labs/gemini-gems/">Gems<span>starter</span></a></li></ul>
+    </div>
+    <div class="dock-panel" data-dock-panel="settings" role="tabpanel" hidden>
+      <h2>Settings</h2>
+      <div class="settings-grid">
+        <label>Theme <select id="set-theme"><option value="meadow">Rainbow Meadow</option><option value="cream">Warm Cream Studio</option><option value="mint">Mint Sky Lab</option><option value="peach">Peach Blossom</option></select></label>
+        <label>Text size <select id="set-text"><option value="sm">Small</option><option value="md" selected>Medium</option><option value="lg">Large</option><option value="xl">Extra large</option></select></label>
+        <label class="checkline"><input id="set-calm" type="checkbox"> Calm mode</label>
+        <label class="checkline"><input id="set-motion" type="checkbox"> Reduce motion</label>
+        <label class="checkline"><input id="set-sound" type="checkbox"> UI sounds</label>
+        <label class="checkline"><input id="set-narration" type="checkbox"> Narration</label>
+        <label>Voice <select id="set-voice"></select></label>
+        <label>Speed <input id="set-rate" type="range" min="0.6" max="1.4" step="0.1" value="1"></label>
+        <button type="button" class="btn" id="set-read">Read this page</button>
+        <p class="hint">Narration uses the browser speech API only when you press Read. Nothing speaks on its own.</p>
+      </div>
+    </div>
+    <div class="dock-panel" data-dock-panel="keys" role="tabpanel" hidden>
+      <h2>Shortcuts</h2>
+      <ul class="shortcut-list">
+        <li><kbd>⌘K</kbd> Search</li>
+        <li><kbd>/</kbd> Search</li>
+        <li><kbd>.</kbd> Dock</li>
+        <li><kbd>g</kbd> then <kbd>l</kbd> Labs</li>
+        <li><kbd>g</kbd> then <kbd>e</kbd> Ecosystem</li>
+        <li><kbd>g</kbd> then <kbd>o</kbd> Open Source</li>
+        <li><kbd>t</kbd> Next theme</li>
+        <li><kbd>m</kbd> Motion</li>
+        <li><kbd>?</kbd> This list</li>
+      </ul>
+      <button type="button" class="btn-quiet" data-shortcuts>Open shortcut dialog</button>
+    </div>
+    <div class="dock-panel" data-dock-panel="progress" role="tabpanel" hidden>
+      <h2>Progress and bookmarks</h2>
+      <p class="hint">Stored in this browser under cml.studio.</p>
+      <div id="progress-box"></div>
+    </div>
+    <div class="dock-panel" data-dock-panel="map" role="tabpanel" hidden>
+      <h2>Ecosystem mini-map</h2>
+      <ul class="mini-list">
+        <li><a href="/labs/?domain=protocols">Voice</a></li>
+        <li><a href="/labs/?domain=unified-comms">UC</a></li>
+        <li><a href="/labs/?domain=contact-center">Contact center</a></li>
+        <li><a href="/labs/?domain=ai">AI</a></li>
+        <li><a href="/ecosystem/">Full map</a></li>
+      </ul>
+    </div>
+  </aside>
+</div>
+<nav class="tabbar" aria-label="Mobile"><a href="/">Home</a><a href="/labs/" aria-current="page">Labs</a><a href="/ecosystem/">Ecosystem</a><a href="/open-source/">Open Source</a><a href="/community/">Community</a></nav>
+<button type="button" class="dock-backdrop" data-dock-backdrop aria-label="Close dock"></button>
+<div id="palette" class="palette" hidden>
+  <div class="palette-dialog" role="dialog" aria-modal="true" aria-labelledby="palette-title">
+    <h2 id="palette-title">Search</h2>
+    <input id="palette-input" type="search" placeholder="Labs, pages, and notes" aria-label="Search" autocomplete="off">
+    <ul id="palette-list" class="palette-list" role="listbox"></ul>
+  </div>
+</div>
+<div id="shortcuts" class="shortcuts" hidden>
+  <div class="shortcuts-card" role="dialog" aria-modal="true" aria-labelledby="shortcut-title">
+    <h2 id="shortcut-title">Keyboard shortcuts</h2>
+    <ul class="shortcut-list">
+      <li><kbd>⌘K</kbd> or <kbd>/</kbd> open search</li>
+      <li><kbd>.</kbd> toggle the dock</li>
+      <li><kbd>g</kbd> then <kbd>l</kbd>, <kbd>e</kbd>, or <kbd>o</kbd> jump to Labs, Ecosystem, or Open Source</li>
+      <li><kbd>t</kbd> cycle the light theme</li>
+      <li><kbd>m</kbd> reduce or restore motion</li>
+      <li><kbd>?</kbd> show this dialog</li>
+      <li><kbd>Esc</kbd> close</li>
+    </ul>
+    <button type="button" class="btn" data-close>Close</button>
+  </div>
+</div>
+<footer class="site-footer" data-pagefind-ignore>
+  <div class="footer-links">
+    <a href="/labs/">Labs</a>
+    <a href="/ecosystem/">Ecosystem</a>
+    <a href="/open-source/">Open Source</a>
+    <a href="/community/">Bring a lab to your community</a>
+    <a href="/about/">About</a>
+    <a href="/privacy.html">Privacy</a>
+    <a class="linktree" href="https://linktr.ee/CypherMonkey">Community links</a>
+    <a href="https://github.com/CypherMonkeyLabs">GitHub</a>
+  </div>
+  <p>Free, open-source labs and tools for the community. Always free. No fees, no services, no sales.</p>
+  <p>CypherMonkey Labs is a free, independent learning project. It is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names belong to their owners and are used so a learner can tell the labs apart.</p>
+  <p><strong>Not just fun, also good work.</strong> Code is MIT. Learning content is <a href="/privacy.html#licenses">CC BY-NC-SA 4.0</a>.</p>
+</footer>
+<script type="application/json" id="lab-index">[{"id":"uc","title":"Unified Communications Lab","href":"/labs/uc/","track":"voice"},{"id":"amazon-connect","title":"Amazon Connect Lab","href":"/labs/amazon-connect/","track":"contact-center"},{"id":"microsoft-voice-cc","title":"Microsoft Voice & Contact Center Lab","href":"/labs/microsoft-voice-cc/","track":"voice"},{"id":"webex","title":"Webex Lab","href":"/labs/webex/","track":"voice"},{"id":"five9","title":"Five9 Lab","href":"/labs/five9/","track":"contact-center"},{"id":"genesys-cloud","title":"Genesys Cloud Lab","href":"/labs/genesys-cloud/","track":"contact-center"},{"id":"nice-cxone","title":"NICE CXone Lab","href":"/labs/nice-cxone/","track":"contact-center"},{"id":"sip-universe","title":"SIP Universe","href":"/labs/sip-universe/","track":"voice"},{"id":"ai-lab","title":"AI Lab","href":"/labs/ai-lab/","track":"ai"},{"id":"ba-lab","title":"BA Lab","href":"/labs/ba-lab/","track":"analysis"},{"id":"sutra-nexus","title":"Sutra Nexus","href":"/labs/sutra-nexus/","track":"languages"},{"id":"zoom-talkdesk-avaya","title":"Zoom, Talkdesk and Avaya Lab","href":"/labs/zoom-talkdesk-avaya/","track":"contact-center"},{"id":"cpaas","title":"CPaaS Lab","href":"/labs/cpaas/","track":"voice"},{"id":"python-lab","title":"Python Lab","href":"/labs/python-lab/","track":"ai"},{"id":"gemini-gems","title":"Gemini Gems Gallery","href":"/labs/gemini-gems/","track":"ai"}]</script>
+<script type="module" src="/assets/js/shell.js"></script>
+
+</body>
+</html>

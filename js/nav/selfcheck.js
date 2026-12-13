@@ -57,10 +57,10 @@ function themeBlocks(css) {
       const hit = line.match(/(--[\w-]+)\s*:\s*(#[0-9A-Fa-f]{6})/);
       if (hit) vars[hit[1]] = hit[2].toUpperCase();
     }
-    const selector = match[1].trim().replace(/\s+/g, " ");
-    if (selector === ":root, html[data-theme=\"dawn\"]") blocks.dawn = vars;
-    if (selector === "html[data-theme=\"starlight\"]") blocks.starlight = vars;
-    if (selector === "html[data-theme=\"contrast\"]") blocks.contrast = vars;
+    const selector = match[1].replace(/\/\*[\s\S]*?\*\//g, " ").trim().replace(/\s+/g, " ");
+    if (selector.includes("data-theme=\"dawn\"")) blocks.dawn = vars;
+    if (selector.includes("data-theme=\"starlight\"")) blocks.starlight = vars;
+    if (selector.includes("data-theme=\"contrast\"")) blocks.contrast = vars;
     match = re.exec(css);
   }
   return blocks;
@@ -182,10 +182,10 @@ test("starter labs keep https GitHub repos and map coming to coming-soon", () =>
 });
 
 test("token pairs used for text clear WCAG AA", () => {
-  const css = readFileSync(join(root, "css/tokens.css"), "utf8");
+  const css = readFileSync(join(root, "assets/css/tokens.css"), "utf8");
   const themes = themeBlocks(css);
-  assert.equal(themes.dawn["--bg"], "#FBF7FF");
-  assert.equal(themes.starlight["--bg"], "#0F1030");
+  assert.equal(themes.dawn["--bg"], "#FFFDF7");
+  assert.equal(themes.starlight["--bg"], "#FFFDF7");
   assert.equal(themes.contrast["--focus"], "#000000");
   assert.equal(themes.contrast["--focus-halo"], "#FFFF00");
   const pairs = [

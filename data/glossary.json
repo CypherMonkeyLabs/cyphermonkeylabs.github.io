@@ -1,0 +1,1374 @@
+{
+  "terms": [
+    {
+      "term": "SIP",
+      "full": "Session Initiation Protocol",
+      "summary": "The IETF standard that starts, changes, and ends interactive sessions such as phone calls.",
+      "labs": [
+        "sip-universe",
+        "cpaas"
+      ]
+    },
+    {
+      "term": "SDP",
+      "full": "Session Description Protocol",
+      "summary": "The document inside a SIP message that names codecs, ports, and media addresses.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "RTP",
+      "full": "Real-time Transport Protocol",
+      "summary": "Carries the voice or video packets once SIP has agreed how the call will flow.",
+      "labs": [
+        "sip-universe",
+        "cpaas"
+      ]
+    },
+    {
+      "term": "RTCP",
+      "full": "RTP Control Protocol",
+      "summary": "Sends quality reports, such as loss and jitter, beside an RTP media stream.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "SRTP",
+      "full": "Secure Real-time Transport Protocol",
+      "summary": "Encrypts the media packets so a call recording on the wire stays private.",
+      "labs": [
+        "sip-universe",
+        "webex"
+      ]
+    },
+    {
+      "term": "INVITE",
+      "full": "SIP INVITE",
+      "summary": "The request that asks another party to join a dialog, usually a new call.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "ACK",
+      "full": "SIP ACK",
+      "summary": "Confirms that the caller received a final response to the INVITE.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "BYE",
+      "full": "SIP BYE",
+      "summary": "Ends a dialog that is already up.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "CANCEL",
+      "full": "SIP CANCEL",
+      "summary": "Stops an INVITE that has not received a final answer yet.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "REGISTER",
+      "full": "SIP REGISTER",
+      "summary": "Tells a registrar where a user agent can be reached.",
+      "labs": [
+        "sip-universe",
+        "uc"
+      ]
+    },
+    {
+      "term": "OPTIONS",
+      "full": "SIP OPTIONS",
+      "summary": "Asks what methods and extensions a far end supports.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "PRACK",
+      "full": "Provisional Reliable Acknowledgement",
+      "summary": "Acknowledges a reliable provisional response such as 183.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "UPDATE",
+      "full": "SIP UPDATE",
+      "summary": "Changes session parameters before the call is fully answered.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "REFER",
+      "full": "SIP REFER",
+      "summary": "Asks the far end to start a new request, often a transfer.",
+      "labs": [
+        "sip-universe",
+        "uc"
+      ]
+    },
+    {
+      "term": "NOTIFY",
+      "full": "SIP NOTIFY",
+      "summary": "Delivers an event, such as a transfer result or a message-waiting change.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "SUBSCRIBE",
+      "full": "SIP SUBSCRIBE",
+      "summary": "Asks to receive events, such as presence or dialog state.",
+      "labs": [
+        "sip-universe",
+        "uc"
+      ]
+    },
+    {
+      "term": "100 Trying",
+      "full": "100 Trying",
+      "summary": "A provisional response that means the next hop is working on the INVITE.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "180 Ringing",
+      "full": "180 Ringing",
+      "summary": "The far end is alerting a person or a queue.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "183 Session Progress",
+      "full": "183 Session Progress",
+      "summary": "Early media or more detail before a final answer.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "200 OK",
+      "full": "200 OK",
+      "summary": "A final success response. For INVITE, the call is answered.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "486 Busy Here",
+      "full": "486 Busy Here",
+      "summary": "The user agent is busy and will not take the call.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "SIP URI",
+      "full": "SIP URI",
+      "summary": "An address such as sip:ada@example.com that names a reachable party.",
+      "labs": [
+        "sip-universe",
+        "cpaas"
+      ]
+    },
+    {
+      "term": "AOR",
+      "full": "Address of Record",
+      "summary": "The public SIP address that a registrar binds to one or more contacts.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "B2BUA",
+      "full": "Back-to-Back User Agent",
+      "summary": "A server that sits in the middle of a call and keeps two dialogs.",
+      "labs": [
+        "sip-universe",
+        "uc"
+      ]
+    },
+    {
+      "term": "Registrar",
+      "full": "SIP registrar",
+      "summary": "The server that stores the binding between an address of record and a device.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Dialog",
+      "full": "SIP dialog",
+      "summary": "The lasting relationship between two user agents for one call.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Transaction",
+      "full": "SIP transaction",
+      "summary": "One request and its responses, which may be shorter than a whole dialog.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Call-ID",
+      "full": "Call-ID header",
+      "summary": "The identifier that groups messages belonging to the same dialog.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Via",
+      "full": "Via header",
+      "summary": "Lists the hops a request has taken so the response can walk back.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Record-Route",
+      "full": "Record-Route header",
+      "summary": "Asks future in-dialog requests to keep passing through a proxy.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Contact header",
+      "full": "Contact header",
+      "summary": "Names the device URI that should receive later requests.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "CSeq",
+      "full": "Command sequence",
+      "summary": "A number and method that orders SIP requests inside a dialog.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Max-Forwards",
+      "full": "Max-Forwards",
+      "summary": "A hop counter that stops a request from looping forever.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "DTMF",
+      "full": "Dual-tone multi-frequency",
+      "summary": "The tones a keypad sends, often carried as telephone events.",
+      "labs": [
+        "sip-universe",
+        "cpaas"
+      ]
+    },
+    {
+      "term": "SIP trunk",
+      "full": "SIP trunk",
+      "summary": "An IP path that carries many calls between a network and a provider.",
+      "labs": [
+        "sip-universe",
+        "uc",
+        "webex"
+      ]
+    },
+    {
+      "term": "SBC",
+      "full": "Session Border Controller",
+      "summary": "A edge device that secures, translates, and counts SIP sessions.",
+      "labs": [
+        "sip-universe",
+        "uc"
+      ]
+    },
+    {
+      "term": "NAT",
+      "full": "Network address translation",
+      "summary": "Rewrites IP addresses. SIP often needs help so media can return.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "ICE",
+      "full": "Interactive Connectivity Establishment",
+      "summary": "Finds a working media path through NATs by testing candidate pairs.",
+      "labs": [
+        "sip-universe",
+        "webex"
+      ]
+    },
+    {
+      "term": "STUN",
+      "full": "Session Traversal Utilities for NAT",
+      "summary": "Lets a client learn its public address so media can be negotiated.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "TURN",
+      "full": "Traversal Using Relays around NAT",
+      "summary": "Relays media when a direct path cannot be found.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "TLS",
+      "full": "Transport Layer Security",
+      "summary": "Encrypts SIP signaling when the hop is configured to use it.",
+      "labs": [
+        "sip-universe",
+        "webex"
+      ]
+    },
+    {
+      "term": "Digest auth",
+      "full": "Digest authentication",
+      "summary": "A challenge and response so a registrar can check a user without a clear password on the wire.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Early media",
+      "full": "Early media",
+      "summary": "Audio or tones that play before the call is answered, often with 183.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Forking",
+      "full": "SIP forking",
+      "summary": "Sending one INVITE to several contacts at once.",
+      "labs": [
+        "sip-universe",
+        "uc"
+      ]
+    },
+    {
+      "term": "Re-INVITE",
+      "full": "Re-INVITE",
+      "summary": "A new INVITE inside a dialog, used for hold, resume, or a codec change.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "PSTN",
+      "full": "Public switched telephone network",
+      "summary": "The traditional phone network that SIP trunks often reach.",
+      "labs": [
+        "sip-universe",
+        "uc"
+      ]
+    },
+    {
+      "term": "E.164",
+      "full": "E.164",
+      "summary": "The international plan for public phone numbers.",
+      "labs": [
+        "sip-universe",
+        "cpaas"
+      ]
+    },
+    {
+      "term": "Codec",
+      "full": "Codec",
+      "summary": "The recipe that turns sound into packets, such as G.711 or Opus.",
+      "labs": [
+        "sip-universe",
+        "webex"
+      ]
+    },
+    {
+      "term": "G.711",
+      "full": "G.711",
+      "summary": "A common uncompressed voice codec used on IP and traditional networks.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "Opus",
+      "full": "Opus",
+      "summary": "A flexible voice and audio codec often used by browsers and meeting apps.",
+      "labs": [
+        "sip-universe",
+        "webex"
+      ]
+    },
+    {
+      "term": "Jitter",
+      "full": "Jitter",
+      "summary": "Variation in packet arrival time. Buffers smooth it so audio does not stutter.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "MOS",
+      "full": "Mean opinion score",
+      "summary": "A way to describe how good a call sounded. Labs cite the method, not invented scores.",
+      "labs": [
+        "sip-universe"
+      ]
+    },
+    {
+      "term": "QoS",
+      "full": "Quality of service",
+      "summary": "Marking and queuing that give voice packets a better chance on a busy network.",
+      "labs": [
+        "sip-universe",
+        "uc"
+      ]
+    },
+    {
+      "term": "DID",
+      "full": "Direct inward dial",
+      "summary": "A public number that rings a specific person, queue, or menu.",
+      "labs": [
+        "uc",
+        "amazon-connect"
+      ]
+    },
+    {
+      "term": "ANI",
+      "full": "Automatic number identification",
+      "summary": "The calling number presented with a call.",
+      "labs": [
+        "uc",
+        "amazon-connect"
+      ]
+    },
+    {
+      "term": "DNIS",
+      "full": "Dialed number identification",
+      "summary": "The number the caller dialed, used to pick a menu or queue.",
+      "labs": [
+        "amazon-connect",
+        "five9"
+      ]
+    },
+    {
+      "term": "WebRTC",
+      "full": "Web Real-Time Communication",
+      "summary": "Browser APIs for media and data, often signaled with SIP or a vendor protocol.",
+      "labs": [
+        "cpaas",
+        "webex"
+      ]
+    },
+    {
+      "term": "Auto attendant",
+      "full": "Auto attendant",
+      "summary": "A menu that greets callers and routes them by key or speech.",
+      "labs": [
+        "uc",
+        "webex",
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "Hunt group",
+      "full": "Hunt group",
+      "summary": "A set of extensions that ring together or in turn.",
+      "labs": [
+        "uc",
+        "webex"
+      ]
+    },
+    {
+      "term": "Call park",
+      "full": "Call park",
+      "summary": "Places a live call on hold so another phone can pick it up.",
+      "labs": [
+        "uc",
+        "webex"
+      ]
+    },
+    {
+      "term": "Dial plan",
+      "full": "Dial plan",
+      "summary": "The rules that turn what a person dials into a route.",
+      "labs": [
+        "uc",
+        "webex",
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "Presence",
+      "full": "Presence",
+      "summary": "A status, such as available or in a meeting, shared across a UC system.",
+      "labs": [
+        "uc",
+        "webex"
+      ]
+    },
+    {
+      "term": "Voicemail",
+      "full": "Voicemail",
+      "summary": "A recorded message left when a person or queue does not answer.",
+      "labs": [
+        "uc",
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "Softphone",
+      "full": "Softphone",
+      "summary": "A phone app that registers and places calls from a computer.",
+      "labs": [
+        "uc",
+        "webex",
+        "zoom-talkdesk-avaya"
+      ]
+    },
+    {
+      "term": "Extension",
+      "full": "Extension",
+      "summary": "A short internal number that reaches a person, place, or group.",
+      "labs": [
+        "uc",
+        "webex"
+      ]
+    },
+    {
+      "term": "Normalization",
+      "full": "Number normalization",
+      "summary": "Rewriting a dialed number into a consistent form before routing.",
+      "labs": [
+        "uc",
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "Shared line",
+      "full": "Shared line",
+      "summary": "One directory number that appears on more than one phone.",
+      "labs": [
+        "uc",
+        "webex"
+      ]
+    },
+    {
+      "term": "Single number reach",
+      "full": "Single number reach",
+      "summary": "Rings several devices when one public number is called.",
+      "labs": [
+        "uc",
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "ACD",
+      "full": "Automatic call distribution",
+      "summary": "The logic that offers queued contacts to agents.",
+      "labs": [
+        "amazon-connect",
+        "five9",
+        "genesys-cloud",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "IVR",
+      "full": "Interactive voice response",
+      "summary": "Phone menus and prompts that collect input before an agent is involved.",
+      "labs": [
+        "amazon-connect",
+        "five9",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "CCaaS",
+      "full": "Contact center as a cloud platform",
+      "summary": "A contact center whose routing, menus, and desks are reached over the internet.",
+      "labs": [
+        "amazon-connect",
+        "genesys-cloud",
+        "five9",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "Queue",
+      "full": "Queue",
+      "summary": "The waiting line a contact sits in until an agent or a callback is ready.",
+      "labs": [
+        "amazon-connect",
+        "five9",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Skill",
+      "full": "Skill",
+      "summary": "A label for what an agent can handle, used by skills-based routing.",
+      "labs": [
+        "five9",
+        "genesys-cloud",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "Skills-based routing",
+      "full": "Skills-based routing",
+      "summary": "Choosing an agent because of skills, not only because they have waited longest.",
+      "labs": [
+        "five9",
+        "genesys-cloud",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "Longest idle",
+      "full": "Longest idle",
+      "summary": "A routing choice that offers the contact to the agent idle the longest.",
+      "labs": [
+        "amazon-connect",
+        "five9"
+      ]
+    },
+    {
+      "term": "Estimated wait",
+      "full": "Estimated wait",
+      "summary": "A prediction of how long a caller may wait, shown or spoken with care.",
+      "labs": [
+        "amazon-connect",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Callback",
+      "full": "Callback",
+      "summary": "An offer to call the person later instead of holding in queue.",
+      "labs": [
+        "amazon-connect",
+        "genesys-cloud",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "Agent state",
+      "full": "Agent state",
+      "summary": "Whether an agent is ready, busy, or wrapping up a contact.",
+      "labs": [
+        "amazon-connect",
+        "five9",
+        "zoom-talkdesk-avaya"
+      ]
+    },
+    {
+      "term": "After-call work",
+      "full": "After-call work",
+      "summary": "Time after a contact when the agent finishes notes before the next one.",
+      "labs": [
+        "amazon-connect",
+        "five9",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "AHT",
+      "full": "Average handle time",
+      "summary": "The average of talk, hold, and after-call work. Cite the source before quoting a number.",
+      "labs": [
+        "ba-lab",
+        "amazon-connect"
+      ]
+    },
+    {
+      "term": "ASA",
+      "full": "Average speed of answer",
+      "summary": "How long contacts wait before an agent answers.",
+      "labs": [
+        "ba-lab",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Occupancy",
+      "full": "Occupancy",
+      "summary": "The share of logged-in time an agent spends on contact work.",
+      "labs": [
+        "ba-lab",
+        "five9"
+      ]
+    },
+    {
+      "term": "Shrinkage",
+      "full": "Shrinkage",
+      "summary": "Scheduled time that is not available for contacts, such as breaks and training, described in a lesson with a source.",
+      "labs": [
+        "ba-lab"
+      ]
+    },
+    {
+      "term": "Erlang",
+      "full": "Erlang",
+      "summary": "A unit of traffic used when a lesson explains staffing math and cites the formula.",
+      "labs": [
+        "ba-lab"
+      ]
+    },
+    {
+      "term": "Contact flow",
+      "full": "Contact flow",
+      "summary": "The diagram of prompts, checks, and transfers a contact follows.",
+      "labs": [
+        "amazon-connect",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Whisper",
+      "full": "Whisper",
+      "summary": "A short prompt an agent hears as a contact is connected.",
+      "labs": [
+        "amazon-connect",
+        "five9"
+      ]
+    },
+    {
+      "term": "Barge",
+      "full": "Barge",
+      "summary": "A supervisor joins a live contact and can be heard by both sides.",
+      "labs": [
+        "five9",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Monitor",
+      "full": "Silent monitor",
+      "summary": "A supervisor listens to a live contact without being heard.",
+      "labs": [
+        "five9",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "Screen pop",
+      "full": "Screen pop",
+      "summary": "A contact's context shown to the agent as the contact arrives.",
+      "labs": [
+        "amazon-connect",
+        "genesys-cloud",
+        "zoom-talkdesk-avaya"
+      ]
+    },
+    {
+      "term": "CTI",
+      "full": "Computer telephony integration",
+      "summary": "The link between the phone system and the programs on an agent's desk.",
+      "labs": [
+        "amazon-connect",
+        "zoom-talkdesk-avaya"
+      ]
+    },
+    {
+      "term": "Disposition",
+      "full": "Disposition",
+      "summary": "The outcome code an agent sets when a contact ends.",
+      "labs": [
+        "five9",
+        "nice-cxone",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Wrap-up",
+      "full": "Wrap-up",
+      "summary": "The closing step of a contact, including notes and a disposition.",
+      "labs": [
+        "amazon-connect",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "Omnichannel",
+      "full": "Omnichannel",
+      "summary": "Voice, chat, and messages handled with one routing picture.",
+      "labs": [
+        "genesys-cloud",
+        "nice-cxone",
+        "zoom-talkdesk-avaya"
+      ]
+    },
+    {
+      "term": "WFM",
+      "full": "Workforce management",
+      "summary": "Forecasts and schedules that match people to expected contact volume.",
+      "labs": [
+        "ba-lab",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "QM",
+      "full": "Quality management",
+      "summary": "Reviewing contacts against a rubric so a team can coach with evidence.",
+      "labs": [
+        "ba-lab",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "Call recording",
+      "full": "Call recording",
+      "summary": "Saving a contact's audio, with the consent and retention rules a lesson cites.",
+      "labs": [
+        "five9",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "PCI pause",
+      "full": "PCI pause",
+      "summary": "Pausing a recording while a person speaks a card number.",
+      "labs": [
+        "amazon-connect",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "E911",
+      "full": "Enhanced 911",
+      "summary": "Location-aware emergency calling. Labs describe the idea and point at official rules.",
+      "labs": [
+        "uc",
+        "webex",
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "CRM",
+      "full": "Customer relationship record",
+      "summary": "The system of record for a person or account that a screen pop may open.",
+      "labs": [
+        "amazon-connect",
+        "ba-lab"
+      ]
+    },
+    {
+      "term": "Analytics",
+      "full": "Contact analytics",
+      "summary": "Reports on volume, outcomes, and paths. Numbers in a lab stay tied to a source.",
+      "labs": [
+        "ba-lab",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "CPaaS",
+      "full": "Communications platform API",
+      "summary": "APIs for numbers, messages, and calls that an app can invoke.",
+      "labs": [
+        "cpaas"
+      ]
+    },
+    {
+      "term": "Webhook",
+      "full": "Webhook",
+      "summary": "An HTTP callback a platform sends when a message or call event happens.",
+      "labs": [
+        "cpaas",
+        "ai-lab"
+      ]
+    },
+    {
+      "term": "Number provisioning",
+      "full": "Number provisioning",
+      "summary": "Requesting and assigning phone numbers through an API or admin page.",
+      "labs": [
+        "cpaas"
+      ]
+    },
+    {
+      "term": "SMS",
+      "full": "Short message",
+      "summary": "A text message channel a contact center or API can send and receive.",
+      "labs": [
+        "cpaas",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Prompt",
+      "full": "IVR prompt",
+      "summary": "The words a menu speaks. In an AI lab, prompt also means the instruction to a model.",
+      "labs": [
+        "amazon-connect",
+        "ai-lab"
+      ]
+    },
+    {
+      "term": "Intent",
+      "full": "Intent",
+      "summary": "The goal a speech or chat model assigns to a person's words.",
+      "labs": [
+        "ai-lab",
+        "amazon-connect"
+      ]
+    },
+    {
+      "term": "Utterance",
+      "full": "Utterance",
+      "summary": "One thing a person said or typed, used to test an intent.",
+      "labs": [
+        "ai-lab",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "NLU",
+      "full": "Natural language understanding",
+      "summary": "The step that maps words to an intent and slots.",
+      "labs": [
+        "ai-lab",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "ASR",
+      "full": "Automatic speech recognition",
+      "summary": "Turns speech into text so a menu or agent assist can use it.",
+      "labs": [
+        "ai-lab",
+        "amazon-connect"
+      ]
+    },
+    {
+      "term": "TTS",
+      "full": "Text to speech",
+      "summary": "Turns text into spoken audio for a prompt or a reply.",
+      "labs": [
+        "ai-lab",
+        "cpaas"
+      ]
+    },
+    {
+      "term": "Virtual agent",
+      "full": "Virtual agent",
+      "summary": "Software that tries to complete a contact before a person joins.",
+      "labs": [
+        "ai-lab",
+        "genesys-cloud",
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "Confidence",
+      "full": "Confidence score",
+      "summary": "How sure a model is. Lessons treat a low score as a reason to hand off.",
+      "labs": [
+        "ai-lab"
+      ]
+    },
+    {
+      "term": "Model",
+      "full": "Model",
+      "summary": "A trained system that generates or classifies text, speech, or images.",
+      "labs": [
+        "ai-lab",
+        "python-lab",
+        "gemini-gems"
+      ]
+    },
+    {
+      "term": "Token",
+      "full": "Token",
+      "summary": "A chunk of text a language model reads or writes. Not a secret key.",
+      "labs": [
+        "ai-lab",
+        "python-lab"
+      ]
+    },
+    {
+      "term": "Context window",
+      "full": "Context window",
+      "summary": "How much text a model can consider at once.",
+      "labs": [
+        "ai-lab",
+        "gemini-gems"
+      ]
+    },
+    {
+      "term": "System prompt",
+      "full": "System prompt",
+      "summary": "The standing instruction that frames a model before a person's message.",
+      "labs": [
+        "ai-lab",
+        "gemini-gems"
+      ]
+    },
+    {
+      "term": "Tool call",
+      "full": "Tool call",
+      "summary": "A model's request to run a named function, which a lab keeps visible and limited.",
+      "labs": [
+        "ai-lab"
+      ]
+    },
+    {
+      "term": "MCP",
+      "full": "Model Context Protocol",
+      "summary": "A way for a model host to reach tools and data. The AI lab links the spec.",
+      "labs": [
+        "ai-lab"
+      ]
+    },
+    {
+      "term": "RAG",
+      "full": "Retrieval augmented generation",
+      "summary": "Fetching source passages before a model answers, so the answer can cite them.",
+      "labs": [
+        "ai-lab",
+        "gemini-gems"
+      ]
+    },
+    {
+      "term": "Embedding",
+      "full": "Embedding",
+      "summary": "A numeric vector for a passage, used to find nearby text.",
+      "labs": [
+        "ai-lab",
+        "python-lab"
+      ]
+    },
+    {
+      "term": "Grounding",
+      "full": "Grounding",
+      "summary": "Tying a model answer to sources a person can open.",
+      "labs": [
+        "ai-lab",
+        "gemini-gems"
+      ]
+    },
+    {
+      "term": "Hallucination",
+      "full": "Hallucination",
+      "summary": "A fluent answer that is not supported. Labs teach you to check the source.",
+      "labs": [
+        "ai-lab"
+      ]
+    },
+    {
+      "term": "Guardrail",
+      "full": "Guardrail",
+      "summary": "A check that blocks or reshapes a model reply before a person relies on it.",
+      "labs": [
+        "ai-lab",
+        "gemini-gems"
+      ]
+    },
+    {
+      "term": "Eval",
+      "full": "Evaluation set",
+      "summary": "A fixed set of examples used to see whether a prompt or flow still behaves.",
+      "labs": [
+        "ai-lab",
+        "python-lab"
+      ]
+    },
+    {
+      "term": "Temperature",
+      "full": "Temperature",
+      "summary": "A sampling setting. Lower values stick closer to likely words.",
+      "labs": [
+        "ai-lab",
+        "gemini-gems"
+      ]
+    },
+    {
+      "term": "Gem",
+      "full": "Gemini Gem",
+      "summary": "A saved instruction set in Gemini. The gallery shows desks you can read and copy.",
+      "labs": [
+        "gemini-gems",
+        "ai-lab"
+      ]
+    },
+    {
+      "term": "User story",
+      "full": "User story",
+      "summary": "A short card that names who needs something and why. The BA lab practices these.",
+      "labs": [
+        "ba-lab"
+      ]
+    },
+    {
+      "term": "Requirement",
+      "full": "Requirement",
+      "summary": "A stated need. A good lesson separates the need from one vendor's screen.",
+      "labs": [
+        "ba-lab"
+      ]
+    },
+    {
+      "term": "Process map",
+      "full": "Process map",
+      "summary": "A picture of steps, decisions, and handoffs.",
+      "labs": [
+        "ba-lab"
+      ]
+    },
+    {
+      "term": "Acceptance criteria",
+      "full": "Acceptance criteria",
+      "summary": "The checks that say a story is done.",
+      "labs": [
+        "ba-lab"
+      ]
+    },
+    {
+      "term": "Stakeholder",
+      "full": "Stakeholder",
+      "summary": "A person affected by a change. The BA lab practices naming them.",
+      "labs": [
+        "ba-lab"
+      ]
+    },
+    {
+      "term": "Python",
+      "full": "Python",
+      "summary": "A programming language the Python lab runs in the browser, from print to small projects.",
+      "labs": [
+        "python-lab"
+      ]
+    },
+    {
+      "term": "NumPy",
+      "full": "NumPy",
+      "summary": "A Python library for arrays and numeric work, included in the Python lab.",
+      "labs": [
+        "python-lab"
+      ]
+    },
+    {
+      "term": "pandas",
+      "full": "pandas",
+      "summary": "A Python library for tables, included in the Python lab.",
+      "labs": [
+        "python-lab"
+      ]
+    },
+    {
+      "term": "Sutra",
+      "full": "Sutra",
+      "summary": "A short classical text. Sutra Nexus opens selected sutras as files, cards, and HTML.",
+      "labs": [
+        "sutra-nexus"
+      ]
+    },
+    {
+      "term": "Control Hub",
+      "full": "Webex Control Hub",
+      "summary": "The admin surface the Webex lab studies. It is not an official Cisco console.",
+      "labs": [
+        "webex"
+      ]
+    },
+    {
+      "term": "Teams Phone",
+      "full": "Microsoft Teams Phone",
+      "summary": "The voice features the Microsoft lab walks through, with Learn links for the official wording.",
+      "labs": [
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "Studio",
+      "full": "CXone Studio",
+      "summary": "The script canvas the NICE lab describes. Check the NICE help center before you rely on a step.",
+      "labs": [
+        "nice-cxone"
+      ]
+    },
+    {
+      "term": "Architect",
+      "full": "Genesys Architect",
+      "summary": "The flow designer the Genesys lab introduces in plain language.",
+      "labs": [
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Zoom Contact Center",
+      "full": "Zoom Contact Center",
+      "summary": "One of the three platforms in the Zoom, Talkdesk, and Avaya lab.",
+      "labs": [
+        "zoom-talkdesk-avaya"
+      ]
+    },
+    {
+      "term": "Talkdesk",
+      "full": "Talkdesk",
+      "summary": "A contact-center platform covered as study material in the combined lab.",
+      "labs": [
+        "zoom-talkdesk-avaya"
+      ]
+    },
+    {
+      "term": "Avaya",
+      "full": "Avaya",
+      "summary": "A voice and contact-center family covered as study material in the combined lab.",
+      "labs": [
+        "zoom-talkdesk-avaya"
+      ]
+    },
+    {
+      "term": "UC",
+      "full": "Unified communications",
+      "summary": "Calling, meetings, and messaging treated as one campus.",
+      "labs": [
+        "uc",
+        "webex",
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "SBC media bypass",
+      "full": "Media bypass",
+      "summary": "Letting media flow directly when policy allows, instead of hairpinning through a border.",
+      "labs": [
+        "sip-universe",
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "Codec negotiation",
+      "full": "Codec negotiation",
+      "summary": "The offer and answer that pick a shared codec for the call.",
+      "labs": [
+        "sip-universe",
+        "webex"
+      ]
+    },
+    {
+      "term": "Hold",
+      "full": "Call hold",
+      "summary": "Pausing media, often with a re-INVITE, so the person can resume.",
+      "labs": [
+        "sip-universe",
+        "uc"
+      ]
+    },
+    {
+      "term": "Transfer",
+      "full": "Call transfer",
+      "summary": "Moving a live call to another party, often with REFER.",
+      "labs": [
+        "sip-universe",
+        "uc",
+        "amazon-connect"
+      ]
+    },
+    {
+      "term": "Caller ID",
+      "full": "Caller ID",
+      "summary": "The name or number shown to the person who receives a call.",
+      "labs": [
+        "uc",
+        "cpaas"
+      ]
+    },
+    {
+      "term": "Emergency calling",
+      "full": "Emergency calling",
+      "summary": "How a phone system reaches local emergency help and sends a location.",
+      "labs": [
+        "uc",
+        "webex"
+      ]
+    },
+    {
+      "term": "Location",
+      "full": "Emergency location",
+      "summary": "The place information an emergency call should carry. Labs cite the official rule.",
+      "labs": [
+        "webex",
+        "microsoft-voice-cc"
+      ]
+    },
+    {
+      "term": "Queue callback",
+      "full": "Queue callback",
+      "summary": "A callback offered from inside a queue rather than from the first menu.",
+      "labs": [
+        "amazon-connect",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Priority",
+      "full": "Routing priority",
+      "summary": "A rank that lets some contacts jump ahead. Lessons say who is allowed to set it.",
+      "labs": [
+        "amazon-connect",
+        "five9"
+      ]
+    },
+    {
+      "term": "Channel",
+      "full": "Channel",
+      "summary": "Voice, chat, email, or message as a way a contact arrives.",
+      "labs": [
+        "genesys-cloud",
+        "nice-cxone",
+        "cpaas"
+      ]
+    },
+    {
+      "term": "Bot handoff",
+      "full": "Bot handoff",
+      "summary": "The moment a virtual agent passes the contact, with context, to a person.",
+      "labs": [
+        "ai-lab",
+        "genesys-cloud"
+      ]
+    },
+    {
+      "term": "Citation",
+      "full": "Citation",
+      "summary": "A link to the source behind a lesson or a model answer.",
+      "labs": [
+        "ai-lab",
+        "gemini-gems",
+        "ba-lab"
+      ]
+    },
+    {
+      "term": "RFC 3261",
+      "full": "RFC 3261",
+      "summary": "The core SIP specification. SIP Universe links it so you can read the standard.",
+      "labs": [
+        "sip-universe"
+      ]
+    }
+  ]
+}

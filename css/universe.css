@@ -302,7 +302,7 @@ html[data-rail="panel"] .cml-universe-labels {
   margin: 0;
   padding: 10px 12px;
   border-radius: 12px;
-  background: rgb(15 16 48 / 78%);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
   color: var(--ink);
   font: 12px/1.45 ui-monospace, monospace;
   pointer-events: none;

@@ -1,0 +1,327 @@
+/* Light presets only. Rainbow Meadow is the default.
+   Bricolage Grotesque, Atkinson Hyperlegible Next, and JetBrains Mono
+   are self-hosted Latin subsets under the SIL Open Font License.
+   See assets/fonts/OFL-*.txt. */
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/bricolage-grotesque-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/bricolage-grotesque-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/assets/fonts/atkinson-hyperlegible-next-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("/assets/fonts/atkinson-hyperlegible-next-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/jetbrains-mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122;
+}
+
+:root {
+  color-scheme: light;
+  --font-display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  --font-body: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "Segoe UI Mono", monospace;
+  --text-scale: 1;
+  --fs-100: calc(0.875rem * var(--text-scale));
+  --fs-200: calc(1.0625rem * var(--text-scale));
+  --fs-300: calc(1.35rem * var(--text-scale));
+  --fs-400: calc(1.75rem * var(--text-scale));
+  --fs-500: calc(clamp(2rem, 1.4rem + 2vw, 3.25rem) * var(--text-scale));
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --radius-1: 10px;
+  --radius-2: 16px;
+  --radius-3: 24px;
+  --radius-pill: 999px;
+  --header-h: 64px;
+  --dock-w: 320px;
+  --content: min(1120px, calc(100% - 32px));
+  --on-primary: #FFFFFF;
+  --danger: #9F1239;
+  --focus-halo: #FFFDF7;
+  --shadow: 0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent), 0 14px 36px color-mix(in srgb, var(--primary) 10%, transparent);
+  --line: color-mix(in srgb, var(--ink) 14%, var(--paper));
+  --primary-container: color-mix(in srgb, var(--primary) 14%, var(--paper));
+}
+
+html[data-text="sm"] { --text-scale: 0.94; }
+html[data-text="lg"] { --text-scale: 1.12; }
+html[data-text="xl"] { --text-scale: 1.28; }
+
+/* Rainbow Meadow (default). Dawn is the same light preset for older pages. */
+:root,
+html[data-theme="meadow"],
+html[data-theme="dawn"] {
+  --paper: #FFFDF7;
+  --surface: #FFFFFF;
+  --ink: #1F2A44;
+  --ink-2: #4A5470;
+  --primary: #5B4BDB;
+  --blush: #FFB3C7;
+  --peach: #FFD3A8;
+  --lemon: #FFF1A6;
+  --mint: #B8F0D2;
+  --sky: #B5DEFF;
+  --lilac: #D9C8FF;
+  --bg: #FFFDF7;
+  --surface-2: #FFFDF7;
+  --ink-muted: #4A5470;
+  --on-primary: #FFFFFF;
+  --focus: #5B4BDB;
+  --pink: #FFB3C7;
+  --lavender: #D9C8FF;
+  --butter: #FFF1A6;
+  --disclaimer-bg: #FFF1A6;
+  --success: #1E6B4F;
+  color-scheme: light;
+}
+
+html[data-theme="cream"] {
+  --paper: #FFF8EE;
+  --surface: #FFFDF8;
+  --ink: #2B2118;
+  --ink-2: #5E4E3E;
+  --primary: #B4410F;
+  --apricot: #FFD9B8;
+  --butter: #FFEBA8;
+  --sage: #CFE8C9;
+  --rose: #F9D1D1;
+  --blush: #F9D1D1;
+  --peach: #FFD9B8;
+  --lemon: #FFEBA8;
+  --mint: #CFE8C9;
+  --sky: #FFEBA8;
+  --lilac: #F9D1D1;
+  --bg: #FFF8EE;
+  --surface-2: #FFFDF8;
+  --ink-muted: #5E4E3E;
+  --on-primary: #FFFFFF;
+  --focus: #B4410F;
+  --pink: #F9D1D1;
+  --lavender: #F9D1D1;
+  --disclaimer-bg: #FFEBA8;
+  --success: #1E6B4F;
+  color-scheme: light;
+}
+
+html[data-theme="mint"] {
+  --paper: #F4FBFA;
+  --surface: #FFFFFF;
+  --ink: #12313A;
+  --ink-2: #3D5A63;
+  --primary: #0B6E79;
+  --mint: #BFF2E0;
+  --sky: #C7E6FF;
+  --aqua: #A8E6F0;
+  --lavender: #DCD6FF;
+  --blush: #DCD6FF;
+  --peach: #BFF2E0;
+  --lemon: #C7E6FF;
+  --lilac: #DCD6FF;
+  --bg: #F4FBFA;
+  --surface-2: #FFFFFF;
+  --ink-muted: #3D5A63;
+  --on-primary: #FFFFFF;
+  --focus: #0B6E79;
+  --pink: #DCD6FF;
+  --butter: #C7E6FF;
+  --disclaimer-bg: #BFF2E0;
+  --success: #1E6B4F;
+  color-scheme: light;
+}
+
+html[data-theme="peach"] {
+  --paper: #FFF6F3;
+  --surface: #FFFFFF;
+  --ink: #3A1F2B;
+  --ink-2: #6B4655;
+  --primary: #B0306A;
+  --peach: #FFCDB8;
+  --blossom: #FFC2D9;
+  --lilac: #E6D4FF;
+  --cream: #FFF0C9;
+  --blush: #FFC2D9;
+  --lemon: #FFF0C9;
+  --mint: #FFF0C9;
+  --sky: #E6D4FF;
+  --bg: #FFF6F3;
+  --surface-2: #FFFFFF;
+  --ink-muted: #6B4655;
+  --on-primary: #FFFFFF;
+  --focus: #B0306A;
+  --pink: #FFC2D9;
+  --lavender: #E6D4FF;
+  --butter: #FFF0C9;
+  --disclaimer-bg: #FFF0C9;
+  --success: #1E6B4F;
+  color-scheme: light;
+}
+
+/* Older name. Kept as a light paper theme so stored preferences cannot go dark. */
+html[data-theme="starlight"] {
+  --paper: #FFFDF7;
+  --surface: #FFFFFF;
+  --ink: #1F2A44;
+  --ink-2: #4A5470;
+  --primary: #5B4BDB;
+  --blush: #FFB3C7;
+  --peach: #FFD3A8;
+  --lemon: #FFF1A6;
+  --mint: #B8F0D2;
+  --sky: #B5DEFF;
+  --lilac: #D9C8FF;
+  --bg: #FFFDF7;
+  --surface-2: #FFFDF7;
+  --ink-muted: #4A5470;
+  --on-primary: #FFFFFF;
+  --focus: #5B4BDB;
+  --pink: #FFB3C7;
+  --lavender: #D9C8FF;
+  --butter: #FFF1A6;
+  --disclaimer-bg: #FFF1A6;
+  --success: #1E6B4F;
+  color-scheme: light;
+}
+
+html[data-theme="contrast"] {
+  --paper: #FFFFFF;
+  --surface: #FFFFFF;
+  --ink: #000000;
+  --ink-2: #1A1A1A;
+  --primary: #0000CC;
+  --blush: #FFFFFF;
+  --peach: #FFFFFF;
+  --lemon: #FFFFFF;
+  --mint: #FFFFFF;
+  --sky: #FFFFFF;
+  --lilac: #FFFFFF;
+  --bg: #FFFFFF;
+  --surface-2: #F2F2F2;
+  --ink-muted: #1A1A1A;
+  --on-primary: #FFFFFF;
+  --focus: #000000;
+  --focus-halo: #FFFF00;
+  --pink: #FFFFFF;
+  --lavender: #FFFFFF;
+  --butter: #FFFFFF;
+  --disclaimer-bg: #FFFFFF;
+  --line: #000000;
+  --success: #006400;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  color-scheme: light;
+  background: var(--paper);
+  color: var(--ink);
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-200);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+:focus { outline: none; }
+
+:focus-visible {
+  outline: 3px solid var(--focus, var(--primary));
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--focus-halo, var(--paper));
+}
+
+::selection {
+  background: var(--primary-container);
+  color: var(--ink);
+}
+
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) *,
+  html:not([data-motion="full"]) *::before,
+  html:not([data-motion="full"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+[hidden] { display: none !important; }

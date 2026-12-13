@@ -3,10 +3,16 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const hex = /#[0-9a-fA-F]{3,8}\b/g;
-const root = 'css';
+const roots = ['css', 'assets/css'];
 
 async function cssFiles(dir, out = []) {
-  for (const name of await readdir(dir)) {
+  let names = [];
+  try {
+    names = await readdir(dir);
+  } catch {
+    return out;
+  }
+  for (const name of names) {
     const full = path.join(dir, name);
     if (name.endsWith('.css')) out.push(full);
   }
@@ -14,10 +20,11 @@ async function cssFiles(dir, out = []) {
 }
 
 async function main() {
-  const files = await cssFiles(root);
+  const files = [];
+  for (const root of roots) await cssFiles(root, files);
   const hits = [];
   for (const file of files) {
-    if (path.basename(file) === 'tokens.css' || path.basename(file) === 'cinema.css') continue; // cinema.css is the front-door theme and defines its own palette
+    if (path.basename(file) === 'tokens.css') continue;
     const text = await readFile(file, 'utf8');
     for (const match of text.matchAll(hex)) {
       const line = text.slice(0, match.index).split('\n').length;

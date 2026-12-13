@@ -14,7 +14,7 @@ html[data-trust-page] {
 }
 
 html[data-trust-page][data-theme="starlight"] {
-  color-scheme: dark;
+  color-scheme: light;
   background:
     radial-gradient(1000px 520px at 0% -10%, var(--primary-container) 0%, transparent 60%),
     radial-gradient(860px 480px at 100% 0%, var(--pink) 0%, transparent 55%),

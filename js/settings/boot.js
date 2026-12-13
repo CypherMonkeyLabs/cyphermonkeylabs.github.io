@@ -27,7 +27,7 @@
     var qMotion = params.get("motion");
     var qQuality = params.get("quality");
     var themePref = themes[qTheme] ? qTheme : (themes[raw.theme] ? raw.theme : "system");
-    var t = themePref === "system" ? (m("(prefers-color-scheme: dark)") ? "starlight" : "dawn") : themePref;
+    var t = themePref === "system" || themePref === "starlight" ? "dawn" : themePref;
     if (m("(prefers-contrast: more)") && !raw.theme && !themes[qTheme]) t = "contrast";
     var motionPref = motions[qMotion] ? qMotion : (motions[raw.motion] ? raw.motion : "system");
     var mo = motionPref === "system" ? (m("(prefers-reduced-motion: reduce)") ? "reduce" : "full") : motionPref;
@@ -54,7 +54,7 @@
       ? raw.lang
       : (path === "/es" || path.indexOf("/es/") === 0 ? "es" : "en");
     d.lang = lang;
-    var colors = { dawn: "#FBF7FF", starlight: "#0F1030", contrast: "#FFFFFF" };
+    var colors = { dawn: "#FFFDF7", starlight: "#FFFDF7", contrast: "#FFFFFF" };
     if (colors[t]) {
       var metas = document.querySelectorAll('meta[name="theme-color"]');
       for (var mIndex = 0; mIndex < metas.length; mIndex += 1) {

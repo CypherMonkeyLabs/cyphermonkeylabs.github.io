@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const CATEGORIES = ['contact-center', 'unified-comms', 'protocols', 'ai', 'tools', 'texts'];
-const APP_COUNT = 14;
+const APP_COUNT = 15;
 const KINDS = ['lab', 'gallery'];
 const STATUSES = ['live', 'beta', 'coming-soon', 'archived'];
 const ICONS = ['headset', 'handset', 'cloud-phone', 'waveform', 'nodes', 'chat', 'spark', 'gem', 'video', 'route', 'book', 'shield'];
@@ -15,7 +15,7 @@ const ALLOWED = new Set([
   'schemaVersion', 'id', 'kind', 'title', 'shortTitle', 'tagline', 'summary', 'category',
   'secondaryCategories', 'tags', 'status', 'featured', 'order', 'level', 'estHours', 'modules',
   'url', 'repo', 'icon', 'accent', 'vendorsReferenced', 'launchedAt', 'updatedAt', 'lastVerified',
-  'sources', 'i18n', 'scene',
+  'sources', 'i18n', 'scene', 'difficulty', 'time', 'track',
 ]);
 
 function rowsOf(data) {
@@ -128,6 +128,9 @@ function checkPack3(rows) {
       push(findings, 'error', `${where}.vendorsReferenced`);
     }
     if (lab.level != null && !LEVELS.includes(lab.level)) push(findings, 'error', `${where}.level`);
+    if (lab.difficulty != null && !LEVELS.includes(lab.difficulty)) push(findings, 'error', `${where}.difficulty`);
+    if (lab.time != null && (typeof lab.time !== 'string' || lab.time.length < 3 || lab.time.length > 24)) push(findings, 'error', `${where}.time`);
+    if (lab.track != null && (typeof lab.track !== 'string' || !/^[a-z0-9-]+$/.test(lab.track))) push(findings, 'error', `${where}.track`);
     if (lab.accent != null && !ACCENTS.includes(lab.accent)) push(findings, 'error', `${where}.accent`);
     if (lab.scene != null) {
       const sceneKeys = ['size', 'moons', 'ringHint'];
