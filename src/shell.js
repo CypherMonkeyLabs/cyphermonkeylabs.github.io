@@ -115,12 +115,21 @@ function setKnownHref(el, href) {
   if (href === "/community/" || href === "/community") { el.href = "/community/"; return true; }
   if (href === "/about/" || href === "/about") { el.href = "/about/"; return true; }
   if (href === "/privacy.html") { el.href = "/privacy.html"; return true; }
-  const lab = typeof href === "string" ? /^\/labs\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(href) : null;
-  if (lab) { el.href = `/labs/${lab[1]}/`; return true; }
-  const term = typeof href === "string" ? /^\/ecosystem\/#term-([a-z0-9-]+)$/.exec(href) : null;
-  if (term) { el.href = `/ecosystem/#term-${term[1]}`; return true; }
-  const query = typeof href === "string" ? /^\/labs\/\?([a-z0-9=&-]+)$/.exec(href) : null;
-  if (query) { el.href = `/labs/?${query[1]}`; return true; }
+  if (href === "/labs/uc/" || href === "/labs/uc") { el.href = "/labs/uc/"; return true; }
+  if (href === "/labs/amazon-connect/" || href === "/labs/amazon-connect") { el.href = "/labs/amazon-connect/"; return true; }
+  if (href === "/labs/microsoft-voice-cc/" || href === "/labs/microsoft-voice-cc") { el.href = "/labs/microsoft-voice-cc/"; return true; }
+  if (href === "/labs/webex/" || href === "/labs/webex") { el.href = "/labs/webex/"; return true; }
+  if (href === "/labs/five9/" || href === "/labs/five9") { el.href = "/labs/five9/"; return true; }
+  if (href === "/labs/genesys-cloud/" || href === "/labs/genesys-cloud") { el.href = "/labs/genesys-cloud/"; return true; }
+  if (href === "/labs/nice-cxone/" || href === "/labs/nice-cxone") { el.href = "/labs/nice-cxone/"; return true; }
+  if (href === "/labs/sip-universe/" || href === "/labs/sip-universe") { el.href = "/labs/sip-universe/"; return true; }
+  if (href === "/labs/ai-lab/" || href === "/labs/ai-lab") { el.href = "/labs/ai-lab/"; return true; }
+  if (href === "/labs/ba-lab/" || href === "/labs/ba-lab") { el.href = "/labs/ba-lab/"; return true; }
+  if (href === "/labs/sutra-nexus/" || href === "/labs/sutra-nexus") { el.href = "/labs/sutra-nexus/"; return true; }
+  if (href === "/labs/zoom-talkdesk-avaya/" || href === "/labs/zoom-talkdesk-avaya") { el.href = "/labs/zoom-talkdesk-avaya/"; return true; }
+  if (href === "/labs/cpaas/" || href === "/labs/cpaas") { el.href = "/labs/cpaas/"; return true; }
+  if (href === "/labs/python-lab/" || href === "/labs/python-lab") { el.href = "/labs/python-lab/"; return true; }
+  if (href === "/labs/gemini-gems/" || href === "/labs/gemini-gems") { el.href = "/labs/gemini-gems/"; return true; }
   return false;
 }
 
@@ -132,12 +141,21 @@ function goKnown(href) {
   if (href === "/community/" || href === "/community") { window.location.href = "/community/"; return true; }
   if (href === "/about/" || href === "/about") { window.location.href = "/about/"; return true; }
   if (href === "/privacy.html") { window.location.href = "/privacy.html"; return true; }
-  const lab = typeof href === "string" ? /^\/labs\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(href) : null;
-  if (lab) { window.location.href = `/labs/${lab[1]}/`; return true; }
-  const term = typeof href === "string" ? /^\/ecosystem\/#term-([a-z0-9-]+)$/.exec(href) : null;
-  if (term) { window.location.href = `/ecosystem/#term-${term[1]}`; return true; }
-  const query = typeof href === "string" ? /^\/labs\/\?([a-z0-9=&-]+)$/.exec(href) : null;
-  if (query) { window.location.href = `/labs/?${query[1]}`; return true; }
+  if (href === "/labs/uc/" || href === "/labs/uc") { window.location.href = "/labs/uc/"; return true; }
+  if (href === "/labs/amazon-connect/" || href === "/labs/amazon-connect") { window.location.href = "/labs/amazon-connect/"; return true; }
+  if (href === "/labs/microsoft-voice-cc/" || href === "/labs/microsoft-voice-cc") { window.location.href = "/labs/microsoft-voice-cc/"; return true; }
+  if (href === "/labs/webex/" || href === "/labs/webex") { window.location.href = "/labs/webex/"; return true; }
+  if (href === "/labs/five9/" || href === "/labs/five9") { window.location.href = "/labs/five9/"; return true; }
+  if (href === "/labs/genesys-cloud/" || href === "/labs/genesys-cloud") { window.location.href = "/labs/genesys-cloud/"; return true; }
+  if (href === "/labs/nice-cxone/" || href === "/labs/nice-cxone") { window.location.href = "/labs/nice-cxone/"; return true; }
+  if (href === "/labs/sip-universe/" || href === "/labs/sip-universe") { window.location.href = "/labs/sip-universe/"; return true; }
+  if (href === "/labs/ai-lab/" || href === "/labs/ai-lab") { window.location.href = "/labs/ai-lab/"; return true; }
+  if (href === "/labs/ba-lab/" || href === "/labs/ba-lab") { window.location.href = "/labs/ba-lab/"; return true; }
+  if (href === "/labs/sutra-nexus/" || href === "/labs/sutra-nexus") { window.location.href = "/labs/sutra-nexus/"; return true; }
+  if (href === "/labs/zoom-talkdesk-avaya/" || href === "/labs/zoom-talkdesk-avaya") { window.location.href = "/labs/zoom-talkdesk-avaya/"; return true; }
+  if (href === "/labs/cpaas/" || href === "/labs/cpaas") { window.location.href = "/labs/cpaas/"; return true; }
+  if (href === "/labs/python-lab/" || href === "/labs/python-lab") { window.location.href = "/labs/python-lab/"; return true; }
+  if (href === "/labs/gemini-gems/" || href === "/labs/gemini-gems") { window.location.href = "/labs/gemini-gems/"; return true; }
   return false;
 }
 
@@ -388,7 +406,7 @@ function renderProgress() {
         if (!lab) return;
         const item = document.createElement("li");
         const link = document.createElement("a");
-        link.href = `/labs/${id}/`;
+        if (!setKnownHref(link, `/labs/${id}/`)) return;
         link.textContent = lab.title;
         item.append(link);
         list.append(item);
