@@ -1,3 +1,15 @@
+function sameOriginPath(value) {
+  if (typeof value !== "string" || !value || value.length > 300) return "";
+  let url;
+  try {
+    url = new URL(value, window.location.origin);
+  } catch {
+    return "";
+  }
+  if (url.origin !== window.location.origin) return "";
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
 const KEY = "cml.studio";
 const THEMES = ["meadow", "cream", "mint", "peach"];
 const THEME_NAMES = {
@@ -121,8 +133,9 @@ function initPalette(state) {
     list.replaceChildren();
     rows.forEach((row, index) => {
       const li = document.createElement("li");
-      const el = document.createElement(row.href ? "a" : "button");
-      if (row.href) el.href = row.href;
+      const href = row.href ? sameOriginPath(row.href) : "";
+      const el = document.createElement(href ? "a" : "button");
+      if (href) el.href = href;
       else el.type = "button";
       el.setAttribute("role", "option");
       el.setAttribute("aria-selected", index === 0 ? "true" : "false");
@@ -201,7 +214,8 @@ function initPalette(state) {
   function choose() {
     const row = items[active];
     if (!row) return;
-    if (row.href) window.location.href = row.href;
+    const href = row.href ? sameOriginPath(row.href) : "";
+    if (href) window.location.href = href;
     else runCommand(row);
   }
 
@@ -350,10 +364,11 @@ function renderProgress() {
     } else {
       ids.forEach((id) => {
         const lab = byId.get(id);
-        if (!lab) return;
+        const href = lab ? sameOriginPath(lab.href) : "";
+        if (!lab || !href) return;
         const item = document.createElement("li");
         const link = document.createElement("a");
-        link.href = lab.href;
+        link.href = href;
         link.textContent = lab.title;
         item.append(link);
         list.append(item);
