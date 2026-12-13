@@ -1,0 +1,1645 @@
+{
+  "updated": "2026-12-13",
+  "categories": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "ccaas",
+      "label": "CCaaS & Voice"
+    },
+    {
+      "id": "cloud",
+      "label": "Cloud, Code & Security"
+    },
+    {
+      "id": "ai",
+      "label": "AI & Business"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "amazon-connect",
+      "emoji": "☎️",
+      "title": "Amazon Connect & AWS",
+      "category": "ccaas",
+      "theme": {
+        "bg": "#FFF3E0",
+        "accent": "#FFB74D",
+        "ink": "#5D4037"
+      },
+      "blurb": "Flows, queues, and AWS basics, kept as a personal lab.",
+      "framing": "Personal learning lab. This is not a claim of running Amazon Connect in production.",
+      "sprintHours": 5.76,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/amazon-connect-lab-free-university-mesmerizing/"
+      ],
+      "publish": "A free learning campus on GitHub Pages. Each track links its public lessons and campuses where they are available.",
+      "stats": {
+        "pages": 1,
+        "videos": 89,
+        "pdfs": 53
+      },
+      "concepts": [
+        {
+          "emoji": "📞",
+          "title": "A contact arrives",
+          "text": "See the path before changing it."
+        },
+        {
+          "emoji": "🌿",
+          "title": "A flow chooses",
+          "text": "One greeting, then one decision."
+        },
+        {
+          "emoji": "🧺",
+          "title": "A queue holds",
+          "text": "A routing profile offers the contact."
+        },
+        {
+          "emoji": "📊",
+          "title": "Then look back",
+          "text": "Recordings and reports come after the path works."
+        }
+      ],
+      "modules": [
+        {
+          "id": "ac-1",
+          "title": "Concept-first map and C1–C7",
+          "hours": 0.98,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "Our own video series."
+        },
+        {
+          "id": "ac-2",
+          "title": "AWS Skill Builder: Amazon Connect Getting Started",
+          "hours": 1,
+          "basis": "official-listed",
+          "kind": "official-course",
+          "href": "https://skillbuilder.aws/learn/DC3BD2T7N9/amazon-connect-getting-started/BMXRDTE4XE",
+          "verify": "http-200",
+          "note": "Free digital course listed at about 1 hour. Checked 13 Dec 2026."
+        },
+        {
+          "id": "ac-3",
+          "title": "Mastery Series C1–C6 lab sessions",
+          "hours": 2.03,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "Our own videos."
+        },
+        {
+          "id": "ac-4",
+          "title": "Amazon Connect Fundamentals workshop",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-lab",
+          "href": "https://catalog.workshops.aws/amazon-connect-fundamentals",
+          "verify": "http-200",
+          "note": "Self-paced lab in your own AWS account. Official duration was unknown, so this hour is a cap. Clean the lab up when you finish."
+        },
+        {
+          "id": "ac-5",
+          "title": "Abhishek Veeramalla: AWS Zero to Hero, Day 1 to Day 3",
+          "hours": 0.75,
+          "basis": "time-box",
+          "kind": "youtube",
+          "href": "https://www.youtube.com/playlist?list=PLdpzxOOAlwvLNOxX0RfndiYSt1Le9azze",
+          "verify": "http-200",
+          "note": "AWS basics only: IAM and EC2. This is not Amazon Connect training."
+        }
+      ],
+      "later": [
+        {
+          "title": "Amazon Connect Primer",
+          "hours": 3,
+          "href": "https://catalog.workshops.aws/amazon-connect-getting-started/en-US/amazon-connect-customer-free-training-materials",
+          "verify": "http-200",
+          "note": "Outside this sprint. Listed as 180 minutes."
+        },
+        {
+          "title": "What is Amazon Connect",
+          "hours": 0.25,
+          "href": "https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html",
+          "verify": "http-200",
+          "note": "Outside this sprint."
+        }
+      ],
+      "labs": [
+        {
+          "title": "Amazon Connect Lab Free University",
+          "href": "https://cyphermonkeylabs.com/amazon-connect-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus."
+        },
+        {
+          "title": "10x Live AWS and Connect Mastery Cockpit",
+          "href": "https://lucky-aws-10x-live-labs.vercel.app/",
+          "verify": "http-200",
+          "note": "Another public lab from our study list."
+        },
+        {
+          "title": "AWS and Connect Study Sprint",
+          "href": "https://aws-connect-study-sprint.vercel.app/",
+          "verify": "http-200",
+          "note": "Study sprint beside the AWS-basics playlist."
+        }
+      ],
+      "vault": [
+        {
+          "title": "Concept-first v4 site",
+          "kind": "site",
+          "note": "8 videos."
+        },
+        {
+          "title": "Mastery Series delivery",
+          "kind": "site",
+          "note": "19 videos."
+        },
+        {
+          "title": "18-part course",
+          "kind": "video",
+          "note": "About 44 minutes."
+        },
+        {
+          "title": "Study library",
+          "kind": "pdf",
+          "note": "Study library files and PDFs kept for personal study. Titles only; no links are shared."
+        }
+      ]
+    },
+    {
+      "id": "google-ccaas",
+      "emoji": "🔵",
+      "title": "Google CCaaS / CCAIP & Dialogflow CX",
+      "category": "ccaas",
+      "theme": {
+        "bg": "#E3F2FD",
+        "accent": "#64B5F6",
+        "ink": "#0D47A1"
+      },
+      "blurb": "A concept sprint while the official names keep moving.",
+      "framing": "Personal learning lab. This is study, not a live center. Official pages are renaming CCAI Platform and Dialogflow CX toward Customer Engagement Suite.",
+      "sprintHours": 5.98,
+      "status": "study-ready",
+      "pages": [],
+      "publish": "A free learning campus on GitHub Pages. Each track links its public lessons and campuses where they are available.",
+      "stats": {
+        "pages": 0,
+        "videos": 12,
+        "pdfs": 0
+      },
+      "concepts": [
+        {
+          "emoji": "🗺️",
+          "title": "Map first",
+          "text": "The concept series comes before any tool."
+        },
+        {
+          "emoji": "💬",
+          "title": "A conversation shape",
+          "text": "The first official course is about how an engagement is framed."
+        },
+        {
+          "emoji": "🏢",
+          "title": "A sample center",
+          "text": "The docs are a read-through. A demo instance is not confirmed."
+        },
+        {
+          "emoji": "🌱",
+          "title": "No public campus yet",
+          "text": "No public Google CCaaS lab page yet."
+        }
+      ],
+      "modules": [
+        {
+          "id": "g-1",
+          "title": "Concept-first map and C0–C6",
+          "hours": 0.54,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "Concepts only."
+        },
+        {
+          "id": "g-2",
+          "title": "Google Skills: Conversational AI and its Engagement Framework",
+          "hours": 1.75,
+          "basis": "official-listed",
+          "kind": "official-course",
+          "href": "https://www.skills.google/course_templates/1108",
+          "verify": "http-200",
+          "note": "The live page said 1 hour 45 minutes. An earlier snippet said 1 hour 15 minutes. The page is used. Checked 13 Dec 2026."
+        },
+        {
+          "id": "g-3",
+          "title": "Our Google CCaaS videos 01–03 and three short clips",
+          "hours": 0.44,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "Play only the Google clips in this set."
+        },
+        {
+          "id": "g-4",
+          "title": "Google Skills: Handle Consumer Interactions With CCaaS",
+          "hours": 2.75,
+          "basis": "official-listed",
+          "kind": "official-course",
+          "href": "https://www.skills.google/paths/708/course_templates/944",
+          "verify": "http-200",
+          "note": "Listed as 2 hours 45 minutes. Whether every exercise on the page stays free is UNKNOWN. If the page grows, drop the sample-center read."
+        },
+        {
+          "id": "g-5",
+          "title": "CCAI Platform: configure a sample contact center",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://cloud.google.com/contact-center/ccai-platform/docs/create-contact-center",
+          "verify": "http-200",
+          "note": "Read-only. A demo instance is not confirmed."
+        }
+      ],
+      "later": [
+        {
+          "title": "Google Skills course 1585",
+          "verify": "browser-verify",
+          "note": "A scripted fetch returned 403. The full address was not stored. Open Google Skills in a browser before adding a link. Outside this sprint."
+        }
+      ],
+      "labs": [],
+      "vault": [
+        {
+          "title": "Google CCaaS concept site",
+          "kind": "site",
+          "note": "7 videos. Not deployed."
+        },
+        {
+          "title": "First-cut videos",
+          "kind": "video",
+          "note": "5 videos."
+        },
+        {
+          "title": "Study library",
+          "kind": "pdf",
+          "note": "Study library files kept for personal study. No links are shared."
+        }
+      ]
+    },
+    {
+      "id": "webex-cc",
+      "emoji": "🟢",
+      "title": "Webex Contact Center & Webex Calling",
+      "category": "ccaas",
+      "theme": {
+        "bg": "#E8F5E9",
+        "accent": "#81C784",
+        "ink": "#1B5E20"
+      },
+      "blurb": "Call path, tenant, and inbound flow, then the academy clips.",
+      "framing": "Personal learning lab for Webex Contact Center and the calling clips beside it.",
+      "sprintHours": 5.36,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/webex-lab-free-university-mesmerizing/"
+      ],
+      "publish": "A free learning campus on GitHub Pages. Each track links its public lessons and campuses where they are available.",
+      "stats": {
+        "pages": 1,
+        "videos": 34,
+        "pdfs": 138
+      },
+      "concepts": [
+        {
+          "emoji": "🧭",
+          "title": "Call path first",
+          "text": "Watch the path before opening a tenant."
+        },
+        {
+          "emoji": "🏠",
+          "title": "Tenant is the house",
+          "text": "Numbers, queues, and flows live there."
+        },
+        {
+          "emoji": "🌉",
+          "title": "UCCE is a later track",
+          "text": "The UC campus and the sandbox now live on the Cisco track, so they are counted once."
+        },
+        {
+          "emoji": "🎬",
+          "title": "Use the academy that opened",
+          "text": "adopt.webex.com returned 200. The www.webex.com academy address returned 403 to a script."
+        }
+      ],
+      "modules": [
+        {
+          "id": "w-1",
+          "title": "Webex Contact Center Pack v2",
+          "hours": 0.49,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "Master video about 10 minutes, plus 7 clips."
+        },
+        {
+          "id": "w-2",
+          "title": "Lab series: call path, tenant setup, inbound IVR",
+          "hours": 0.61,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "13 short lab videos across folders 01, 02, and 03."
+        },
+        {
+          "id": "w-3",
+          "title": "UCCE to Webex CC, and CUCM migration",
+          "hours": 0.26,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "Two short lab folders."
+        },
+        {
+          "id": "w-4",
+          "title": "Webex Academy: Contact Center for Administrators",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "youtube",
+          "href": "https://www.youtube.com/playlist?list=PL_YnWo4XhzTffaZy4blk29QYqYnHFkfha",
+          "verify": "http-200",
+          "note": "27 videos. Durations were not listed, so 1.5 hours is a cap. Watch the first part and stop when the cap is hit."
+        },
+        {
+          "id": "w-5",
+          "title": "Cisco Video Portal: Administration clips",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "official-video",
+          "href": "https://video.cisco.com/category/videos/webex-contact-center---administration",
+          "verify": "http-200",
+          "note": "Short clips. The half hour is a cap."
+        },
+        {
+          "id": "w-6",
+          "title": "Set up and Administrator's Guide",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://help.webex.com/en-us/collection/cl-np50asw",
+          "verify": "http-200",
+          "note": "A reading cap, beside the pack video."
+        },
+        {
+          "id": "w-7",
+          "title": "Webex Academy: Contact Center Admin learning plan",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-course",
+          "href": "https://adopt.webex.com/resources-and-programs/resources/academy",
+          "verify": "http-200",
+          "note": "This address returned 200. A www.webex.com academy address returned 403 to a script, so that one is not linked."
+        }
+      ],
+      "later": [
+        {
+          "title": "Webex developer portal",
+          "href": "https://developer.webex-cx.com/",
+          "verify": "browser-verify",
+          "note": "A scripted fetch returned 403. Open it in a browser. Outside the sprint hours."
+        }
+      ],
+      "labs": [
+        {
+          "title": "Webex Lab Free University",
+          "href": "https://cyphermonkeylabs.com/webex-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus. The UC lab and the UCCE sandbox are on the Cisco track."
+        }
+      ],
+      "vault": [
+        {
+          "title": "Webex pack v2",
+          "kind": "video",
+          "note": "Master video and 7 clips."
+        },
+        {
+          "title": "Call path, tenant, IVR",
+          "kind": "video",
+          "note": "Short labs. Tenant and IVR folders sit beside this one."
+        },
+        {
+          "title": "Study library",
+          "kind": "pdf",
+          "note": "Study library files and PDFs kept for personal study. No links are shared."
+        }
+      ]
+    },
+    {
+      "id": "nice-cxone",
+      "emoji": "🟣",
+      "title": "NICE CXone",
+      "category": "ccaas",
+      "theme": {
+        "bg": "#F3E5F5",
+        "accent": "#BA68C8",
+        "ink": "#4A148C"
+      },
+      "blurb": "Shorts, an explainer, then Studio from the help pages.",
+      "framing": "Personal learning lab. This is not a claim of running NICE CXone in production.",
+      "sprintHours": 5.81,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/nice-cxone-lab-free-university-mesmerizing/"
+      ],
+      "publish": "A free learning campus on GitHub Pages. Each track links its public lessons and campuses where they are available.",
+      "stats": {
+        "pages": 1,
+        "videos": 25,
+        "pdfs": 22
+      },
+      "concepts": [
+        {
+          "emoji": "🎞️",
+          "title": "Shorts first",
+          "text": "Ten episodes and one explainer, before any script."
+        },
+        {
+          "emoji": "🧩",
+          "title": "Studio is the lab",
+          "text": "A script is a few actions in order."
+        },
+        {
+          "emoji": "📓",
+          "title": "Our guides are practice",
+          "text": "Read them. A tenant is not confirmed."
+        },
+        {
+          "emoji": "🏫",
+          "title": "One public campus",
+          "text": "The free university is the live lab."
+        }
+      ],
+      "modules": [
+        {
+          "id": "n-1",
+          "title": "CXone Mastery Shorts, all 10 episodes",
+          "hours": 0.31,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "Ten short episodes."
+        },
+        {
+          "id": "n-2",
+          "title": "CXone explainer",
+          "hours": 0.42,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "About 25 minutes. Use it as a concept overview."
+        },
+        {
+          "id": "n-3",
+          "title": "RingCentral University: Set up IVRs with CXone Studio",
+          "hours": 2.83,
+          "basis": "official-listed",
+          "kind": "official-course",
+          "href": "https://university.ringcentral.com/en-cc-a-desktop-and-web-studio",
+          "verify": "http-200",
+          "note": "7 lessons, listed as 170 minutes. The page loads. Whether enrollment needs a login is UNKNOWN."
+        },
+        {
+          "id": "n-4",
+          "title": "CXone Help: start Studio, a basic script, action basics",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://help.nicecxone.com/Content/Studio/gettingstarted/startusingstudiocx.htm",
+          "verify": "http-200",
+          "note": "The basic-script and action-basics pages were also checked and returned 200."
+        },
+        {
+          "id": "n-5",
+          "title": "CXone Mpower: Agent Getting Started",
+          "hours": 0.25,
+          "basis": "time-box",
+          "kind": "official-video",
+          "href": "https://help.nicecxone.com/videos/oh/cxoneagent/story.html",
+          "verify": "http-200",
+          "note": "Official interactive video. Runtime was unknown."
+        },
+        {
+          "id": "n-6",
+          "title": "Our 12 CXone lab guides",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "own-doc",
+          "note": "Read-through only. A tenant is not confirmed."
+        }
+      ],
+      "later": [],
+      "labs": [
+        {
+          "title": "NICE CXone Lab Free University",
+          "href": "https://cyphermonkeylabs.com/nice-cxone-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus for study."
+        }
+      ],
+      "vault": [
+        {
+          "title": "Mastery shorts",
+          "kind": "video",
+          "note": "10 episodes."
+        },
+        {
+          "title": "Explainer site",
+          "kind": "video",
+          "note": "One explainer."
+        },
+        {
+          "title": "Lab guides",
+          "kind": "doc",
+          "note": "Twelve practice notes."
+        },
+        {
+          "title": "Study library",
+          "kind": "pdf",
+          "note": "Study library files and PDFs kept for personal study. No links are shared."
+        }
+      ]
+    },
+    {
+      "id": "cisco-uc-sip",
+      "emoji": "📞",
+      "title": "Cisco UCCE / CUCM / SIP & VoIP",
+      "category": "ccaas",
+      "theme": {
+        "bg": "#E0F7FA",
+        "accent": "#4DD0E1",
+        "ink": "#006064"
+      },
+      "blurb": "Our short courses, then the UC campus, SIP, and the sandbox.",
+      "framing": "Personal learning lab. The UC campus and the sandbox are counted here, not again under Webex.",
+      "sprintHours": 5.1,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/uc-lab-free-university-mesmerizing/",
+        "https://cyphermonkeylabs.com/sip-universe-lab-free-university-mesmerizing/",
+        "https://cyphermonkeylabs.com/ucce-sandbox/"
+      ],
+      "publish": "A free learning campus on GitHub Pages. Each track links its public lessons and campuses where they are available.",
+      "stats": {
+        "pages": 3,
+        "videos": 23,
+        "pdfs": 0
+      },
+      "concepts": [
+        {
+          "emoji": "🎥",
+          "title": "Our clips first",
+          "text": "UCCE, CUCM, and E911 are short courses already recorded."
+        },
+        {
+          "emoji": "🏫",
+          "title": "Then the campuses",
+          "text": "UC Lab, SIP Universe, and the routing sandbox."
+        },
+        {
+          "emoji": "📜",
+          "title": "SIP on paper",
+          "text": "A skim of the call-setup sections in the RFC."
+        },
+        {
+          "emoji": "🔍",
+          "title": "Cisco docs need a browser",
+          "text": "A scripted fetch returned 403, so no Cisco docs link is stored yet."
+        }
+      ],
+      "modules": [
+        {
+          "id": "cu-1",
+          "title": "Cisco UCCE, UCCX, and CUIC course",
+          "hours": 0.49,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "10 videos, about 29 minutes."
+        },
+        {
+          "id": "cu-2",
+          "title": "CUCM 15 Fast-Forward course",
+          "hours": 0.47,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "10 videos, about 28 minutes."
+        },
+        {
+          "id": "cu-3",
+          "title": "E911 lab series",
+          "hours": 0.14,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "3 videos."
+        },
+        {
+          "id": "cu-4",
+          "title": "Browse UC Lab Free University",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/uc-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "CUCM, UCCE, and Webex Calling sections. The hour and a half is a browse cap."
+        },
+        {
+          "id": "cu-5",
+          "title": "Browse SIP Universe campus",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/sip-universe-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "A one-hour browse."
+        },
+        {
+          "id": "cu-6",
+          "title": "UCCE Sandbox routing simulator",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/ucce-sandbox/",
+          "verify": "http-200",
+          "note": "A teaching simulator with synthetic data."
+        },
+        {
+          "id": "cu-7",
+          "title": "RFC 3261: skim call setup",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://www.rfc-editor.org/rfc/rfc3261",
+          "verify": "http-200",
+          "note": "Sections 1–8. The hour is a cap."
+        },
+        {
+          "id": "cu-8",
+          "title": "Cisco CUCM official docs",
+          "hours": 0,
+          "basis": "not counted",
+          "kind": "official-doc",
+          "verify": "browser-verify",
+          "note": "A scripted fetch returned 403 on 13 Dec 2026. Open the docs in a browser, then add the address. Not counted in the 5.10 h."
+        }
+      ],
+      "later": [],
+      "labs": [
+        {
+          "title": "UC Lab Free University",
+          "href": "https://cyphermonkeylabs.com/uc-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus."
+        },
+        {
+          "title": "SIP Universe",
+          "href": "https://cyphermonkeylabs.com/sip-universe-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus."
+        },
+        {
+          "title": "UCCE Sandbox",
+          "href": "https://cyphermonkeylabs.com/ucce-sandbox/",
+          "verify": "http-200",
+          "note": "Routing simulator."
+        }
+      ],
+      "vault": [
+        {
+          "title": "UCCE, UCCX, and CUIC",
+          "kind": "video",
+          "note": "10 videos."
+        },
+        {
+          "title": "CUCM 15 Fast-Forward",
+          "kind": "video",
+          "note": "10 videos."
+        },
+        {
+          "title": "E911",
+          "kind": "video",
+          "note": "3 videos."
+        }
+      ]
+    },
+    {
+      "id": "five9-genesys",
+      "emoji": "🧩",
+      "title": "Five9 & Genesys Cloud",
+      "category": "ccaas",
+      "theme": {
+        "bg": "#FCE4EC",
+        "accent": "#F48FB1",
+        "ink": "#880E4F"
+      },
+      "blurb": "Two campuses and the official Genesys reading, with no vendor tenant.",
+      "framing": "Personal study only. No live vendor tenant is confirmed, so this track is reading and browsing.",
+      "sprintHours": 5.5,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/five9-lab-free-university-mesmerizing/",
+        "https://cyphermonkeylabs.com/genesys-cloud-lab-free-university-mesmerizing/"
+      ],
+      "publish": "A free learning campus on GitHub Pages. Each track links its public lessons and campuses where they are available.",
+      "stats": {
+        "pages": 2,
+        "videos": 0,
+        "pdfs": 0
+      },
+      "concepts": [
+        {
+          "emoji": "🏫",
+          "title": "Campus first",
+          "text": "Five9, then Genesys, as a browse."
+        },
+        {
+          "emoji": "📘",
+          "title": "Then the vendor docs",
+          "text": "Genesys developer center and the resource center."
+        },
+        {
+          "emoji": "🚪",
+          "title": "Five9’s front door",
+          "text": "The public site only. A free-course address was not found."
+        },
+        {
+          "emoji": "🎬",
+          "title": "No own videos yet",
+          "text": "None of our own yet."
+        }
+      ],
+      "modules": [
+        {
+          "id": "fg-1",
+          "title": "Browse the Five9 campus",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/five9-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Admin, IVR, skills, and routing. A browse cap."
+        },
+        {
+          "id": "fg-2",
+          "title": "Browse the Genesys Cloud CX campus",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/genesys-cloud-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Architect flows and routing."
+        },
+        {
+          "id": "fg-3",
+          "title": "Genesys Cloud developer center",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://developer.genesys.cloud/",
+          "verify": "http-200",
+          "note": "Official docs. The hour is a cap."
+        },
+        {
+          "id": "fg-4",
+          "title": "Genesys Cloud Resource Center",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://help.mypurecloud.com/",
+          "verify": "http-200",
+          "note": "Official help."
+        },
+        {
+          "id": "fg-5",
+          "title": "Five9 public site",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "official-site",
+          "href": "https://www.five9.com/",
+          "verify": "http-200",
+          "note": "Landing page only. A free-course address is UNKNOWN."
+        }
+      ],
+      "later": [],
+      "labs": [
+        {
+          "title": "Five9 Lab Free University",
+          "href": "https://cyphermonkeylabs.com/five9-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus."
+        },
+        {
+          "title": "Genesys Cloud Lab Free University",
+          "href": "https://cyphermonkeylabs.com/genesys-cloud-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus."
+        }
+      ],
+      "vault": [
+        {
+          "title": "No own videos yet",
+          "kind": "video",
+          "note": "No Five9 or Genesys videos of our own yet."
+        }
+      ]
+    },
+    {
+      "id": "microsoft-voice-dynamics",
+      "emoji": "🟦",
+      "title": "Microsoft Teams Voice & Dynamics / Power Platform (LAB)",
+      "category": "ccaas",
+      "theme": {
+        "bg": "#E8EAF6",
+        "accent": "#9FA8DA",
+        "ink": "#1A237E"
+      },
+      "blurb": "Teams phone clips, the voice campus, and Dynamics reading.",
+      "framing": "Personal learning lab. Power Platform has no verified public address yet. This is not a production claim, and it is not a Power BI or Tableau track.",
+      "sprintHours": 4.33,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/microsoft-voice-cc-lab-free-university-mesmerizing/"
+      ],
+      "publish": "A free learning campus on GitHub Pages. Each track links its public lessons and campuses where they are available.",
+      "stats": {
+        "pages": 1,
+        "videos": 12,
+        "pdfs": 0
+      },
+      "concepts": [
+        {
+          "emoji": "🎥",
+          "title": "Our clips",
+          "text": "Twelve Teams Phone and Dynamics videos."
+        },
+        {
+          "emoji": "🏫",
+          "title": "The voice campus",
+          "text": "Seventeen tracks on the public lab."
+        },
+        {
+          "emoji": "📘",
+          "title": "Official reading",
+          "text": "Contact Center docs and the voice-channel module."
+        },
+        {
+          "emoji": "🧩",
+          "title": "Power Platform waits",
+          "text": "No verified address yet, so it is not linked and not counted."
+        }
+      ],
+      "modules": [
+        {
+          "id": "ms-1",
+          "title": "Teams Phone and Dynamics 365 course",
+          "hours": 0.58,
+          "basis": "measured",
+          "kind": "own-video",
+          "note": "12 videos, about 35 minutes."
+        },
+        {
+          "id": "ms-2",
+          "title": "Browse the Microsoft Voice and Contact Center campus",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/microsoft-voice-cc-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "17 tracks, 110 lessons. A browse cap."
+        },
+        {
+          "id": "ms-3",
+          "title": "Dynamics 365 Contact Center docs",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://learn.microsoft.com/en-us/dynamics365/contact-center/",
+          "verify": "http-200",
+          "note": "Official docs."
+        },
+        {
+          "id": "ms-4",
+          "title": "Configure the voice channel",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-course",
+          "href": "https://learn.microsoft.com/en-us/training/modules/configure-voice-channel-contact-center/",
+          "verify": "http-200",
+          "note": "Official module. Duration was unknown, so this hour is a cap."
+        },
+        {
+          "id": "ms-5",
+          "title": "Contact Center certification page, read only",
+          "hours": 0.25,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://learn.microsoft.com/en-us/credentials/certifications/d365-contact-center-ai-engineer-associate/",
+          "verify": "http-200",
+          "note": "A reference page. Reading it is not a certification."
+        },
+        {
+          "id": "ms-6",
+          "title": "Power Platform starter",
+          "hours": 0,
+          "basis": "not counted",
+          "kind": "official-course",
+          "note": "UNKNOWN. No verified address yet, so nothing is linked and nothing is counted."
+        }
+      ],
+      "later": [],
+      "labs": [
+        {
+          "title": "Microsoft Voice and Contact Center campus",
+          "href": "https://cyphermonkeylabs.com/microsoft-voice-cc-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus."
+        }
+      ],
+      "vault": [
+        {
+          "title": "Teams Phone and Dynamics 365",
+          "kind": "video",
+          "note": "12 videos."
+        }
+      ]
+    },
+    {
+      "id": "twilio-cpaas",
+      "emoji": "📡",
+      "title": "Twilio & CPaaS / Programmable Voice",
+      "category": "ccaas",
+      "theme": {
+        "bg": "#FFEBEE",
+        "accent": "#EF9A9A",
+        "ink": "#B71C1C"
+      },
+      "blurb": "The CPaaS campus, Voice docs, and a small IVR lab.",
+      "framing": "Personal learning lab. Read the trial page before creating any account.",
+      "sprintHours": 5,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/cpaas-lab-free-university-mesmerizing/",
+        "https://cyphermonkeylabs.com/ivr-test-kit-mcp/"
+      ],
+      "publish": "A free learning campus on GitHub Pages. Each track links its public lessons and campuses where they are available.",
+      "stats": {
+        "pages": 2,
+        "videos": 0,
+        "pdfs": 0
+      },
+      "concepts": [
+        {
+          "emoji": "🏫",
+          "title": "Several vendors, one campus",
+          "text": "Twilio, Vonage, Bandwidth, Sinch, and Telnyx, as study notes."
+        },
+        {
+          "emoji": "📘",
+          "title": "Voice, then TwiML",
+          "text": "Overview, a quickstart, and the markup reference."
+        },
+        {
+          "emoji": "🧪",
+          "title": "A small IVR lab",
+          "text": "Validate a menu flow without a live tenant."
+        },
+        {
+          "emoji": "🎬",
+          "title": "No own videos yet",
+          "text": "None of our own yet."
+        }
+      ],
+      "modules": [
+        {
+          "id": "tw-1",
+          "title": "Browse the CPaaS lab",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/cpaas-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "A browse cap."
+        },
+        {
+          "id": "tw-2",
+          "title": "Twilio Voice docs overview",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://www.twilio.com/docs/voice",
+          "verify": "http-200",
+          "note": "Official overview."
+        },
+        {
+          "id": "tw-3",
+          "title": "Twilio Voice quickstart",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-lab",
+          "href": "https://www.twilio.com/docs/voice/quickstart",
+          "verify": "http-200",
+          "note": "Needs your own trial account. What a trial includes is UNKNOWN. Read the page before signing up."
+        },
+        {
+          "id": "tw-4",
+          "title": "TwiML reference",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://www.twilio.com/docs/voice/twiml",
+          "verify": "http-200",
+          "note": "Official reference."
+        },
+        {
+          "id": "tw-5",
+          "title": "IVR Test Kit",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/ivr-test-kit-mcp/",
+          "verify": "http-200",
+          "note": "A lab for checking phone-menu flows."
+        }
+      ],
+      "later": [],
+      "labs": [
+        {
+          "title": "CPaaS Lab Free University",
+          "href": "https://cyphermonkeylabs.com/cpaas-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus."
+        },
+        {
+          "title": "IVR Test Kit",
+          "href": "https://cyphermonkeylabs.com/ivr-test-kit-mcp/",
+          "verify": "http-200",
+          "note": "Public lab page."
+        }
+      ],
+      "vault": [
+        {
+          "title": "No own videos yet",
+          "kind": "video",
+          "note": "None of our own yet."
+        }
+      ]
+    },
+    {
+      "id": "python-automation",
+      "emoji": "🐍",
+      "title": "Python & Automation",
+      "category": "cloud",
+      "theme": {
+        "bg": "#FFFDE7",
+        "accent": "#FFF176",
+        "ink": "#827717"
+      },
+      "blurb": "A campus of runnable code, a theory pack, and two official reads.",
+      "framing": "Personal learning with our own study packs and free public courses.",
+      "sprintHours": 5.5,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/python-lab-free-university-mesmerizing/"
+      ],
+      "publish": "Free to explore and share. Public lessons and campuses for this track are linked above where they are available.",
+      "stats": {
+        "pages": 1,
+        "videos": 0,
+        "pdfs": 10
+      },
+      "concepts": [
+        {
+          "emoji": "🏫",
+          "title": "Start on the campus",
+          "text": "Runnable code and small games, as a browse."
+        },
+        {
+          "emoji": "📄",
+          "title": "Then the study pack",
+          "text": "Ten PDFs and a few HTML pages. They are not on the public campus."
+        },
+        {
+          "emoji": "📘",
+          "title": "Two official reads",
+          "text": "The first CS50P lectures, then the language tutorial."
+        },
+        {
+          "emoji": "☎️",
+          "title": "A hands-on lab",
+          "text": "A contact-center Python lab you can run yourself."
+        }
+      ],
+      "modules": [
+        {
+          "id": "py-1",
+          "title": "Browse Python Lab Free University (runnable code, games)",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/python-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Runnable code and games. Checked 13 Dec 2026."
+        },
+        {
+          "id": "py-2",
+          "title": "Python Essentials 1 theory pack (own PDFs/HTML)",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "own-pdf",
+          "note": "Our own PDFs and HTML study pack."
+        },
+        {
+          "id": "py-3",
+          "title": "Harvard CS50P (official, free to audit): lectures 0–2 only",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "official-course",
+          "href": "https://cs50.harvard.edu/python/",
+          "verify": "http-200",
+          "note": "Official course, free to audit. This sprint stops after lecture 2."
+        },
+        {
+          "id": "py-4",
+          "title": "The Python Tutorial (official docs)",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://docs.python.org/3/tutorial/",
+          "verify": "http-200",
+          "note": "Official language tutorial. The hour is a cap."
+        },
+        {
+          "id": "py-5",
+          "title": "python-cx-lab runnable demos (own)",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "own-code",
+          "note": "Our own runnable contact-center demos."
+        }
+      ],
+      "later": [],
+      "labs": [
+        {
+          "title": "Python Lab Free University",
+          "href": "https://cyphermonkeylabs.com/python-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus, about 104 MB."
+        }
+      ],
+      "vault": [
+        {
+          "title": "Python Essentials 1",
+          "kind": "pdf",
+          "note": "121 files, 10 PDFs, 3 HTML pages."
+        },
+        {
+          "title": "python-cx-lab",
+          "kind": "doc",
+          "note": "112 files. A runnable contact-center lab."
+        },
+        {
+          "title": "python-lab-review",
+          "kind": "doc",
+          "note": "141 files, about 71 MB."
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity-badges",
+      "emoji": "🛡️",
+      "title": "Cybersecurity & Free Badges",
+      "category": "cloud",
+      "theme": {
+        "bg": "#E0F2F1",
+        "accent": "#80CBC4",
+        "ink": "#004D40"
+      },
+      "blurb": "Four official introductions, plus two lessons whose addresses are still unknown.",
+      "framing": "Personal learning. Reading a certification page is not a badge you hold.",
+      "sprintHours": 5.75,
+      "status": "starter-sprint",
+      "pages": [],
+      "publish": "Free to explore and share. Public lessons and campuses for this track are linked above where they are available.",
+      "stats": {
+        "pages": 0,
+        "videos": 0,
+        "pdfs": 0
+      },
+      "concepts": [
+        {
+          "emoji": "🌱",
+          "title": "A starter sprint",
+          "text": "No public campus exists for this track yet."
+        },
+        {
+          "emoji": "📘",
+          "title": "Official introductions",
+          "text": "A short course, a fundamentals page, a sampler, and one beginner room."
+        },
+        {
+          "emoji": "🏅",
+          "title": "A page is not a badge",
+          "text": "The SC-900 page is for reading. It is not a certification claim."
+        },
+        {
+          "emoji": "🔒",
+          "title": "Two addresses are unknown",
+          "text": "OPSWAT and APIsec were in the plan notes. Their links were not verified, so they are not stored."
+        }
+      ],
+      "modules": [
+        {
+          "id": "cy-1",
+          "title": "NetAcad Introduction to Cybersecurity (official)",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "official-course",
+          "href": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+          "verify": "http-200",
+          "note": "Official course. The listed duration was unknown, so 1.5 hours is a cap. Checked 13 Dec 2026."
+        },
+        {
+          "id": "cy-2",
+          "title": "Microsoft SC-900 certification page + Learn path",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/",
+          "verify": "http-200",
+          "note": "A page to read, plus its learning path. Reading it is not a certification."
+        },
+        {
+          "id": "cy-3",
+          "title": "Google Cybersecurity Certificate: first-course sampler only",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-course",
+          "href": "https://www.coursera.org/professional-certificates/google-cybersecurity",
+          "verify": "http-200",
+          "note": "First-course sampler only. Whether the page can be read without an account is UNKNOWN."
+        },
+        {
+          "id": "cy-4",
+          "title": "TryHackMe: one beginner room",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-lab",
+          "href": "https://tryhackme.com/",
+          "verify": "http-200",
+          "note": "Start with a single beginner room. The hour is a cap."
+        },
+        {
+          "id": "cy-5",
+          "title": "OPSWAT Cybersecurity Fundamentals Associate (~74 min + 10-question exam, per 2026-11-21 plan notes)",
+          "hours": 1.25,
+          "basis": "plan-notes",
+          "kind": "official-course",
+          "note": "Plan notes said about 74 minutes plus a short exam. The address was not verified, so it is not linked."
+        },
+        {
+          "id": "cy-6",
+          "title": "APIsec University MCP Security Fundamentals (~2 h): optional, next sprint",
+          "hours": 0,
+          "basis": "not counted",
+          "kind": "official-course",
+          "note": "Plan notes said about 2 hours. The address was not verified. Not counted in this 5.75 h sprint."
+        }
+      ],
+      "later": [],
+      "labs": [],
+      "vault": [
+        {
+          "title": "Security index notes",
+          "kind": "doc",
+          "note": "Study index notes."
+        }
+      ]
+    },
+    {
+      "id": "ai-agentic-lab",
+      "emoji": "🤖",
+      "title": "AI & Agentic Systems (LAB)",
+      "category": "ai",
+      "theme": {
+        "bg": "#EDE7F6",
+        "accent": "#B39DDB",
+        "ink": "#311B92"
+      },
+      "blurb": "A learning lab: one campus, a small gallery, two short courses, and three demos.",
+      "framing": "Personal learning lab. This is not a production system and it is not a career claim.",
+      "sprintHours": 5.75,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/ai-lab-free-university-mesmerizing/",
+        "https://cyphermonkeylabs.com/gemini-gems-free-gallery/",
+        "https://cyphermonkeylabs.com/ivr-test-kit-mcp/",
+        "https://cyphermonkeylabs.com/migration-copilot/",
+        "https://cyphermonkeylabs.com/signoff/",
+        "https://cyphermonkeylabs.com/hot-seat/"
+      ],
+      "publish": "Free to explore and share. Public lessons and campuses for this track are linked above where they are available.",
+      "stats": {
+        "pages": 6,
+        "videos": 0,
+        "pdfs": 0
+      },
+      "concepts": [
+        {
+          "emoji": "🧪",
+          "title": "Lab only",
+          "text": "Agents, tools, and evals as practice. Not a system you run for someone else."
+        },
+        {
+          "emoji": "🏫",
+          "title": "Campus, then gallery",
+          "text": "The AI lab first. Then try three gems."
+        },
+        {
+          "emoji": "📘",
+          "title": "Two short courses",
+          "text": "The opening units of the agents course and the MCP course."
+        },
+        {
+          "emoji": "🧩",
+          "title": "Three demos",
+          "text": "Migration Copilot, Signoff, and Hot Seat use synthetic data."
+        }
+      ],
+      "modules": [
+        {
+          "id": "ai-1",
+          "title": "Browse AI Lab Free University (agents, MCP, evals) (LAB)",
+          "hours": 2,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/ai-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Agents, MCP, and evals. A learning lab. About 128 lessons. The two hours are a browse cap."
+        },
+        {
+          "id": "ai-2",
+          "title": "Gemini Gems gallery: try 3",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/gemini-gems-free-gallery/",
+          "verify": "http-200",
+          "note": "33 copy-ready gems. Try three."
+        },
+        {
+          "id": "ai-3",
+          "title": "Hugging Face Agents Course units 0–1",
+          "hours": 1.5,
+          "basis": "time-box",
+          "kind": "official-course",
+          "href": "https://huggingface.co/learn/agents-course/unit0/introduction",
+          "verify": "http-200",
+          "note": "Stop after unit 1 for this sprint."
+        },
+        {
+          "id": "ai-4",
+          "title": "Hugging Face MCP Course units 0–1",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-course",
+          "href": "https://huggingface.co/learn/mcp-course/unit0/introduction",
+          "verify": "http-200",
+          "note": "Stop after unit 1 for this sprint."
+        },
+        {
+          "id": "ai-5",
+          "title": "LAB demos: Migration Copilot, Signoff, Hot Seat (synthetic data)",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/migration-copilot/",
+          "verify": "http-200",
+          "note": "Migration Copilot, plus Signoff and Hot Seat. Synthetic data. A learning demo, not a production tool."
+        },
+        {
+          "id": "ai-6",
+          "title": "Microsoft Azure AI Fundamentals page (reference)",
+          "hours": 0.25,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-fundamentals/",
+          "verify": "http-200",
+          "note": "A reference page. Reading it is not a certification."
+        }
+      ],
+      "later": [],
+      "labs": [
+        {
+          "title": "AI Lab Free University",
+          "href": "https://cyphermonkeylabs.com/ai-lab-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus."
+        },
+        {
+          "title": "Gemini Gems gallery",
+          "href": "https://cyphermonkeylabs.com/gemini-gems-free-gallery/",
+          "verify": "http-200",
+          "note": "Public gallery."
+        },
+        {
+          "title": "IVR Test Kit",
+          "href": "https://cyphermonkeylabs.com/ivr-test-kit-mcp/",
+          "verify": "http-200",
+          "note": "Also listed on the Twilio track."
+        },
+        {
+          "title": "Migration Copilot",
+          "href": "https://cyphermonkeylabs.com/migration-copilot/",
+          "verify": "http-200",
+          "note": "Synthetic-data lab demo."
+        },
+        {
+          "title": "Signoff",
+          "href": "https://cyphermonkeylabs.com/signoff/",
+          "verify": "http-200",
+          "note": "Also used on the business track as a QA demo."
+        },
+        {
+          "title": "Hot Seat",
+          "href": "https://cyphermonkeylabs.com/hot-seat/",
+          "verify": "http-200",
+          "note": "Synthetic-data lab demo."
+        }
+      ],
+      "vault": [
+        {
+          "title": "Study index notes",
+          "kind": "doc",
+          "note": "Study index notes."
+        }
+      ]
+    },
+    {
+      "id": "ba-sql-qa",
+      "emoji": "📊",
+      "title": "Business Systems, BA, SQL & QA",
+      "category": "ai",
+      "theme": {
+        "bg": "#FFF8E1",
+        "accent": "#FFD54F",
+        "ink": "#E65100"
+      },
+      "blurb": "A BA campus, study packs, SQL practice, and a small QA demo.",
+      "framing": "Personal learning. This is not a client claim.",
+      "sprintHours": 5.5,
+      "status": "live-on-github-pages",
+      "pages": [
+        "https://cyphermonkeylabs.com/ba-lab-grok-free-university-mesmerizing/",
+        "https://cyphermonkeylabs.com/signoff/"
+      ],
+      "publish": "Free to explore and share. Public lessons and campuses for this track are linked above where they are available.",
+      "stats": {
+        "pages": 2,
+        "videos": 2,
+        "pdfs": 40
+      },
+      "concepts": [
+        {
+          "emoji": "🏫",
+          "title": "The BA campus",
+          "text": "Browse the public lab, then the study packs."
+        },
+        {
+          "emoji": "📘",
+          "title": "Two short guides",
+          "text": "An overview page and the Scrum Guide. Reading them is study, not a credential."
+        },
+        {
+          "emoji": "🗄️",
+          "title": "SQL next",
+          "text": "The official tutorial, then an intro course."
+        },
+        {
+          "emoji": "✅",
+          "title": "A QA demo",
+          "text": "Signoff turns a user story into browser-test evidence. It is a demo."
+        }
+      ],
+      "modules": [
+        {
+          "id": "ba-1",
+          "title": "Browse BA Free University lab",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/ba-lab-grok-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus. The hour is a browse cap."
+        },
+        {
+          "id": "ba-2",
+          "title": "BA bot pack (own PDFs/HTML)",
+          "hours": 0.75,
+          "basis": "time-box",
+          "kind": "own-pdf",
+          "note": "Our own PDFs and HTML study pack."
+        },
+        {
+          "id": "ba-3",
+          "title": "BA condensed pack (own)",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "own-pdf",
+          "note": "Our own condensed study pack."
+        },
+        {
+          "id": "ba-4",
+          "title": "IIBA business analysis certifications overview",
+          "hours": 0.25,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://www.iiba.org/business-analysis-certifications/",
+          "verify": "http-200",
+          "note": "An overview page. Reading it is not a certification."
+        },
+        {
+          "id": "ba-5",
+          "title": "The Scrum Guide",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://scrumguides.org/",
+          "verify": "http-200",
+          "note": "A short official read."
+        },
+        {
+          "id": "ba-6",
+          "title": "PostgreSQL official tutorial",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-doc",
+          "href": "https://www.postgresql.org/docs/current/tutorial.html",
+          "verify": "http-200",
+          "note": "Official tutorial. The hour is a cap."
+        },
+        {
+          "id": "ba-7",
+          "title": "Khan Academy: Intro to SQL",
+          "hours": 1,
+          "basis": "time-box",
+          "kind": "official-course",
+          "href": "https://www.khanacademy.org/computing/computer-programming/sql",
+          "verify": "http-200",
+          "note": "A beginner SQL course."
+        },
+        {
+          "id": "ba-8",
+          "title": "Signoff: user stories to browser test evidence (QA demo)",
+          "hours": 0.5,
+          "basis": "time-box",
+          "kind": "own-site",
+          "href": "https://cyphermonkeylabs.com/signoff/",
+          "verify": "http-200",
+          "note": "User stories to browser-test evidence. A demo, also listed on the AI lab track."
+        }
+      ],
+      "later": [],
+      "labs": [
+        {
+          "title": "BA Lab Free University",
+          "href": "https://cyphermonkeylabs.com/ba-lab-grok-free-university-mesmerizing/",
+          "verify": "http-200",
+          "note": "Public campus."
+        },
+        {
+          "title": "Signoff",
+          "href": "https://cyphermonkeylabs.com/signoff/",
+          "verify": "http-200",
+          "note": "QA demo."
+        }
+      ],
+      "vault": [
+        {
+          "title": "BA bot pack",
+          "kind": "pdf",
+          "note": "256 files, 24 PDFs, 24 HTML pages."
+        },
+        {
+          "title": "BA condensed pack",
+          "kind": "pdf",
+          "note": "67 files, 16 PDFs, 17 HTML pages."
+        },
+        {
+          "title": "BA chapter video",
+          "kind": "video",
+          "note": "1 video and 2 HTML pages."
+        },
+        {
+          "title": "SQL index notes",
+          "kind": "doc",
+          "note": "Study index notes."
+        }
+      ]
+    }
+  ]
+}

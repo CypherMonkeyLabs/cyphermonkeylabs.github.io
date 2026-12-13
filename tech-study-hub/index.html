@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <title>Twelve-technology study hub</title>
+  <meta name="description" content="A free study hub for twelve learning tracks, each a calm 5 to 6 hour sprint. Exploring, learning, and sharing.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%88%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <p class="eyebrow">🌈 Free study · twelve technologies · one calm sprint each</p>
+      <h1>Open learning study hub</h1>
+      <p class="lede">Exploring · learning · sharing. A free personal lab across contact centers, cloud, code, security, and quiet business practice. Amazon Connect, NICE, AI, and Power Platform stay learning labs. Nothing here is a production claim.</p>
+    </div>
+    <div class="top-actions">
+      <p class="badge">🌈 Free Study Hub · Exploring, Learning, and Sharing</p>
+      <button class="primary" id="print" type="button">🖨️ Print / Save PDF</button>
+    </div>
+  </header>
+
+
+  <div class="finder">
+    <div class="pills" id="filters" role="tablist" aria-label="Track categories"></div>
+    <label class="finder-label" for="track-search">🔎 Find a technology</label>
+    <input id="track-search" type="search" placeholder="Search all tracks" autocomplete="off">
+  </div>
+  <section class="focus" id="focus" aria-label="This week's focus"></section>
+  <nav class="switcher" id="switcher" aria-label="Track switcher"></nav>
+
+  <main id="stage">
+    <p class="waiting">Loading the tracks…</p>
+  </main>
+
+  <section class="quick" id="quick-add">
+    <h2>➕ Quick add</h2>
+    <ol>
+      <li>Open <code>data/tracks.json</code>.</li>
+      <li>Add a video or PDF under <code>vault</code>, a lesson under <code>modules</code>, or a whole object under <code>tracks</code>.</li>
+      <li>Keep that track’s module hours at or under 6.00.</li>
+      <li>Refresh this page. The cards, the bar, and the count all come from the file.</li>
+    </ol>
+    <p>Your progress, pins, and chosen track are saved in your own browser only.</p>
+  </section>
+
+  <footer>
+    <p>Exploring · learning · sharing · a free study hub from CypherMonkey Labs</p>
+    <p class="fine">Personal learning and lab exploration. Not affiliated with the vendors a lesson may name. Amazon Connect, NICE, AI, and Power Platform here are learning labs, not production claims.</p>
+    <p class="fine">Source: <a href="https://github.com/CypherMonkeyLabs/tech-study-hub">github.com/CypherMonkeyLabs/tech-study-hub</a></p>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
