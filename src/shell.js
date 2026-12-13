@@ -121,10 +121,9 @@ function initPalette(state) {
     list.replaceChildren();
     rows.forEach((row, index) => {
       const li = document.createElement("li");
-      const href = typeof row.href === "string" ? row.href : "";
-      const safe = href.startsWith("/") && !href.startsWith("//") && !href.includes(":");
-      const el = document.createElement(safe ? "a" : "button");
-      if (safe) el.href = href;
+      const href = typeof row.href === "string" && row.href.startsWith("/") && !row.href.startsWith("//") ? row.href : "";
+      const el = document.createElement(href ? "a" : "button");
+      if (href) el.href = `/${href.slice(1)}`;
       else el.type = "button";
       el.setAttribute("role", "option");
       el.setAttribute("aria-selected", index === 0 ? "true" : "false");
@@ -203,8 +202,8 @@ function initPalette(state) {
   function choose() {
     const row = items[active];
     if (!row) return;
-    const href = typeof row.href === "string" ? row.href : "";
-    if (href.startsWith("/") && !href.startsWith("//") && !href.includes(":")) window.location.href = href;
+    const href = typeof row.href === "string" && row.href.startsWith("/") && !row.href.startsWith("//") ? row.href : "";
+    if (href) window.location.href = `/${href.slice(1)}`;
     else runCommand(row);
   }
 
