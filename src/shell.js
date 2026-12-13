@@ -107,6 +107,40 @@ function closeLayer(node) {
   node.hidden = true;
 }
 
+function setKnownHref(el, href) {
+  if (href === "/") { el.href = "/"; return true; }
+  if (href === "/labs/" || href === "/labs") { el.href = "/labs/"; return true; }
+  if (href === "/ecosystem/" || href === "/ecosystem") { el.href = "/ecosystem/"; return true; }
+  if (href === "/open-source/" || href === "/open-source") { el.href = "/open-source/"; return true; }
+  if (href === "/community/" || href === "/community") { el.href = "/community/"; return true; }
+  if (href === "/about/" || href === "/about") { el.href = "/about/"; return true; }
+  if (href === "/privacy.html") { el.href = "/privacy.html"; return true; }
+  const lab = typeof href === "string" ? /^\/labs\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(href) : null;
+  if (lab) { el.href = `/labs/${lab[1]}/`; return true; }
+  const term = typeof href === "string" ? /^\/ecosystem\/#term-([a-z0-9-]+)$/.exec(href) : null;
+  if (term) { el.href = `/ecosystem/#term-${term[1]}`; return true; }
+  const query = typeof href === "string" ? /^\/labs\/\?([a-z0-9=&-]+)$/.exec(href) : null;
+  if (query) { el.href = `/labs/?${query[1]}`; return true; }
+  return false;
+}
+
+function goKnown(href) {
+  if (href === "/") { window.location.href = "/"; return true; }
+  if (href === "/labs/" || href === "/labs") { window.location.href = "/labs/"; return true; }
+  if (href === "/ecosystem/" || href === "/ecosystem") { window.location.href = "/ecosystem/"; return true; }
+  if (href === "/open-source/" || href === "/open-source") { window.location.href = "/open-source/"; return true; }
+  if (href === "/community/" || href === "/community") { window.location.href = "/community/"; return true; }
+  if (href === "/about/" || href === "/about") { window.location.href = "/about/"; return true; }
+  if (href === "/privacy.html") { window.location.href = "/privacy.html"; return true; }
+  const lab = typeof href === "string" ? /^\/labs\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/.exec(href) : null;
+  if (lab) { window.location.href = `/labs/${lab[1]}/`; return true; }
+  const term = typeof href === "string" ? /^\/ecosystem\/#term-([a-z0-9-]+)$/.exec(href) : null;
+  if (term) { window.location.href = `/ecosystem/#term-${term[1]}`; return true; }
+  const query = typeof href === "string" ? /^\/labs\/\?([a-z0-9=&-]+)$/.exec(href) : null;
+  if (query) { window.location.href = `/labs/?${query[1]}`; return true; }
+  return false;
+}
+
 function initPalette(state) {
   const root = document.getElementById("palette");
   const input = document.getElementById("palette-input");
@@ -121,10 +155,10 @@ function initPalette(state) {
     list.replaceChildren();
     rows.forEach((row, index) => {
       const li = document.createElement("li");
-      const href = typeof row.href === "string" && row.href.startsWith("/") && !row.href.startsWith("//") ? row.href : "";
-      const el = document.createElement(href ? "a" : "button");
-      if (href) el.href = `/${href.slice(1)}`;
-      else el.type = "button";
+      const anchor = document.createElement("a");
+      const known = setKnownHref(anchor, row.href);
+      const el = known ? anchor : document.createElement("button");
+      if (!known) el.type = "button";
       el.setAttribute("role", "option");
       el.setAttribute("aria-selected", index === 0 ? "true" : "false");
       const label = document.createElement("span");
@@ -202,9 +236,7 @@ function initPalette(state) {
   function choose() {
     const row = items[active];
     if (!row) return;
-    const href = typeof row.href === "string" && row.href.startsWith("/") && !row.href.startsWith("//") ? row.href : "";
-    if (href) window.location.href = `/${href.slice(1)}`;
-    else runCommand(row);
+    if (!goKnown(row.href)) runCommand(row);
   }
 
   input.addEventListener("input", () => { void search(input.value); });
