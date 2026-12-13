@@ -1,0 +1,16 @@
+{
+  "name": "cyphermonkeylabs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check:light": "node scripts/check-light.mjs",
+    "check:words": "node scripts/check-words.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.2",
+    "@playwright/test": "^1.56.1",
+    "esbuild": "^0.25.5",
+    "pagefind": "^1.3.0"
+  }
+}

@@ -202,7 +202,7 @@ test('worker mode pages allow Turnstile and keep the endpoint private', async ()
   assert.match(root, new RegExp(`name="cml-turnstile-sitekey" content="${sitekey}"`));
   const csp = root.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)[1];
   const directive = (name) => csp.split(';').map((part) => part.trim()).find((part) => part.startsWith(name));
-  assert.equal(directive('script-src'), "script-src 'self' https://challenges.cloudflare.com");
+  assert.equal(directive('script-src'), "script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com");
   assert.equal(directive('connect-src'), "connect-src 'self' https://contact.cyphermonkeylabs.com");
   assert.equal(directive('frame-src'), 'frame-src https://challenges.cloudflare.com');
   assert.equal(directive('form-action'), "form-action 'self'");
@@ -214,11 +214,11 @@ test('worker mode pages allow Turnstile and keep the endpoint private', async ()
   assert.equal(directive('worker-src'), "worker-src 'self' blob:");
   assert.equal(directive('object-src'), "object-src 'none'");
   assert.equal(directive('base-uri'), "base-uri 'self'");
-  for (const file of ['v1/index.html', 'trust-demo.html']) {
+  for (const file of ['community/index.html']) {
     const html = await readFile(file, 'utf8');
     assert.match(html, /name="cml-contact-mode" content="worker"/);
     assert.match(html, new RegExp(`name="cml-turnstile-sitekey" content="${sitekey}"`));
-    assert.match(html, /script-src 'self' https:\/\/challenges\.cloudflare\.com/);
+    assert.match(html, /script-src 'self' 'wasm-unsafe-eval' https:\/\/challenges\.cloudflare\.com/);
     assert.match(html, /connect-src 'self' https:\/\/contact\.cyphermonkeylabs\.com https:\/\/challenges\.cloudflare\.com/);
     assert.match(html, /frame-src https:\/\/challenges\.cloudflare\.com/);
     assert.match(html, /form-action [^"]*https:\/\/contact\.cyphermonkeylabs\.com/);

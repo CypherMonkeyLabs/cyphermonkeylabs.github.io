@@ -32,3 +32,7 @@ jobs:
         run: node .github/scripts/check-budgets.mjs
       - name: Hex colors stay in tokens.css
         run: node .github/scripts/check-hex.mjs
+      - name: Light surfaces only
+        run: node scripts/check-light.mjs
+      - name: Community wording
+        run: node scripts/check-words.mjs

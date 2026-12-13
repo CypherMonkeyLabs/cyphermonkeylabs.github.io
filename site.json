@@ -1,6 +1,6 @@
 {
   "name": "Cypher Monkey Labs",
-  "tagline": "A free studio universe of hands-on learning labs.",
+  "tagline": "Free, open-source labs and tools for the community.",
   "lede": "CypherMonkey dances in the middle of the map, ready to teach, learn, and speak with you. Each planet is a lab.",
   "description": "Cypher Monkey Labs is a free community studio. Interactive labs cover contact centers, AI, calling, languages, and coding.",
   "origin": "https://cyphermonkeylabs.com",
@@ -10,8 +10,8 @@
   "formEndpoint": "",
   "mission": "Free learning apps for schools, nonprofits and rural communities, in any language, built with content you approve",
   "work": {
-    "title": "Work with us",
-    "body": "Schools, nonprofits, and rural programs can use these labs for free. Tell us the language you need and the content you want learners to see. This page does not store the message."
+    "title": "Bring a lab to your community",
+    "body": "Schools, libraries, and neighbor groups can use these labs for free. Tell us the language you need and the content you want learners to see. Always free. No fees, no services, no sales."
   },
   "year": 2026,
   "licenseLine": "Site code is released under the MIT license. Learning content is shared under CC BY-NC-SA 4.0 unless a lab page says otherwise.",
@@ -28,11 +28,10 @@
     { "label": "Coding", "icon": "code" }
   ],
   "themes": [
-    { "id": "canopy", "name": "Night canopy", "color": "#07110e" },
-    { "id": "market", "name": "Night market", "color": "#120814" },
-    { "id": "ice", "name": "Signal ice", "color": "#061018" },
-    { "id": "amber", "name": "Amber lab", "color": "#14100a" },
-    { "id": "paper", "name": "Gallery", "color": "#fff4fb" }
+    { "id": "meadow", "name": "Rainbow Meadow", "color": "#FFFDF7" },
+    { "id": "cream", "name": "Warm Cream Studio", "color": "#FFF8EE" },
+    { "id": "mint", "name": "Mint Sky Lab", "color": "#F4FBFA" },
+    { "id": "peach", "name": "Peach Blossom", "color": "#FFF6F3" }
   ],
   "categories": [
     {

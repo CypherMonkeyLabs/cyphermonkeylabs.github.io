@@ -1,0 +1,32 @@
+[
+  {
+    "id": "hot-seat",
+    "name": "hot-seat",
+    "summary": "Text practice simulator for tough billing calls with evidence-based scoring. Demo mode only: no calls and no keys.",
+    "href": "https://github.com/CypherMonkeyLabs/hot-seat"
+  },
+  {
+    "id": "ivr-test-kit-mcp",
+    "name": "ivr-test-kit-mcp",
+    "summary": "MCP server and CLI that validate, lint, cover, replay, and diff phone-menu flows. Lab project, no phone calls.",
+    "href": "https://github.com/CypherMonkeyLabs/ivr-test-kit-mcp"
+  },
+  {
+    "id": "migration-copilot",
+    "name": "migration-copilot",
+    "summary": "Four browser agents turn a synthetic Cisco contact-center export into a cutover pack for Webex, Genesys, or Five9. Static page and CLI.",
+    "href": "https://github.com/CypherMonkeyLabs/migration-copilot"
+  },
+  {
+    "id": "signoff",
+    "name": "signoff",
+    "summary": "One command turns user stories into browser test evidence and an APPROVED or BLOCKED sign-off decision. Lab project.",
+    "href": "https://github.com/CypherMonkeyLabs/signoff"
+  },
+  {
+    "id": "ucce-sandbox",
+    "name": "ucce-sandbox",
+    "summary": "Teaching simulator for contact-center routing. Play, step, and reset seven scenarios with a plain-English decision log. Runs in the browser.",
+    "href": "https://github.com/CypherMonkeyLabs/ucce-sandbox"
+  }
+]

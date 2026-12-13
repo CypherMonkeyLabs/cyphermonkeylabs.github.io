@@ -47,7 +47,7 @@ export const THEMES = {
   },
   starlight: {
     id: 'starlight',
-    sky: ['#0F1030', '#1B1450', '#12234A'],
+    sky: ['#FFFDF7', '#F4FBFA', '#FFF6F3'],
     nebula: ['#6E5BD8', '#C85A9E', '#3C7BD0'],
     stars: ['#FFFFFF', '#FFE8A3', '#CFE6FF'],
     starEmissive: '#FFD38A',

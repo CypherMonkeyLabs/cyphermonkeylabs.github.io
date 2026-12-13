@@ -43,7 +43,10 @@
         "size": 1.15,
         "moons": 1,
         "ringHint": 1
-      }
+      },
+      "difficulty": "navigator",
+      "time": "3 hours",
+      "track": "voice"
     },
     {
       "schemaVersion": 1,
@@ -87,7 +90,10 @@
         "size": 1.25,
         "moons": 1,
         "ringHint": 0
-      }
+      },
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "contact-center"
     },
     {
       "schemaVersion": 1,
@@ -132,7 +138,10 @@
         "size": 1.1,
         "moons": 0,
         "ringHint": 2
-      }
+      },
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "voice"
     },
     {
       "schemaVersion": 1,
@@ -175,7 +184,10 @@
         "size": 1.3,
         "moons": 2,
         "ringHint": 3
-      }
+      },
+      "difficulty": "navigator",
+      "time": "3 hours",
+      "track": "voice"
     },
     {
       "schemaVersion": 1,
@@ -217,7 +229,10 @@
         "size": 1,
         "moons": 0,
         "ringHint": 1
-      }
+      },
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "contact-center"
     },
     {
       "schemaVersion": 1,
@@ -259,7 +274,10 @@
         "size": 1.05,
         "moons": 1,
         "ringHint": 2
-      }
+      },
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "contact-center"
     },
     {
       "schemaVersion": 1,
@@ -302,7 +320,10 @@
         "size": 1,
         "moons": 0,
         "ringHint": 3
-      }
+      },
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "contact-center"
     },
     {
       "schemaVersion": 1,
@@ -342,7 +363,10 @@
         "size": 1.2,
         "moons": 2,
         "ringHint": 0
-      }
+      },
+      "difficulty": "starter",
+      "time": "45 min",
+      "track": "voice"
     },
     {
       "schemaVersion": 1,
@@ -382,7 +406,10 @@
         "size": 1.2,
         "moons": 1,
         "ringHint": 4
-      }
+      },
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "ai"
     },
     {
       "schemaVersion": 1,
@@ -422,7 +449,10 @@
         "size": 0.9,
         "moons": 0,
         "ringHint": 5
-      }
+      },
+      "difficulty": "starter",
+      "time": "90 min",
+      "track": "analysis"
     },
     {
       "schemaVersion": 1,
@@ -464,7 +494,10 @@
         "size": 1.05,
         "moons": 1,
         "ringHint": 2
-      }
+      },
+      "difficulty": "starter",
+      "time": "45 min",
+      "track": "languages"
     },
     {
       "schemaVersion": 1,
@@ -512,7 +545,10 @@
         "size": 1,
         "moons": 1,
         "ringHint": 1
-      }
+      },
+      "difficulty": "explorer",
+      "time": "4 hours",
+      "track": "contact-center"
     },
     {
       "schemaVersion": 1,
@@ -553,7 +589,10 @@
         "size": 1.05,
         "moons": 1,
         "ringHint": 2
-      }
+      },
+      "difficulty": "explorer",
+      "time": "3 hours",
+      "track": "voice"
     },
     {
       "schemaVersion": 1,
@@ -593,6 +632,54 @@
         "size": 1.05,
         "moons": 1,
         "ringHint": 4
+      },
+      "difficulty": "starter",
+      "time": "3 hours",
+      "track": "ai"
+    },
+    {
+      "schemaVersion": 1,
+      "id": "gemini-gems",
+      "kind": "gallery",
+      "title": "Gemini Gems Gallery",
+      "shortTitle": "Gems",
+      "tagline": "Read and copy free Gemini Gem desks, with sources left in view.",
+      "summary": "A free gallery of Gemini Gem desks. Each desk is a set of instructions you can read and copy into Gemini. It is practice material for the community, not an official Google product.",
+      "category": "ai",
+      "tags": [
+        "gemini",
+        "gems",
+        "prompts"
+      ],
+      "status": "live",
+      "featured": false,
+      "order": 30,
+      "level": "starter",
+      "difficulty": "starter",
+      "time": "45 min",
+      "track": "ai",
+      "url": "https://cyphermonkeylabs.com/gemini-gems-free-gallery/",
+      "repo": "https://github.com/CypherMonkeyLabs/gemini-gems-free-gallery",
+      "icon": "gem",
+      "accent": "lavender",
+      "vendorsReferenced": [
+        "Google"
+      ],
+      "launchedAt": "2026-10-15",
+      "updatedAt": "2026-10-15",
+      "lastVerified": "2026-10-15",
+      "sources": [
+        {
+          "title": "Gemini Gems gallery",
+          "url": "https://cyphermonkeylabs.com/gemini-gems-free-gallery/",
+          "publisher": "CypherMonkey Labs",
+          "accessed": "2026-10-15"
+        }
+      ],
+      "scene": {
+        "size": 1,
+        "moons": 0,
+        "ringHint": 1
       }
     }
   ]

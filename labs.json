@@ -31,7 +31,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "navigator",
+      "time": "3 hours",
+      "track": "voice"
     },
     {
       "id": "ai",
@@ -63,7 +66,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "ai"
     },
     {
       "id": "amazon-connect",
@@ -95,7 +101,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "contact-center"
     },
     {
       "id": "microsoft-voice",
@@ -127,7 +136,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "voice"
     },
     {
       "id": "five9",
@@ -158,7 +170,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "contact-center"
     },
     {
       "id": "genesys",
@@ -190,7 +205,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "contact-center"
     },
     {
       "id": "nice",
@@ -222,7 +240,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "explorer",
+      "time": "2 hours",
+      "track": "contact-center"
     },
     {
       "id": "sip",
@@ -254,7 +275,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "starter",
+      "time": "45 min",
+      "track": "voice"
     },
     {
       "id": "ba",
@@ -285,7 +309,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "starter",
+      "time": "90 min",
+      "track": "analysis"
     },
     {
       "id": "webex",
@@ -317,7 +344,10 @@
       "featured": true,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "navigator",
+      "time": "3 hours",
+      "track": "voice"
     },
     {
       "id": "sutra-nexus",
@@ -351,7 +381,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "starter",
+      "time": "45 min",
+      "track": "languages"
     },
     {
       "id": "zoom-talkdesk-avaya",
@@ -384,7 +417,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "explorer",
+      "time": "4 hours",
+      "track": "contact-center"
     },
     {
       "id": "cpaas",
@@ -417,7 +453,10 @@
       "featured": false,
       "highlights": [],
       "flow": [],
-      "sketchPath": []
+      "sketchPath": [],
+      "difficulty": "explorer",
+      "time": "3 hours",
+      "track": "voice"
     },
     {
       "id": "python-lab",
@@ -439,6 +478,44 @@
       "orbit": {
         "angle": 1.9,
         "radius": 4.4,
+        "size": 1
+      },
+      "stats": {
+        "rooms": null,
+        "quizQuestions": null,
+        "flashcards": null
+      },
+      "featured": false,
+      "highlights": [],
+      "flow": [],
+      "sketchPath": [],
+      "difficulty": "starter",
+      "time": "3 hours",
+      "track": "ai"
+    },
+    {
+      "id": "gemini-gems",
+      "name": "Gemini Gems Gallery",
+      "short": "Gems",
+      "description": "A free gallery of Gemini Gem desks you can read and copy.",
+      "url": "https://cyphermonkeylabs.com/gemini-gems-free-gallery/",
+      "source": "https://github.com/CypherMonkeyLabs/gemini-gems-free-gallery",
+      "download": "",
+      "status": "live",
+      "category": "ai",
+      "color": "#f0abfc",
+      "icon": "gem",
+      "tags": [
+        "gemini",
+        "gems",
+        "prompts"
+      ],
+      "difficulty": "starter",
+      "time": "45 min",
+      "track": "ai",
+      "orbit": {
+        "angle": 1.4,
+        "radius": 4.2,
         "size": 1
       },
       "stats": {

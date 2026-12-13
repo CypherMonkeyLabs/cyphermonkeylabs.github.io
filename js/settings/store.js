@@ -19,7 +19,7 @@ const QUERY_KEYS = {
 
 const THEME_COLOR = {
   dawn: "#FBF7FF",
-  starlight: "#0F1030",
+  starlight: "#FFFDF7",
   contrast: "#FFFFFF",
 };
 
@@ -208,7 +208,7 @@ function defaultEnv() {
   return {
     search: window.location.search,
     pathname: window.location.pathname,
-    dark: window.matchMedia("(prefers-color-scheme: dark)").matches,
+    dark: false,
     reduce: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     moreContrast: window.matchMedia("(prefers-contrast: more)").matches,
   };
@@ -305,7 +305,6 @@ export function bindDocument(store) {
   const unsubscribe = store.subscribe(apply);
   apply(store.getState());
   const queries = [
-    window.matchMedia("(prefers-color-scheme: dark)"),
     window.matchMedia("(prefers-reduced-motion: reduce)"),
     window.matchMedia("(prefers-contrast: more)"),
   ];

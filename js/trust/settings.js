@@ -27,7 +27,7 @@ export function resolveTheme(theme) {
     case 'contrast':
       return value;
     case 'system':
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'starlight' : 'dawn';
+      return 'dawn';
     default: {
       const neverTheme = value;
       return neverTheme;

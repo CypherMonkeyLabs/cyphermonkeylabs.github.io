@@ -18,12 +18,27 @@ async function dirGzip(dir) {
   return total;
 }
 
+const gardenRaw = (await readFile('assets/js/garden.js')).length;
+const fontFiles = [
+  'assets/fonts/bricolage-grotesque-600.woff2',
+  'assets/fonts/bricolage-grotesque-700.woff2',
+  'assets/fonts/atkinson-hyperlegible-next-400.woff2',
+  'assets/fonts/atkinson-hyperlegible-next-700.woff2',
+  'assets/fonts/jetbrains-mono-400.woff2',
+];
+let fontBytes = 0;
+for (const file of fontFiles) fontBytes += (await readFile(file)).length;
+
 const limits = [
   { label: 'css/trust.css gzip', bytes: await gzipSize('css/trust.css'), max: 8 * 1024 },
   { label: 'js/trust gzip', bytes: await dirGzip('js/trust'), max: 20 * 1024 },
   { label: 'privacy.html gzip', bytes: await gzipSize('privacy.html'), max: 30 * 1024 },
   { label: '404.html gzip', bytes: await gzipSize('404.html'), max: 30 * 1024 },
   { label: 'trust-demo.html gzip', bytes: await gzipSize('trust-demo.html'), max: 30 * 1024 },
+  { label: 'garden.js raw', bytes: gardenRaw, max: 30 * 1024 },
+  { label: 'shell.js gzip', bytes: await gzipSize('assets/js/shell.js'), max: 50 * 1024 },
+  { label: 'home css gzip', bytes: (await gzipSize('assets/css/tokens.css')) + (await gzipSize('assets/css/shell.css')) + (await gzipSize('assets/css/pages.css')), max: 35 * 1024 },
+  { label: 'self-hosted fonts', bytes: fontBytes, max: 110 * 1024 },
 ];
 
 let failed = false;

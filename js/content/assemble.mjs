@@ -29,7 +29,7 @@ function applySettings(settings) {
   const html = document.documentElement;
   const media = (query) => window.matchMedia(query).matches;
   let theme = settings.theme || html.dataset.theme || "dawn";
-  if (theme === "system") theme = media("(prefers-color-scheme: dark)") ? "starlight" : "dawn";
+  if (theme === "system" || theme === "starlight") theme = "dawn";
   let motion = settings.motion || html.dataset.motion || "system";
   if (motion === "system") motion = media("(prefers-reduced-motion: reduce)") ? "reduce" : "full";
   html.dataset.theme = theme;
