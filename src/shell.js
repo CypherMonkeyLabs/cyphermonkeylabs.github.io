@@ -1,15 +1,3 @@
-function sameOriginPath(value) {
-  if (typeof value !== "string" || !value || value.length > 300) return "";
-  let url;
-  try {
-    url = new URL(value, window.location.origin);
-  } catch {
-    return "";
-  }
-  if (url.origin !== window.location.origin) return "";
-  return `${url.pathname}${url.search}${url.hash}`;
-}
-
 const KEY = "cml.studio";
 const THEMES = ["meadow", "cream", "mint", "peach"];
 const THEME_NAMES = {
@@ -133,9 +121,10 @@ function initPalette(state) {
     list.replaceChildren();
     rows.forEach((row, index) => {
       const li = document.createElement("li");
-      const href = row.href ? sameOriginPath(row.href) : "";
-      const el = document.createElement(href ? "a" : "button");
-      if (href) el.href = href;
+      const href = typeof row.href === "string" ? row.href : "";
+      const safe = href.startsWith("/") && !href.startsWith("//") && !href.includes(":");
+      const el = document.createElement(safe ? "a" : "button");
+      if (safe) el.href = href;
       else el.type = "button";
       el.setAttribute("role", "option");
       el.setAttribute("aria-selected", index === 0 ? "true" : "false");
@@ -214,8 +203,8 @@ function initPalette(state) {
   function choose() {
     const row = items[active];
     if (!row) return;
-    const href = row.href ? sameOriginPath(row.href) : "";
-    if (href) window.location.href = href;
+    const href = typeof row.href === "string" ? row.href : "";
+    if (href.startsWith("/") && !href.startsWith("//") && !href.includes(":")) window.location.href = href;
     else runCommand(row);
   }
 
@@ -363,12 +352,12 @@ function renderProgress() {
       list.append(item);
     } else {
       ids.forEach((id) => {
+        if (typeof id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return;
         const lab = byId.get(id);
-        const href = lab ? sameOriginPath(lab.href) : "";
-        if (!lab || !href) return;
+        if (!lab) return;
         const item = document.createElement("li");
         const link = document.createElement("a");
-        link.href = href;
+        link.href = `/labs/${id}/`;
         link.textContent = lab.title;
         item.append(link);
         list.append(item);
