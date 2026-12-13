@@ -162,6 +162,39 @@
     });
   }
 
+  function minutesText(min) {
+    var total = Math.round(min);
+    if (total < 60) return total + " min";
+    var h = Math.floor(total / 60);
+    var rest = total % 60;
+    return h + " h" + (rest ? " " + rest + " min" : "");
+  }
+
+  function renderVideo(mod) {
+    var box = el("div", "video-card");
+    box.dataset.videoFor = mod.id;
+    var frame = el("div", "video-frame");
+    var video = document.createElement("video");
+    video.controls = true;
+    video.setAttribute("preload", "none");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("src", mod.videoUrl);
+    video.setAttribute("aria-label", mod.title + " 1080p study video");
+    video.dataset.module = mod.id;
+    frame.appendChild(video);
+    box.appendChild(frame);
+    var meta = el("ul", "video-meta");
+    meta.appendChild(el("li", "", "⏱️ " + minutesText(mod.videoDurationMin)));
+    meta.appendChild(el("li", "", "💾 " + round2(mod.videoSizeMB).toFixed(1) + " MB"));
+    meta.appendChild(el("li", "", "🎞️ 1080p MP4"));
+    if (mod.videoSourceCount > 1) meta.appendChild(el("li", "", "🧩 " + mod.videoSourceCount + " parts in one lesson"));
+    box.appendChild(meta);
+    var links = el("div", "tools");
+    addLink(links, mod.videoUrl, "⬇️ Download / Open MP4");
+    box.appendChild(links);
+    return box;
+  }
+
   function renderModule(mod) {
     var row = el("article", "module");
     var box = document.createElement("input");
@@ -178,6 +211,7 @@
     body.appendChild(title);
     body.appendChild(el("p", "basis", mod.kind + " · " + mod.basis));
     if (mod.note) body.appendChild(el("p", "", mod.note));
+    if (mod.videoUrl) body.appendChild(renderVideo(mod));
     var tools = el("div", "tools");
     if (mod.href) {
       addLink(tools, mod.href, mod.verify === "browser-verify" ? "🌐 Open and verify in a browser" : "🔗 Open lesson");

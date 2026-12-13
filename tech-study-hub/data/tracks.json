@@ -71,7 +71,11 @@
           "hours": 0.98,
           "basis": "measured",
           "kind": "own-video",
-          "note": "Our own video series."
+          "note": "Our own video series.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/ac-1-amazon-connect-concepts-c0-c7.mp4",
+          "videoSizeMB": 170.8,
+          "videoDurationMin": 58.96,
+          "videoSourceCount": 8
         },
         {
           "id": "ac-2",
@@ -89,7 +93,11 @@
           "hours": 2.03,
           "basis": "measured",
           "kind": "own-video",
-          "note": "Our own videos."
+          "note": "Our own videos.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/ac-3-amazon-connect-mastery-c1-c6.mp4",
+          "videoSizeMB": 171.2,
+          "videoDurationMin": 121.79,
+          "videoSourceCount": 6
         },
         {
           "id": "ac-4",
@@ -221,7 +229,11 @@
           "hours": 0.54,
           "basis": "measured",
           "kind": "own-video",
-          "note": "Concepts only."
+          "note": "Concepts only.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/g-1-google-ccaas-concepts-c0-c6.mp4",
+          "videoSizeMB": 92.7,
+          "videoDurationMin": 32.59,
+          "videoSourceCount": 7
         },
         {
           "id": "g-2",
@@ -239,7 +251,11 @@
           "hours": 0.44,
           "basis": "measured",
           "kind": "own-video",
-          "note": "Play only the Google clips in this set."
+          "note": "Three Google CCaaS videos and three short clips, joined into one lesson.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/g-3-google-ccaas-architecture-and-clips.mp4",
+          "videoSizeMB": 91.1,
+          "videoDurationMin": 26.59,
+          "videoSourceCount": 6
         },
         {
           "id": "g-4",
@@ -340,7 +356,11 @@
           "hours": 0.49,
           "basis": "measured",
           "kind": "own-video",
-          "note": "Master video about 10 minutes, plus 7 clips."
+          "note": "The Webex Contact Center pack: the master video and its seven clips, joined into one lesson.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/w-1-webex-cc-pack-v2.mp4",
+          "videoSizeMB": 112.8,
+          "videoDurationMin": 29.72,
+          "videoSourceCount": 8
         },
         {
           "id": "w-2",
@@ -348,7 +368,11 @@
           "hours": 0.61,
           "basis": "measured",
           "kind": "own-video",
-          "note": "13 short lab videos across folders 01, 02, and 03."
+          "note": "13 short lab videos across folders 01, 02, and 03.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/w-2-webex-lab-series-01-03.mp4",
+          "videoSizeMB": 148.8,
+          "videoDurationMin": 36.56,
+          "videoSourceCount": 14
         },
         {
           "id": "w-3",
@@ -356,7 +380,11 @@
           "hours": 0.26,
           "basis": "measured",
           "kind": "own-video",
-          "note": "Two short lab folders."
+          "note": "Two short lab folders.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/w-3-webex-cucm-and-ucce-migration.mp4",
+          "videoSizeMB": 35.9,
+          "videoDurationMin": 15.55,
+          "videoSourceCount": 6
         },
         {
           "id": "w-4",
@@ -485,7 +513,11 @@
           "hours": 0.31,
           "basis": "measured",
           "kind": "own-video",
-          "note": "Ten short episodes."
+          "note": "Ten short episodes.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/n-1-nice-cxone-mastery-shorts.mp4",
+          "videoSizeMB": 127.1,
+          "videoDurationMin": 18.6,
+          "videoSourceCount": 10
         },
         {
           "id": "n-2",
@@ -493,7 +525,11 @@
           "hours": 0.42,
           "basis": "measured",
           "kind": "own-video",
-          "note": "About 25 minutes. Use it as a concept overview."
+          "note": "About 25 minutes. Use it as a concept overview.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/n-2-nice-cxone-explainer.mp4",
+          "videoSizeMB": 81.1,
+          "videoDurationMin": 25.18,
+          "videoSourceCount": 1
         },
         {
           "id": "n-3",
@@ -620,7 +656,11 @@
           "hours": 0.49,
           "basis": "measured",
           "kind": "own-video",
-          "note": "10 videos, about 29 minutes."
+          "note": "10 videos, about 29 minutes.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/cu-1-cisco-ucce-uccx-cuic.mp4",
+          "videoSizeMB": 72.3,
+          "videoDurationMin": 29.2,
+          "videoSourceCount": 10
         },
         {
           "id": "cu-2",
@@ -628,7 +668,11 @@
           "hours": 0.47,
           "basis": "measured",
           "kind": "own-video",
-          "note": "10 videos, about 28 minutes."
+          "note": "10 videos, about 28 minutes.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/cu-2-cisco-cucm-15-fast-forward.mp4",
+          "videoSizeMB": 57.7,
+          "videoDurationMin": 27.99,
+          "videoSourceCount": 10
         },
         {
           "id": "cu-3",
@@ -636,7 +680,11 @@
           "hours": 0.14,
           "basis": "measured",
           "kind": "own-video",
-          "note": "3 videos."
+          "note": "3 videos.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/cu-3-cisco-e911-lab-series.mp4",
+          "videoSizeMB": 18.8,
+          "videoDurationMin": 8.37,
+          "videoSourceCount": 3
         },
         {
           "id": "cu-4",
@@ -900,7 +948,11 @@
           "hours": 0.58,
           "basis": "measured",
           "kind": "own-video",
-          "note": "12 videos, about 35 minutes."
+          "note": "12 videos, about 35 minutes.",
+          "videoUrl": "https://github.com/CypherMonkeyLabs/tech-study-hub/releases/download/v1.0-videos/ms-1-teams-phone-and-dynamics-365.mp4",
+          "videoSizeMB": 92.3,
+          "videoDurationMin": 34.66,
+          "videoSourceCount": 12
         },
         {
           "id": "ms-2",
