@@ -1,0 +1,14 @@
+.lib { width: min(1120px, calc(100% - 32px)); margin: 8px auto 24px; display: grid; gap: 28px; }
+.lib section { background: #fff; border-radius: 18px; padding: 18px 20px; box-shadow: var(--shadow); }
+.lib-back { text-decoration: none; display: inline-block; }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin: 14px 0; }
+.vcard { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.vcard h3 { margin: 0 0 4px; font-size: 1.02rem; }
+.vmeta, .dim { color: var(--muted); font-size: 0.92rem; margin: 0 0 8px; }
+.vcard video { width: 100%; aspect-ratio: 16 / 9; background: #e7f8ff; border-radius: 10px; }
+.vlinks { margin: 8px 0 0; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--accent-soft); color: var(--accent-deep); }
+@media (max-width: 600px) { .lib section { padding: 14px; } th, td { padding: 8px; } }
