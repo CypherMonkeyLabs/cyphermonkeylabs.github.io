@@ -28,7 +28,7 @@ export function mountGuide() {
   const ans = document.createElement('p'); ans.className = 'guide-ans'; ans.setAttribute('aria-live', 'polite');
   QA.forEach(([q, f]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.addEventListener('click', async () => { ans.textContent = await f(); }); qs.append(b); });
   const jump = document.createElement('div'); jump.className = 'guide-actions';
-  [['Trailer', '#trailer'], ['Labs', '#labs'], ['About', '#about'], ['Contact', '#contact']].forEach(([t, h]) => { const a = document.createElement('a'); a.href = h; a.textContent = t; jump.append(a); });
+  [['Trailer', '#trailer'], ['Labs', '#labs'], ['About', '#about'], ['Contact', '/community/#contact']].forEach(([t, h]) => { const a = document.createElement('a'); a.href = h; a.textContent = t; jump.append(a); });
   const home = document.createElement('button'); home.type = 'button'; home.className = 'guide-home'; home.textContent = 'Put me back';
   panel.append(hi, qs, ans, jump, home);
 

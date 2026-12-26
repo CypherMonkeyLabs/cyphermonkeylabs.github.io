@@ -44,16 +44,30 @@
 </header>
 <div class="frame">
   <main id="main" class="page-main" tabindex="-1" data-pagefind-body>
-    <article class="prose">
+    <link rel="stylesheet" href="/css/about-lost.css">
+    <article class="studio-about">
+      <header class="studio-intro">
       <p class="eyebrow">About</p>
       <h1>Learning in public</h1>
-      <p>CypherMonkey Labs is a free community studio. The labs grow from a background in voice, video, and contact centers, and they now reach into AI and coding. They are practice rooms. They are not official training, and they do not speak for any company.</p>
-      <p>Free, open-source labs and tools for the community.</p>
+      <p class="lede">Free labs and tools for the community.</p>
       <p class="free-line">Always free. No fees, no services, no sales.</p>
-      <p>CypherMonkey Labs is a free, independent learning project. It is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names belong to their owners and are used so a learner can tell the labs apart.</p>
+      </header>
+      <section>
+      <h2>Inside the studio</h2>
+      <p>CypherMonkey Labs is a free community studio. The labs grow from a background in voice, video, and contact centers, and they now reach into AI and coding. They are practice rooms. They are not official training, and they do not speak for any company.</p>
       <p><strong>Not just fun, also good work.</strong></p>
-      <p>Code on this site and in the tool repositories is MIT. Learning content is shared under CC BY-NC-SA 4.0 unless a lab page says otherwise. The name, logo, and mascot are not part of that grant.</p>
+      </section>
+      <section>
+      <h2>Independence</h2>
+      <p>CypherMonkey Labs is a free, independent learning project. It is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names belong to their owners and are used so a learner can tell the labs apart.</p>
+      </section>
+      <section class="studio-license">
+      <h2>Code and content licenses</h2>
+      <p>Before reusing code or learning materials, check the project’s LICENSE file and any notices for the specific material.</p>
+      <p>This site’s MIT license covers code in <code>/js/trust</code>, <code>/css/trust.css</code>, <code>/worker</code>, and <code>/.github</code>.</p>
+      <p>CC BY-NC-SA 4.0 covers the text of the disclaimer, the privacy notice, and the documents in <code>/docs</code>. The name, logo, and mascot are excluded from this grant.</p>
       <p><a href="/privacy.html#licenses">Read the license notes</a></p>
+      </section>
     </article></main>
   <aside class="dock" id="dock" aria-label="Utility dock" data-pagefind-ignore>
     <div class="dock-tabs" role="tablist" aria-label="Dock">
@@ -73,7 +87,7 @@
         <label>Theme <select id="set-theme"><option value="meadow">Rainbow Meadow</option><option value="cream">Warm Cream Studio</option><option value="mint">Mint Sky Lab</option><option value="peach">Peach Blossom</option></select></label>
         <label>Text size <select id="set-text"><option value="sm">Small</option><option value="md" selected>Medium</option><option value="lg">Large</option><option value="xl">Extra large</option></select></label>
         <label class="checkline"><input id="set-calm" type="checkbox"> Calm mode</label>
-        <label class="checkline"><input id="set-motion" type="checkbox"> Reduce motion</label>
+        <label>Motion <select id="set-motion"><option value="system">Follow system</option><option value="reduce">Reduce motion</option><option value="full">Full motion</option></select></label>
         <label class="checkline"><input id="set-sound" type="checkbox"> UI sounds</label>
         <label class="checkline"><input id="set-narration" type="checkbox"> Narration</label>
         <label>Voice <select id="set-voice"></select></label>
@@ -149,9 +163,9 @@
     <a class="linktree" href="https://linktr.ee/CypherMonkey">Community links</a>
     <a href="https://github.com/CypherMonkeyLabs">GitHub</a>
   </div>
-  <p>Free, open-source labs and tools for the community. Always free. No fees, no services, no sales.</p>
+  <p>Free labs and tools for the community. Always free. No fees, no services, no sales.</p>
   <p>CypherMonkey Labs is a free, independent learning project. It is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names belong to their owners and are used so a learner can tell the labs apart.</p>
-  <p><strong>Not just fun, also good work.</strong> Code is MIT. Learning content is <a href="/privacy.html#licenses">CC BY-NC-SA 4.0</a>.</p>
+  <p><strong>Not just fun, also good work.</strong> See <a href="/privacy.html#licenses">which site code and text the MIT and CC BY-NC-SA 4.0 licenses cover</a>. Check each repository’s license before reuse.</p>
 </footer>
 <script type="application/json" id="lab-index">[{"id":"uc","title":"Unified Communications Lab","href":"/labs/uc/","track":"voice"},{"id":"amazon-connect","title":"Amazon Connect Lab","href":"/labs/amazon-connect/","track":"contact-center"},{"id":"microsoft-voice-cc","title":"Microsoft Voice & Contact Center Lab","href":"/labs/microsoft-voice-cc/","track":"voice"},{"id":"webex","title":"Webex Lab","href":"/labs/webex/","track":"voice"},{"id":"five9","title":"Five9 Lab","href":"/labs/five9/","track":"contact-center"},{"id":"genesys-cloud","title":"Genesys Cloud Lab","href":"/labs/genesys-cloud/","track":"contact-center"},{"id":"nice-cxone","title":"NICE CXone Lab","href":"/labs/nice-cxone/","track":"contact-center"},{"id":"sip-universe","title":"SIP Universe","href":"/labs/sip-universe/","track":"voice"},{"id":"ai-lab","title":"AI Lab","href":"/labs/ai-lab/","track":"ai"},{"id":"ba-lab","title":"BA Lab","href":"/labs/ba-lab/","track":"analysis"},{"id":"sutra-nexus","title":"Sutra Nexus","href":"/labs/sutra-nexus/","track":"languages"},{"id":"zoom-talkdesk-avaya","title":"Zoom, Talkdesk and Avaya Lab","href":"/labs/zoom-talkdesk-avaya/","track":"contact-center"},{"id":"cpaas","title":"CPaaS Lab","href":"/labs/cpaas/","track":"voice"},{"id":"python-lab","title":"Python Lab","href":"/labs/python-lab/","track":"ai"},{"id":"gemini-gems","title":"Gemini Gems Gallery","href":"/labs/gemini-gems/","track":"ai"}]</script>
 <script type="module" src="/assets/js/shell.js"></script>

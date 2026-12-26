@@ -19,7 +19,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  height: var(--header-h);
+  flex-wrap: wrap;
   min-height: var(--header-h);
   padding: 0 var(--space-4);
   background-color: color-mix(in srgb, var(--paper) 88%, transparent);
@@ -85,6 +85,7 @@
 .top-actions {
   margin-left: auto;
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -117,7 +118,7 @@
 
 kbd {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: calc(0.75rem * var(--text-scale));
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 0 5px;
@@ -199,6 +200,7 @@ kbd {
 .settings-grid,
 .shortcut-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   margin: 0;
   padding: 0;
@@ -207,6 +209,7 @@ kbd {
 
 .settings-grid label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 4px;
   font-size: var(--fs-100);
   color: var(--ink-2);
@@ -222,7 +225,7 @@ kbd {
   padding: 0 8px;
 }
 
-.checkline {
+.settings-grid .checkline {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -255,6 +258,7 @@ kbd {
 
 .tabbar {
   display: none;
+  overflow-x: auto;
   position: fixed;
   left: 0;
   right: 0;
@@ -265,8 +269,13 @@ kbd {
   background: color-mix(in srgb, var(--paper) 92%, transparent);
   backdrop-filter: blur(16px);
   border-top: 1px solid var(--line);
-  justify-content: space-around;
+  justify-content: safe space-around;
 }
+
+.tabbar a { flex: none; }
+.dock, .palette, .shortcuts, .topbar { overflow-wrap: anywhere; }
+.palette, .shortcuts { overflow: auto; grid-template-columns: minmax(0, 1fr); }
+.shortcuts-card { max-height: calc(100dvh - 32px); overflow: auto; }
 
 .palette {
   position: fixed;
@@ -280,6 +289,7 @@ kbd {
 }
 
 .palette-dialog {
+  justify-self: center;
   width: min(640px, 100%);
   background: var(--surface);
   color: var(--ink);
@@ -355,6 +365,7 @@ kbd {
 }
 
 @media (min-width: 1280px) {
+  .dock-close { display: none; }
   html:not([data-dock="closed"]) .frame {
     width: min(1440px, calc(100% - 48px));
     display: grid;
@@ -374,7 +385,10 @@ kbd {
 }
 
 @media (max-width: 1279px) {
+  .dock-close { margin: 8px; }
+  .topbar { position: relative; padding-block: 8px; }
   .dock {
+    display: none;
     position: fixed;
     z-index: 50;
     top: var(--header-h);
@@ -383,18 +397,24 @@ kbd {
     height: calc(100dvh - var(--header-h));
     border-radius: 0;
     overflow: auto;
-    transform: translateX(105%);
   }
 
-  html[data-dock="open"] .dock { transform: none; }
+  html[data-dock="open"] .dock { display: block; }
   html[data-dock="open"] .dock-backdrop { display: block; }
 }
 
-@media (max-width: 899px) {
-  .logo { white-space: nowrap; font-size: 0.95rem; }
+@media (max-width: 1099px) {
+  .logo { min-width: 0; font-size: calc(0.95rem * var(--text-scale)); }
+  .logo-mark { flex: none; }
   .topnav { display: none; }
   .tabbar { display: flex; }
   .frame { padding-bottom: 96px; }
   .site-footer { margin-bottom: 96px; }
   .kbd-desktop { display: none; }
+}
+
+@media (max-width: 34rem) {
+  .topbar { gap: 8px; padding-inline: 12px; }
+  .top-actions { width: 100%; margin: 0; }
+  .top-actions .icon-btn { flex: 1 1 auto; min-height: 44px; }
 }

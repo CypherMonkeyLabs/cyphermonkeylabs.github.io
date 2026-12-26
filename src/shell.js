@@ -1,3 +1,6 @@
+import "./labs.js";
+import { catalogRoutes } from "./catalog-routes.js";
+
 const KEY = "cml.studio";
 const THEMES = ["meadow", "cream", "mint", "peach"];
 const THEME_NAMES = {
@@ -7,19 +10,142 @@ const THEME_NAMES = {
   peach: "Peach Blossom",
 };
 
-function readStore() {
-  try {
-    const data = JSON.parse(localStorage.getItem(KEY) || "{}");
-    return data && typeof data === "object" ? data : {};
-  } catch {
-    return {};
+let lastState = { calm: document.documentElement.dataset.calm === "on" };
+let pending = {};
+let readable = false;
+let motionOverride;
+const progress = { visited: new Map(), bookmarks: new Map() };
+
+// A cached pre-paint script may have no motion event handlers.
+const legacyBoot = document.dispatchEvent(new CustomEvent("cml-motion-connect", { cancelable: true }));
+if (legacyBoot) {
+  let media;
+  try { media = window.matchMedia("(prefers-reduced-motion: reduce)"); } catch { /* Reduce by default. */ }
+  const root = document.documentElement.dataset;
+  function applyMotion(choice, source) {
+    const explicit = choice === "reduce" || choice === "full";
+    const value = explicit ? choice : (!media || media.matches ? "reduce" : "full");
+    root.motionSource = explicit ? source : "system";
+    root.motion = value;
+    const control = document.getElementById("set-motion");
+    if (control?.type === "checkbox") control.checked = value === "reduce";
+    else if (control) control.value = explicit ? choice : "system";
+  }
+  document.addEventListener("cml-motion", event => applyMotion(event.detail, "user"));
+  document.addEventListener("cml-motion-restore", event => {
+    const query = new URLSearchParams(location.search).get("motion");
+    if (["reduce", "full", "system"].includes(query)) applyMotion(query, "query");
+    else applyMotion(event.detail, "user");
+  });
+  const follow = () => {
+    if (root.motionSource === "system") applyMotion("system");
+  };
+  if (media?.addEventListener) media.addEventListener("change", follow);
+  else media?.addListener?.(follow);
+}
+
+function mergeProgress(state) {
+  for (const [key, changes] of Object.entries(progress)) {
+    if (!changes.size) continue;
+    const ids = new Set(Array.isArray(state[key]) ? state[key] : []);
+    for (const [id, present] of changes) {
+      if (present) ids.add(id);
+      else ids.delete(id);
+    }
+    state[key] = [...ids];
   }
 }
 
+function readStore(navigating = false) {
+  try {
+    const data = JSON.parse(localStorage.getItem(KEY) || "{}");
+    if (!data || typeof data !== "object" || Array.isArray(data)) throw new TypeError();
+    lastState = { ...data, ...pending };
+    mergeProgress(lastState);
+    readable = true;
+  } catch {
+    // Never overwrite progress if the current stored record couldn't be read.
+    readable = false;
+  }
+  if (readable) {
+    const calm = Boolean(lastState.calm);
+    const root = document.documentElement;
+    if ((root.dataset.calm === "on") !== calm) root.dataset.calm = calm ? "on" : "off";
+    const control = document.getElementById("set-calm");
+    if (control) control.checked = calm;
+  }
+  if (!motionOverride && (readable || (legacyBoot && (navigating || !document.documentElement.dataset.motionSource)))) {
+    const detail = lastState.motionChoice || (lastState.motion === "reduce" ? "reduce" : "system");
+    document.dispatchEvent(new CustomEvent("cml-motion-restore", { detail }));
+  }
+  return lastState;
+}
+
+function restorePreferences() {
+  motionOverride = undefined;
+  readStore(true);
+}
+window.addEventListener("popstate", restorePreferences);
+window.addEventListener("pageshow", event => {
+  if (event.persisted) restorePreferences();
+});
+
 function writeStore(patch) {
-  const next = { ...readStore(), ...patch };
-  localStorage.setItem(KEY, JSON.stringify(next));
-  return next;
+  readStore();
+  Object.assign(pending, patch);
+  if (patch.motion) {
+    motionOverride = patch.motion;
+    pending.motion = undefined;
+    pending.motionChoice = patch.motion === "system" ? undefined : patch.motion;
+    document.dispatchEvent(new CustomEvent("cml-motion", { detail: patch.motion }));
+  }
+  lastState = { ...lastState, ...pending };
+  const calm = document.getElementById("set-calm");
+  if (calm && "calm" in patch) calm.checked = patch.calm;
+  mergeProgress(lastState);
+  if (readable) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(lastState));
+      pending = {};
+      progress.visited.clear();
+      progress.bookmarks.clear();
+    } catch { /* Keep unsaved changes in this tab. */ }
+  }
+  if (motionOverride) {
+    const url = new URL(location.href);
+    const unsaved = "motion" in pending;
+    if (unsaved) url.searchParams.set("motion", motionOverride);
+    else if (url.searchParams.has("motion")) url.searchParams.delete("motion");
+    try {
+      if (url.href !== location.href) history.replaceState(history.state, "", url);
+      if (!unsaved) motionOverride = undefined;
+    } catch { /* Retain the local override until navigation or a successful retry. */ }
+  }
+  return lastState;
+}
+
+function initAnnouncements() {
+  const status = document.createElement("div");
+  status.className = "visually-hidden";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-atomic", "true");
+  document.body.append(status);
+  document.addEventListener("cml-demo-status", event => { status.textContent = event.detail; });
+  const root = document.documentElement;
+  function describe() {
+    const { motion, motionSource, calm } = root.dataset;
+    const mode = motion === "full" ? "Full motion" : "Reduced motion";
+    const source = motionSource === "system" ? "following system" :
+      motionSource === "query" ? "from URL" : "selected";
+    if (calm === "on") return "Calm mode on. Demos stay static. Preference: " + mode + ", " + source + ".";
+    return mode + ", " + source + ". Calm mode off.";
+  }
+  let previous = describe();
+  new MutationObserver(() => {
+    const message = describe();
+    if (message !== previous) status.textContent = message;
+    previous = message;
+  }).observe(root, { attributeFilter: ["data-motion", "data-motion-source", "data-calm"] });
 }
 
 function typingTarget(event) {
@@ -49,7 +175,6 @@ function applyChrome(state) {
   root.dataset.theme = THEMES.includes(state.theme) ? state.theme : "meadow";
   root.dataset.text = state.text || "md";
   root.dataset.calm = state.calm ? "on" : "off";
-  root.dataset.motion = state.motion === "reduce" ? "reduce" : "full";
   const color = document.getElementById("theme-color");
   const papers = { meadow: "#FFFDF7", cream: "#FFF8EE", mint: "#F4FBFA", peach: "#FFF6F3" };
   if (color) color.setAttribute("content", papers[root.dataset.theme] || papers.meadow);
@@ -68,16 +193,8 @@ function loadPagefind() {
   return pagefindPromise;
 }
 
-function labIndex() {
-  const node = document.getElementById("lab-index");
-  if (!node) return [];
-  try {
-    const rows = JSON.parse(node.textContent || "[]");
-    return Array.isArray(rows) ? rows : [];
-  } catch {
-    return [];
-  }
-}
+// Module scripts run after parsing, including on cached pages.
+const catalog = catalogRoutes(document.getElementById("lab-index")?.textContent);
 
 function commands() {
   return [
@@ -91,72 +208,45 @@ function commands() {
     { title: "Toggle dock", run: "dock", hint: "." },
     { title: "Toggle motion", run: "motion", hint: "m" },
     { title: "Keyboard shortcuts", run: "help", hint: "?" },
-    ...labIndex().map((lab) => ({ title: lab.title, href: lab.href, hint: lab.track || "lab" })),
+    ...catalog.commands,
   ];
 }
 
-function openLayer(node) {
+const openers = new WeakMap();
+const blocked = new Set();
+function openLayer(node, trigger) {
   if (!node) return;
+  if (node.hidden) {
+    const other = document.getElementById(node.id === "palette" ? "shortcuts" : "palette");
+    closeLayer(other);
+    openers.set(node, trigger || document.activeElement);
+    for (const sibling of node.parentElement.children) {
+      if (sibling === node || sibling.hasAttribute("inert")) continue;
+      sibling.setAttribute("inert", "");
+      blocked.add(sibling);
+    }
+  }
   node.hidden = false;
-  const focusable = node.querySelector("input, button, a");
+  const focusable = node.id === "palette" ? document.getElementById("palette-input") : node.querySelector("button");
   focusable?.focus();
 }
 
 function closeLayer(node) {
-  if (!node) return;
+  if (!node || node.hidden) return;
   node.hidden = true;
-}
-
-function setKnownHref(el, href) {
-  if (href === "/") { el.href = "/"; return true; }
-  if (href === "/labs/" || href === "/labs") { el.href = "/labs/"; return true; }
-  if (href === "/ecosystem/" || href === "/ecosystem") { el.href = "/ecosystem/"; return true; }
-  if (href === "/open-source/" || href === "/open-source") { el.href = "/open-source/"; return true; }
-  if (href === "/community/" || href === "/community") { el.href = "/community/"; return true; }
-  if (href === "/about/" || href === "/about") { el.href = "/about/"; return true; }
-  if (href === "/privacy.html") { el.href = "/privacy.html"; return true; }
-  if (href === "/labs/uc/" || href === "/labs/uc") { el.href = "/labs/uc/"; return true; }
-  if (href === "/labs/amazon-connect/" || href === "/labs/amazon-connect") { el.href = "/labs/amazon-connect/"; return true; }
-  if (href === "/labs/microsoft-voice-cc/" || href === "/labs/microsoft-voice-cc") { el.href = "/labs/microsoft-voice-cc/"; return true; }
-  if (href === "/labs/webex/" || href === "/labs/webex") { el.href = "/labs/webex/"; return true; }
-  if (href === "/labs/five9/" || href === "/labs/five9") { el.href = "/labs/five9/"; return true; }
-  if (href === "/labs/genesys-cloud/" || href === "/labs/genesys-cloud") { el.href = "/labs/genesys-cloud/"; return true; }
-  if (href === "/labs/nice-cxone/" || href === "/labs/nice-cxone") { el.href = "/labs/nice-cxone/"; return true; }
-  if (href === "/labs/sip-universe/" || href === "/labs/sip-universe") { el.href = "/labs/sip-universe/"; return true; }
-  if (href === "/labs/ai-lab/" || href === "/labs/ai-lab") { el.href = "/labs/ai-lab/"; return true; }
-  if (href === "/labs/ba-lab/" || href === "/labs/ba-lab") { el.href = "/labs/ba-lab/"; return true; }
-  if (href === "/labs/sutra-nexus/" || href === "/labs/sutra-nexus") { el.href = "/labs/sutra-nexus/"; return true; }
-  if (href === "/labs/zoom-talkdesk-avaya/" || href === "/labs/zoom-talkdesk-avaya") { el.href = "/labs/zoom-talkdesk-avaya/"; return true; }
-  if (href === "/labs/cpaas/" || href === "/labs/cpaas") { el.href = "/labs/cpaas/"; return true; }
-  if (href === "/labs/python-lab/" || href === "/labs/python-lab") { el.href = "/labs/python-lab/"; return true; }
-  if (href === "/labs/gemini-gems/" || href === "/labs/gemini-gems") { el.href = "/labs/gemini-gems/"; return true; }
-  return false;
-}
-
-function goKnown(href) {
-  if (href === "/") { window.location.href = "/"; return true; }
-  if (href === "/labs/" || href === "/labs") { window.location.href = "/labs/"; return true; }
-  if (href === "/ecosystem/" || href === "/ecosystem") { window.location.href = "/ecosystem/"; return true; }
-  if (href === "/open-source/" || href === "/open-source") { window.location.href = "/open-source/"; return true; }
-  if (href === "/community/" || href === "/community") { window.location.href = "/community/"; return true; }
-  if (href === "/about/" || href === "/about") { window.location.href = "/about/"; return true; }
-  if (href === "/privacy.html") { window.location.href = "/privacy.html"; return true; }
-  if (href === "/labs/uc/" || href === "/labs/uc") { window.location.href = "/labs/uc/"; return true; }
-  if (href === "/labs/amazon-connect/" || href === "/labs/amazon-connect") { window.location.href = "/labs/amazon-connect/"; return true; }
-  if (href === "/labs/microsoft-voice-cc/" || href === "/labs/microsoft-voice-cc") { window.location.href = "/labs/microsoft-voice-cc/"; return true; }
-  if (href === "/labs/webex/" || href === "/labs/webex") { window.location.href = "/labs/webex/"; return true; }
-  if (href === "/labs/five9/" || href === "/labs/five9") { window.location.href = "/labs/five9/"; return true; }
-  if (href === "/labs/genesys-cloud/" || href === "/labs/genesys-cloud") { window.location.href = "/labs/genesys-cloud/"; return true; }
-  if (href === "/labs/nice-cxone/" || href === "/labs/nice-cxone") { window.location.href = "/labs/nice-cxone/"; return true; }
-  if (href === "/labs/sip-universe/" || href === "/labs/sip-universe") { window.location.href = "/labs/sip-universe/"; return true; }
-  if (href === "/labs/ai-lab/" || href === "/labs/ai-lab") { window.location.href = "/labs/ai-lab/"; return true; }
-  if (href === "/labs/ba-lab/" || href === "/labs/ba-lab") { window.location.href = "/labs/ba-lab/"; return true; }
-  if (href === "/labs/sutra-nexus/" || href === "/labs/sutra-nexus") { window.location.href = "/labs/sutra-nexus/"; return true; }
-  if (href === "/labs/zoom-talkdesk-avaya/" || href === "/labs/zoom-talkdesk-avaya") { window.location.href = "/labs/zoom-talkdesk-avaya/"; return true; }
-  if (href === "/labs/cpaas/" || href === "/labs/cpaas") { window.location.href = "/labs/cpaas/"; return true; }
-  if (href === "/labs/python-lab/" || href === "/labs/python-lab") { window.location.href = "/labs/python-lab/"; return true; }
-  if (href === "/labs/gemini-gems/" || href === "/labs/gemini-gems") { window.location.href = "/labs/gemini-gems/"; return true; }
-  return false;
+  if (node === document.getElementById("palette")) {
+    const input = document.getElementById("palette-input");
+    input?.setAttribute("aria-expanded", "false");
+    input?.removeAttribute("aria-activedescendant");
+  }
+  for (const sibling of blocked) sibling.removeAttribute("inert");
+  blocked.clear();
+  const opener = openers.get(node);
+  opener?.focus?.();
+  if (!opener || document.activeElement !== opener || opener === document.body) {
+    document.querySelector("[data-cmd='palette']")?.focus();
+  }
+  openers.delete(node);
 }
 
 function initPalette(state) {
@@ -166,18 +256,28 @@ function initPalette(state) {
   if (!root || !input || !list) return { open() {}, close() {} };
   let items = [];
   let active = 0;
+  let generation = 0;
+  input.setAttribute("role", "combobox");
+  input.setAttribute("aria-controls", "palette-list");
+  input.setAttribute("aria-autocomplete", "list");
+  input.setAttribute("aria-expanded", String(!root.hidden));
 
   function paint(rows) {
     items = rows;
     active = 0;
+    input.removeAttribute("aria-activedescendant");
     list.replaceChildren();
+    list.scrollTop = 0;
     rows.forEach((row, index) => {
       const li = document.createElement("li");
+      li.setAttribute("role", "presentation");
       const anchor = document.createElement("a");
-      const known = setKnownHref(anchor, row.href);
+      const known = catalog.navigate(anchor, row.href);
       const el = known ? anchor : document.createElement("button");
       if (!known) el.type = "button";
       el.setAttribute("role", "option");
+      el.id = "palette-option-" + index;
+      el.tabIndex = -1;
       el.setAttribute("aria-selected", index === 0 ? "true" : "false");
       const label = document.createElement("span");
       label.textContent = row.title;
@@ -188,13 +288,15 @@ function initPalette(state) {
         el.append(hint);
       }
       el.addEventListener("click", (event) => {
-        if (!row.href) {
+        if (known) closeLayer(root);
+        else if (!row.href) {
           event.preventDefault();
           runCommand(row);
         }
       });
       li.append(el);
       list.append(li);
+      if (!index) input.setAttribute("aria-activedescendant", el.id);
     });
   }
 
@@ -203,44 +305,46 @@ function initPalette(state) {
       applyChrome(writeStore({ theme: row.theme }));
       beep(readStore());
     }
+    closeLayer(root);
     if (row.run === "dock") toggleDock();
     if (row.run === "motion") {
       const motion = document.documentElement.dataset.motion === "reduce" ? "full" : "reduce";
-      applyChrome(writeStore({ motion }));
+      writeStore({ motion });
     }
     if (row.run === "help") openLayer(document.getElementById("shortcuts"));
-    closeLayer(root);
   }
 
   async function search(query) {
+    const request = ++generation;
     const q = query.trim().toLowerCase();
     const local = commands().filter((row) => !q || row.title.toLowerCase().includes(q));
-    if (!q) {
-      paint(local.slice(0, 12));
-      return;
-    }
+    paint(local.slice(0, 12));
+    if (!q) return;
     const api = await loadPagefind();
-    if (!api) {
-      paint(local.slice(0, 12));
-      return;
-    }
+    if (!api || request !== generation || root.hidden) return;
     try {
       const found = await api.search(query);
+      if (request !== generation || root.hidden) return;
       const remote = [];
       for (const result of (found.results || []).slice(0, 8)) {
         const data = await result.data();
-        remote.push({ title: data.meta?.title || data.url, href: data.url, hint: "page" });
+        if (request !== generation || root.hidden) return;
+        const href = catalog.resolve(data.url);
+        if (href) remote.push({ title: data.meta?.title || href, href, hint: "page" });
       }
       const seen = new Set();
-      paint([...local, ...remote].filter((row) => {
+      const rows = [...local, ...remote].filter((row) => {
         const key = row.href || row.title;
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
-      }).slice(0, 12));
-    } catch {
-      paint(local.slice(0, 12));
-    }
+      }).slice(0, 12);
+      if (rows.length > items.length) {
+        const selected = active;
+        paint(rows);
+        move(selected);
+      }
+    } catch { /* Keep the local results and keyboard selection. */ }
   }
 
   function move(delta) {
@@ -248,13 +352,18 @@ function initPalette(state) {
     active = (active + delta + items.length) % items.length;
     [...list.querySelectorAll("[role='option']")].forEach((el, index) => {
       el.setAttribute("aria-selected", index === active ? "true" : "false");
+      if (index === active) {
+        input.setAttribute("aria-activedescendant", el.id);
+        el.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
     });
   }
 
   function choose() {
     const row = items[active];
     if (!row) return;
-    if (!goKnown(row.href)) runCommand(row);
+    if (catalog.navigate(window.location, row.href)) closeLayer(root);
+    else runCommand(row);
   }
 
   input.addEventListener("input", () => { void search(input.value); });
@@ -262,13 +371,19 @@ function initPalette(state) {
     if (event.key === "ArrowDown") { event.preventDefault(); move(1); }
     else if (event.key === "ArrowUp") { event.preventDefault(); move(-1); }
     else if (event.key === "Enter") { event.preventDefault(); choose(); }
-    else if (event.key === "Escape") closeLayer(root);
   });
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "btn-quiet";
+  close.textContent = "Close search";
+  close.addEventListener("click", () => closeLayer(root));
+  list.parentElement.append(close);
   root.addEventListener("click", (event) => { if (event.target === root) closeLayer(root); });
 
   return {
-    open() {
-      openLayer(root);
+    open(trigger) {
+      input.setAttribute("aria-expanded", "true");
+      openLayer(root, trigger);
       input.value = "";
       void search("");
       beep(readStore());
@@ -286,12 +401,20 @@ function toggleDock() {
   const button = document.querySelector("[data-cmd='dock']");
   const isOpen = wide ? root.dataset.dock !== "closed" : root.dataset.dock === "open";
   button?.setAttribute("aria-pressed", isOpen ? "true" : "false");
+  if (!isOpen) button?.focus();
+  if (isOpen && !wide) document.querySelector("[data-dock-tab][aria-selected=true]")?.focus();
   writeStore({ dock: root.dataset.dock || "" });
 }
 
 function initDock() {
   const tabs = [...document.querySelectorAll("[data-dock-tab]")];
   const panels = [...document.querySelectorAll("[data-dock-panel]")];
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "btn dock-close";
+  close.textContent = "Close dock";
+  close.addEventListener("click", toggleDock);
+  document.getElementById("dock")?.prepend(close);
   tabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       const id = tab.getAttribute("data-dock-tab");
@@ -300,15 +423,22 @@ function initDock() {
     });
   });
   document.querySelector("[data-cmd='dock']")?.addEventListener("click", toggleDock);
-  document.querySelector("[data-dock-backdrop]")?.addEventListener("click", () => {
-    document.documentElement.dataset.dock = "";
-    document.querySelector("[data-cmd='dock']")?.setAttribute("aria-pressed", "false");
-  });
+  document.querySelector("[data-dock-backdrop]")?.addEventListener("click", toggleDock);
   const stored = readStore();
   if (stored.dock === "closed") document.documentElement.dataset.dock = "closed";
   if (stored.dock === "open" && !window.matchMedia("(min-width: 1280px)").matches) {
     document.documentElement.dataset.dock = "open";
   }
+  const wide = window.matchMedia("(min-width: 1280px)");
+  function syncDock() {
+    const dock = document.documentElement.dataset.dock;
+    const open = wide.matches ? dock !== "closed" : dock === "open";
+    const button = document.querySelector("[data-cmd='dock']");
+    button?.setAttribute("aria-pressed", String(open));
+    if (!open && document.activeElement.closest(".dock")) button?.focus();
+  }
+  wide.addEventListener?.("change", syncDock);
+  syncDock();
 }
 
 function initSettings() {
@@ -324,7 +454,9 @@ function initSettings() {
   if (theme) theme.value = THEMES.includes(state.theme) ? state.theme : "meadow";
   if (text) text.value = state.text || "md";
   if (calm) calm.checked = Boolean(state.calm);
-  if (motion) motion.checked = state.motion === "reduce" || document.documentElement.dataset.motion === "reduce";
+  const { motionSource, motion: effective } = document.documentElement.dataset;
+  if (motion?.type === "checkbox") motion.checked = effective === "reduce";
+  else if (motion) motion.value = motionSource === "system" ? "system" : effective;
   if (sound) sound.checked = Boolean(state.sound);
   if (narration) narration.checked = Boolean(state.narration);
   if (rate) rate.value = String(state.rate || 1);
@@ -349,29 +481,21 @@ function initSettings() {
   fillVoices();
   window.speechSynthesis?.addEventListener("voiceschanged", fillVoices);
 
-  function snapshot() {
-    return writeStore({
-      theme: theme?.value || "meadow",
-      text: text?.value || "md",
-      calm: Boolean(calm?.checked),
-      motion: motion?.checked ? "reduce" : "full",
-      sound: Boolean(sound?.checked),
-      narration: Boolean(narration?.checked),
-      voice: voice?.value || "",
-      rate: Number(rate?.value || 1),
-    });
-  }
-
-  [theme, text, calm, motion, sound, narration, voice, rate].forEach((el) => {
+  const fields = { theme, text, calm, motion, sound, narration, voice, rate };
+  Object.entries(fields).forEach(([key, el]) => {
     el?.addEventListener("change", () => {
-      const next = snapshot();
+      let value = el.value;
+      if (el === calm || el === sound || el === narration) value = el.checked;
+      if (el === rate) value = Number(value || 1);
+      if (el === motion && el.type === "checkbox") value = el.checked ? "reduce" : "full";
+      const next = writeStore({ [key]: value });
       applyChrome(next);
       if (el === sound) beep(next);
     });
   });
 
   document.getElementById("set-read")?.addEventListener("click", () => {
-    const next = snapshot();
+    const next = readStore();
     if (!next.narration || !window.speechSynthesis) return;
     const main = document.getElementById("main");
     const utterance = new SpeechSynthesisUtterance((main?.innerText || "").slice(0, 3500));
@@ -387,26 +511,22 @@ function renderProgress() {
   const box = document.getElementById("progress-box");
   if (!box) return;
   const state = readStore();
-  const labs = labIndex();
-  const byId = new Map(labs.map((item) => [item.id, item]));
   box.replaceChildren();
   const add = (title, ids) => {
     const heading = document.createElement("p");
     heading.textContent = title;
     const list = document.createElement("ul");
     list.className = "mini-list";
-    if (!ids.length) {
+    const rows = catalog.saved(ids);
+    if (!rows.length) {
       const item = document.createElement("li");
       item.textContent = "None yet.";
       list.append(item);
     } else {
-      ids.forEach((id) => {
-        if (typeof id !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id)) return;
-        const lab = byId.get(id);
-        if (!lab) return;
+      rows.forEach((lab) => {
         const item = document.createElement("li");
         const link = document.createElement("a");
-        if (!setKnownHref(link, `/labs/${id}/`)) return;
+        if (!catalog.navigate(link, lab.href)) return;
         link.textContent = lab.title;
         item.append(link);
         list.append(item);
@@ -421,22 +541,19 @@ function renderProgress() {
 function initProgress() {
   const lab = document.body.dataset.lab;
   if (lab) {
-    const state = readStore();
-    const visited = new Set(state.visited || []);
-    visited.add(lab);
-    writeStore({ visited: [...visited] });
+    progress.visited.set(lab, true);
+    writeStore({});
   }
   const button = document.querySelector("[data-bookmark]");
   if (button && lab) {
-    const saved = new Set(readStore().bookmarks || []).has(lab);
+    const { bookmarks } = readStore();
+    const saved = Array.isArray(bookmarks) && bookmarks.includes(lab);
     button.setAttribute("aria-pressed", saved ? "true" : "false");
     button.textContent = saved ? "Bookmarked" : "Bookmark";
     button.addEventListener("click", () => {
-      const current = new Set(readStore().bookmarks || []);
-      if (current.has(lab)) current.delete(lab);
-      else current.add(lab);
-      writeStore({ bookmarks: [...current] });
-      const on = current.has(lab);
+      const on = button.getAttribute("aria-pressed") !== "true";
+      progress.bookmarks.set(lab, on);
+      writeStore({});
       button.setAttribute("aria-pressed", on ? "true" : "false");
       button.textContent = on ? "Bookmarked" : "Bookmark";
       renderProgress();
@@ -445,98 +562,111 @@ function initProgress() {
   renderProgress();
 }
 
-function initLabs() {
-  const grid = document.getElementById("lab-grid");
-  if (!grid) return;
-  const form = document.getElementById("lab-filters");
-  const cards = [...grid.querySelectorAll("[data-domain]")];
-  const params = new URLSearchParams(location.search);
-  const fields = ["domain", "level", "time"];
-  fields.forEach((name) => {
-    const el = form?.elements.namedItem(name);
-    if (el && params.get(name)) el.value = params.get(name);
-  });
-  const apply = () => {
-    const domain = form?.elements.namedItem("domain")?.value || "";
-    const level = form?.elements.namedItem("level")?.value || "";
-    const time = form?.elements.namedItem("time")?.value || "";
-    let shown = 0;
-    cards.forEach((card) => {
-      const ok = (!domain || card.dataset.domain === domain)
-        && (!level || card.dataset.level === level)
-        && (!time || card.dataset.time === time);
-      card.hidden = !ok;
-      if (ok) shown += 1;
-    });
-    const count = document.getElementById("lab-count");
-    if (count) count.textContent = `${shown} labs`;
-    const next = new URLSearchParams();
-    if (domain) next.set("domain", domain);
-    if (level) next.set("level", level);
-    if (time) next.set("time", time);
-    const query = next.toString();
-    history.replaceState(null, "", query ? `?${query}` : location.pathname);
-  };
-  form?.addEventListener("change", apply);
-  form?.addEventListener("submit", (event) => { event.preventDefault(); apply(); });
-  apply();
-}
-
 function initMap() {
-  const scene = document.getElementById("map-scene");
-  if (!scene) return;
-  let scale = 1;
-  const draw = () => { scene.setAttribute("transform", `translate(40 20) scale(${scale})`); };
-  const setScale = (value) => { scale = Math.min(2.4, Math.max(0.7, value)); draw(); };
-  document.getElementById("map-in")?.addEventListener("click", () => setScale(scale + 0.2));
-  document.getElementById("map-out")?.addEventListener("click", () => setScale(scale - 0.2));
-  document.getElementById("map-reset")?.addEventListener("click", () => setScale(1));
-  const svg = scene.ownerSVGElement;
-  svg?.addEventListener("wheel", (event) => {
-    if (!event.ctrlKey && !event.metaKey) return;
-    event.preventDefault();
-    setScale(scale + (event.deltaY < 0 ? 0.1 : -0.1));
-  }, { passive: false });
+  const svg = document.getElementById("map-scene")?.ownerSVGElement;
+  const bar = document.querySelector(".zoom-bar");
+  if (!svg || !bar) return;
+  const frame = svg.parentElement;
+  const plus = bar.querySelector("#map-in");
+  const minus = bar.querySelector("#map-out");
+  const reset = bar.querySelector("#map-reset");
+  const output = bar.querySelector("output");
+  if (!plus || !minus || !reset) return;
+  const hint = frame.nextElementSibling;
+  if (hint?.matches(".hint") && hint.textContent.includes("Ctrl or Command and scroll")) {
+    hint.textContent = "Use Zoom in, Zoom out or Reset. Scroll within the map. Each shape is a link.";
+  }
+  let percent = 100;
+  function resize(value) {
+    percent = Math.max(80, Math.min(240, value));
+    svg.style.width = "calc(" + percent + "% * var(--text-scale, 1))";
+    svg.style.minWidth = "calc(52.5rem * " + (percent / 100) + " * var(--text-scale, 1))";
+    if (output) output.textContent = percent + "%";
+    plus.setAttribute("aria-disabled", String(percent === 240));
+    minus.setAttribute("aria-disabled", String(percent === 80));
+  }
+  plus.addEventListener("click", () => {
+    if (percent < 240) resize(percent + 20);
+  });
+  minus.addEventListener("click", () => {
+    if (percent > 80) resize(percent - 20);
+  });
+  reset.addEventListener("click", () => {
+    resize(100);
+    frame.scrollLeft = frame.scrollTop = 0;
+  });
+  resize(100);
+  bar.hidden = false;
 }
 
 function initGlossary() {
-  const input = document.getElementById("glossary-search");
-  const cards = [...document.querySelectorAll("[data-term]")];
-  if (!input || !cards.length) return;
-  input.addEventListener("input", () => {
-    const q = input.value.trim().toLowerCase();
-    cards.forEach((card) => {
-      const hay = card.getAttribute("data-term") || "";
-      card.hidden = q ? !hay.includes(q) : false;
-    });
-  });
-}
-
-async function initRepos() {
-  const tiles = [...document.querySelectorAll("[data-repo]")];
-  if (!tiles.length) return;
-  await Promise.all(tiles.map(async (tile) => {
-    const name = tile.getAttribute("data-repo");
-    try {
-      const response = await fetch(`https://api.github.com/repos/CypherMonkeyLabs/${name}`, {
-        headers: { accept: "application/vnd.github+json" },
-      });
-      if (!response.ok) return;
-      const data = await response.json();
-      const desc = tile.querySelector("[data-repo-desc]");
-      const stars = tile.querySelector("[data-repo-stars]");
-      if (desc && data.description) desc.textContent = data.description;
-      if (stars) stars.textContent = `${data.stargazers_count || 0} stars · MIT`;
-    } catch {
-      /* Static copy stays when the network is unavailable. */
+  for (const input of document.querySelectorAll("#glossary-search, #lab-search")) {
+    const controls = input.closest(".eco-filter");
+    const section = input.closest("section");
+    if (!section) continue;
+    const status = controls?.querySelector('[role="status"]');
+    const glossary = input.id === "glossary-search";
+    const noun = glossary ? "term" : "lab";
+    const items = [...section.querySelectorAll(glossary ? "[data-term]" : ".eco-labs li")];
+    const letters = [...section.querySelectorAll(".alpha a")];
+    function filter() {
+      const query = input.value.trim().toLowerCase();
+      let count = 0;
+      for (const item of items) {
+        item.hidden = !(item.dataset.term || item.textContent).toLowerCase().includes(query);
+        if (!item.hidden) count++;
+      }
+      for (const link of letters) {
+        const group = document.getElementById(link.hash.slice(1))?.closest("section");
+        if (!group) continue;
+        link.hidden = group.hidden = !group.querySelector("[data-term]:not([hidden])");
+      }
+      if (status) status.textContent = count
+        ? count + " of " + items.length + " " + noun + "s"
+        : "No matching " + noun + "s. Try another search or clear the filter.";
     }
-  }));
+    function clear() {
+      input.value = "";
+      filter();
+    }
+    controls?.querySelector("button")?.addEventListener("click", () => {
+      clear();
+      input.focus();
+    });
+    input.addEventListener("input", filter);
+    if (controls) controls.hidden = false;
+    filter();
+    if (glossary) {
+      const reveal = (hash) => {
+        let id;
+        try { id = decodeURIComponent(hash.slice(1)); }
+        catch { return; }
+        const target = document.getElementById(id);
+        if (target && section.contains(target) && target.closest("[hidden]")) {
+          clear();
+          target.scrollIntoView();
+        }
+      };
+      window.addEventListener("hashchange", () => reveal(location.hash));
+      document.addEventListener("click", (event) => {
+        if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const href = event.target.closest("a")?.getAttribute("href");
+        if (!href) return;
+        let url;
+        try { url = new URL(href, document.baseURI); }
+        catch { return; }
+        if (url.origin === location.origin && url.pathname === location.pathname && url.hash) reveal(url.hash);
+      });
+      reveal(location.hash);
+    }
+  }
 }
 
 function initKeys(palette) {
   let chord = "";
   let timer = 0;
   const routes = { l: "/labs/", e: "/ecosystem/", o: "/open-source/" };
+
   document.addEventListener("keydown", (event) => {
     const key = event.key;
     if ((event.metaKey || event.ctrlKey) && key.toLowerCase() === "k") {
@@ -545,8 +675,27 @@ function initKeys(palette) {
       return;
     }
     if (key === "Escape") {
+      if (document.querySelector(".palette:not([hidden]), .shortcuts:not([hidden])")) event.preventDefault();
+      if (document.documentElement.dataset.dock === "open" &&
+          !document.querySelector(".palette:not([hidden]), .shortcuts:not([hidden])") &&
+          !window.matchMedia("(min-width: 1280px)").matches) {
+        toggleDock();
+        return;
+      }
       closeLayer(document.getElementById("palette"));
       closeLayer(document.getElementById("shortcuts"));
+      return;
+    }
+    const modal = document.querySelector(".palette:not([hidden]), .shortcuts:not([hidden])");
+    if (modal) {
+      if (key === "Tab") {
+        event.preventDefault();
+        const stops = [...modal.querySelectorAll("input, button:not([role=option])")];
+        const index = stops.indexOf(document.activeElement);
+        const next = index < 0 ? (event.shiftKey ? stops.length - 1 : 0)
+          : (index + (event.shiftKey ? -1 : 1) + stops.length) % stops.length;
+        stops[next]?.focus();
+      }
       return;
     }
     if (typingTarget(event)) return;
@@ -562,10 +711,9 @@ function initKeys(palette) {
       return;
     }
     if (key === "m" && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      if (event.repeat) return;
       const motion = document.documentElement.dataset.motion === "reduce" ? "full" : "reduce";
-      applyChrome(writeStore({ motion }));
-      const box = document.getElementById("set-motion");
-      if (box) box.checked = motion === "reduce";
+      writeStore({ motion });
       return;
     }
     if (key === "g" && !event.metaKey && !event.ctrlKey) {
@@ -579,21 +727,20 @@ function initKeys(palette) {
       window.location.href = routes[key];
     }
   });
-  document.querySelector("[data-cmd='palette']")?.addEventListener("click", () => palette.open());
-  document.querySelector("[data-shortcuts]")?.addEventListener("click", () => openLayer(document.getElementById("shortcuts")));
+  document.querySelector("[data-cmd='palette']")?.addEventListener("click", event => palette.open(event.currentTarget));
+  document.querySelector("[data-shortcuts]")?.addEventListener("click", event => openLayer(document.getElementById("shortcuts"), event.currentTarget));
   document.getElementById("shortcuts")?.addEventListener("click", (event) => {
     if (event.target === event.currentTarget || event.target.closest("[data-close]")) closeLayer(document.getElementById("shortcuts"));
   });
 }
 
 function boot() {
+  initAnnouncements();
   initDock();
   initSettings();
   initProgress();
-  initLabs();
   initMap();
   initGlossary();
-  void initRepos();
   const palette = initPalette(readStore());
   initKeys(palette);
   document.querySelectorAll("[data-theme-name]").forEach((node) => {

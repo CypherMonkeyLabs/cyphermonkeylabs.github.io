@@ -248,6 +248,60 @@ html[data-theme="contrast"] {
   color-scheme: light;
 }
 
+/* Page pastels moved out of page stylesheets. Pale lilac and mint are nudged
+   just light enough for the light-surface floor. */
+:root {
+  --pastel-ffd7de: #ffd7de;
+  --pastel-ffe6c4: #ffe6c4;
+  --pastel-fff2ae: #fff2ae;
+  --pastel-c6f3dc: #c6f3dc;
+  --pastel-cfeaff: #cfeaff;
+  --pastel-e6dcff: #e6dcff;
+  --pastel-ffffffeb: #ffffffeb;
+  --pastel-ffffff70: #ffffff70;
+  --pastel-ffe3ea: #ffe3ea;
+  --pastel-fff0c9: #fff0c9;
+  --pastel-d5f7e7: #d5f7e7;
+  --pastel-dcefff: #dcefff;
+  --pastel-ece4ff: #ece4ff;
+  --pastel-f2f6ff: #f2f6ff;
+  --pastel-e2f5ff: #e2f5ff;
+  --pastel-effbea: #effbea;
+  --pastel-fff0df: #fff0df;
+  --pastel-f5ebff: #f5ebff;
+  --pastel-20334a: #20334a;
+  --pastel-3549a3: #3549a3;
+  --pastel-46566a: #46566a;
+  --pastel-edf1f6: #edf1f6;
+  --pastel-617489: #617489;
+  --pastel-e4f4ff: #e4f4ff;
+  --pastel-def8ef: #def8ef;
+  --pastel-ffefdf: #ffefdf;
+  --pastel-f1eaff: #f2ebff;
+  --pastel-203e63: #203e63;
+  --pastel-fff8da: #fff8da;
+  --pastel-8c6725: #8c6725;
+  --pastel-253653: #253653;
+  --pastel-d7dfea: #d7dfea;
+  --pastel-fff3db: #fff3db;
+  --pastel-ffe9ef: #ffe9ef;
+  --pastel-eeeaff: #f0ecff;
+  --pastel-dff6ff: #dff6ff;
+  --pastel-e8faf3: #e8faf3;
+  --pastel-eef4ff: #eef4ff;
+  --pastel-fff7e7: #fff7e7;
+  --pastel-283657: #283657;
+  --pastel-ccf6e9: #cdf7ea;
+  --pastel-456678: #456678;
+  --pastel-544584: #544584;
+  --pastel-fff9df: #fff9df;
+  --pastel-b5abdf: #b5abdf;
+  --pastel-344780: #344780;
+  --pastel-eef7ff: #eef7ff;
+  --pastel-ecfbf4: #ecfbf4;
+  --pastel-50349c: #50349c;
+}
+
 *,
 *::before,
 *::after { box-sizing: border-box; }
@@ -292,24 +346,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
   color: var(--ink);
 }
 
-html[data-motion="reduce"] *,
-html[data-motion="reduce"] *::before,
-html[data-motion="reduce"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+html:is([data-calm="on"], :not([data-motion-source][data-motion="full"])),
+html:is([data-calm="on"], :not([data-motion-source][data-motion="full"])) *,
+html:is([data-calm="on"], :not([data-motion-source][data-motion="full"])) *::before,
+html:is([data-calm="on"], :not([data-motion-source][data-motion="full"])) *::after {
+  animation: none !important;
+  transition: none !important;
   scroll-behavior: auto !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="full"]) *,
-  html:not([data-motion="full"]) *::before,
-  html:not([data-motion="full"]) *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
 }
 
 .visually-hidden {

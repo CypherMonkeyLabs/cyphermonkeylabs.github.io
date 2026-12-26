@@ -1,6 +1,6 @@
 /* Canvas 2D lab garden. Pauses off-screen, when hidden, and when motion is reduced. */
 
-const gardens = new Set();
+const gardens = new WeakSet();
 
 function cssVar(name, fallback) {
   const value = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -92,8 +92,13 @@ function drawSip(ctx, w, h, t, colors) {
   const steps = ["INVITE", "100", "180", "200", "ACK"];
   const fills = [colors.sky, colors.lemon, colors.peach, colors.mint, colors.lilac];
   const shown = Math.max(1, Math.floor((t % 5) + 1));
-  ctx.font = "14px Atkinson Hyperlegible Next, sans-serif";
+  const scale = Number(cssVar("--text-scale", "1"));
+  ctx.font = (14 * scale) + "px Atkinson Hyperlegible Next, sans-serif";
   ctx.textBaseline = "middle";
+  const inset = Math.min(24, w * 0.08);
+  const boxWidth = Math.min(160, Math.max(84 * scale, w * 0.46), w - 2 * inset);
+  const startX = inset + boxWidth + 6;
+  const endX = w - inset;
   steps.forEach((label, index) => {
     if (index >= shown) return;
     const y = 28 + index * ((h - 40) / steps.length);
@@ -101,14 +106,16 @@ function drawSip(ctx, w, h, t, colors) {
     ctx.strokeStyle = colors.ink;
     ctx.lineWidth = 1.4;
     ctx.beginPath();
-    ctx.roundRect(24, y, Math.min(160, w * 0.46), 28, 10);
+    ctx.roundRect(inset, y, boxWidth, 28, 10);
     ctx.fill();
     ctx.stroke();
     ctx.fillStyle = colors.ink;
-    ctx.fillText(label, 36, y + 14);
+    const pad = Math.min(12, boxWidth * 0.15);
+    ctx.fillText(label, inset + pad, y + 14, boxWidth - 2 * pad);
+    if (endX <= startX) return;
     ctx.beginPath();
-    ctx.moveTo(190, y + 14);
-    ctx.lineTo(w - 36, y + 14);
+    ctx.moveTo(startX, y + 14);
+    ctx.lineTo(endX, y + 14);
     ctx.stroke();
   });
 }
@@ -117,7 +124,7 @@ function frameOf(canvas, time) {
   const kind = canvas.dataset.garden || "hero";
   const { w, h } = resize(canvas);
   const ctx = canvas.getContext("2d");
-  if (!ctx) return;
+  if (!ctx || !w || !h) return;
   ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
   const colors = palette();
   const seconds = (time || 0) / 1000;
@@ -125,61 +132,85 @@ function frameOf(canvas, time) {
   else drawHero(ctx, w, h, seconds, colors);
 }
 
-function reduced() {
-  const root = document.documentElement;
-  if (root.dataset.calm === "on" || root.dataset.motion === "reduce") return true;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches && root.dataset.motion !== "full";
-}
-
 function start(canvas) {
   if (gardens.has(canvas)) return;
-  const state = { canvas, on: true, raf: 0, visible: true };
   gardens.add(canvas);
-  const tick = (time) => {
-    state.raf = 0;
-    if (!state.on || !state.visible || reduced() || document.hidden) {
-      frameOf(canvas, 0);
+  const button = canvas.parentElement.querySelector("[data-garden-pause]");
+  const sip = canvas.dataset.garden === "sip";
+  const name = sip ? "SIP demo" : "garden demo";
+  let visible = false;
+  let active = true;
+  let paused = false;
+  let raf = null;
+  let previous = null;
+  let elapsed = 0;
+
+  function reduced() {
+    const { calm, motion, motionSource } = document.documentElement.dataset;
+    return calm === "on" || !motionSource || motion !== "full";
+  }
+
+  function canRun() {
+    return active && visible && !document.hidden && !paused && !reduced();
+  }
+
+  function tick(time) {
+    raf = null;
+    if (!canRun()) return sync();
+    if (previous !== null) elapsed += time - previous;
+    previous = time;
+    frameOf(canvas, elapsed);
+    raf = requestAnimationFrame(tick);
+  }
+
+  function sync() {
+    const still = reduced();
+    if (button) {
+      if (still && document.activeElement === button) {
+        const target = canvas.closest("section")?.querySelector(sip ? "h3 a" : ".hero-actions a");
+        (target || document.getElementById("main"))?.focus();
+      }
+      if (button.hidden !== still) button.hidden = still;
+      const label = (paused ? "Play " : "Pause ") + name;
+      if (button.textContent !== label) button.textContent = label;
+    }
+    if (canRun()) {
+      if (raf === null) raf = requestAnimationFrame(tick);
       return;
     }
-    frameOf(canvas, time);
-    state.raf = requestAnimationFrame(tick);
-  };
-  const play = () => {
-    if (state.raf || !state.on || !state.visible || reduced() || document.hidden) {
-      frameOf(canvas, 0);
-      return;
-    }
-    state.raf = requestAnimationFrame(tick);
-  };
-  const observer = new IntersectionObserver((entries) => {
-    state.visible = entries.some((entry) => entry.isIntersecting);
-    if (state.visible) play();
-    else if (state.raf) cancelAnimationFrame(state.raf);
-  }, { threshold: 0.05 });
-  observer.observe(canvas);
+    if (raf !== null) cancelAnimationFrame(raf);
+    raf = null;
+    previous = null;
+    // Show the complete handshake when motion is disabled.
+    if (active && visible && !document.hidden) frameOf(canvas, still && sip ? 4000 : elapsed);
+  }
+
+  new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting;
+    sync();
+  }).observe(canvas);
+  button?.addEventListener("click", () => canvas.dispatchEvent(new Event("cml-pause")));
   canvas.addEventListener("cml-pause", () => {
-    state.on = !state.on;
-    canvas.dataset.paused = state.on ? "false" : "true";
-    if (state.on) play();
-    else if (state.raf) cancelAnimationFrame(state.raf);
+    if (reduced()) return;
+    paused = !paused;
+    canvas.dataset.paused = String(paused);
+    sync();
+    document.dispatchEvent(new CustomEvent("cml-demo-status", {
+      detail: name + (paused ? " paused." : " resumed."),
+    }));
   });
-  document.addEventListener("visibilitychange", play);
-  window.addEventListener("resize", () => frameOf(canvas, 0));
-  play();
+  document.addEventListener("visibilitychange", sync);
+  window.addEventListener("pagehide", () => { active = false; sync(); });
+  window.addEventListener("pageshow", () => { active = true; sync(); });
+  new MutationObserver(sync).observe(document.documentElement, {
+    attributeFilter: ["data-motion", "data-motion-source", "data-calm", "data-theme", "data-text"],
+  });
+  new ResizeObserver(sync).observe(canvas);
+  sync();
 }
 
 function boot() {
   document.querySelectorAll("canvas[data-garden]").forEach(start);
-  document.querySelectorAll("[data-garden-pause]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const canvas = button.parentElement?.querySelector("canvas[data-garden]") || document.querySelector("canvas[data-garden='sip']");
-      if (!canvas) return;
-      canvas.dispatchEvent(new Event("cml-pause"));
-      const paused = canvas.dataset.paused === "true";
-      button.setAttribute("aria-pressed", paused ? "true" : "false");
-      button.textContent = paused ? "Play demo" : "Pause demo";
-    });
-  });
 }
 
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

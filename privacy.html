@@ -46,7 +46,7 @@
         <h2 id="contact-privacy-title">Contact</h2>
         <p>The contact form asks for your name, your email, a topic, an optional lab, and a message, plus consent. Your email exists so a person can reply. It is not printed on the page and it is not put in a public GitHub issue.</p>
         <p>Send posts the form to the Worker at <code>contact.cyphermonkeylabs.com</code>. The Worker checks a Turnstile token, a honeypot, a short timing trap, and a rate limit, then emails a destination that lives only in a Cloudflare secret. The Worker does not store the message and does not send the destination address back to the browser. Nothing in this repository is the studio inbox.</p>
-        <p>If JavaScript is off, or you open the page with <code>?contact=fallback</code>, the public path is a GitHub issue. That issue does not include your email. On that path only, a message that itself contains an email address is refused, because a public issue would show it.</p>
+        <p>With <code>?contact=fallback</code>, the form checks your draft locally and rejects email addresses in the message. Nothing is sent. You can choose to open a blank GitHub issue, also available without JavaScript. The link contains no form fields. Anything you post there is public, so leave out personal details and secrets.</p>
       </section>
 
       <section id="turnstile" aria-labelledby="turnstile-title">
@@ -110,8 +110,8 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
-        <p><strong>Content</strong> (the words on these pages, diagrams, and timeline copy) is under CC BY-NC-SA 4.0. That includes disclaimer text even when a script prints it. You can share and adapt it for non-commercial use if you credit CypherMonkey Labs, link the license, and share adaptations under the same terms.</p>
-        <p><strong>Brand</strong> (the name CypherMonkey Labs, the logo, and the mascot) is excluded from that content license. All rights reserved. The copyright line uses the project name until a person confirms a different legal name. That brand exclusion is the working position and can be confirmed or changed by the maintainer.</p>
+        <p><strong>Content</strong> covered by <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> is limited to the disclaimer wording, this privacy notice, and the documents in <code>/docs</code>. Credit CypherMonkey Labs, link to the license, use the material only for noncommercial purposes, and share adaptations under the same license.</p>
+        <p><strong>Brand</strong> (the name CypherMonkey Labs, the logo, and the mascot) is excluded from that content license. All rights reserved. The copyright line uses the project name until a person confirms a different legal name.</p>
       </section>
 
       <section id="trademarks" aria-labelledby="trademarks-title">

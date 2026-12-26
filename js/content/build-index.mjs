@@ -1,8 +1,12 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { categoryTile, groupedLabs, labLaunch, timelineCard } from "./render.mjs";
 import { iconStack } from "./icons.mjs";
+
+if (process.argv.length !== 3 || process.argv[2] !== "--stdout") {
+  throw new Error("Legacy generator disabled for file output. scripts/render-site.mjs owns index.html. Use --stdout for a legacy preview only.");
+}
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
 const labsDoc = JSON.parse(readFileSync(join(root, "data/labs.json"), "utf8"));
@@ -86,14 +90,13 @@ const html = `<!DOCTYPE html>
 <html lang="en" data-theme="starlight">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <script src="/js/settings/boot.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${site.title}</title>
   <meta name="description" content="${site.description}">
   <link rel="canonical" href="https://cyphermonkeylabs.com/">
   <meta name="theme-color" content="#0F1030">
-  <meta name="cml-contact-mode" content="worker">
-  <meta name="cml-turnstile-sitekey" content="0x4AAAAAAFX-0D95hXYzwVx-">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta property="og:type" content="website">
   <meta property="og:title" content="${site.title}">
@@ -107,7 +110,6 @@ const html = `<!DOCTYPE html>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://contact.cyphermonkeylabs.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action https://github.com https://contact.cyphermonkeylabs.com; upgrade-insecure-requests">
   <link rel="stylesheet" href="/css/content.css">
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/nav.css">
@@ -261,7 +263,7 @@ const html = `<!DOCTYPE html>
             <p>${author.mission}</p>
             <h3>How the notes get checked</h3>
             <p>${author.verify}</p>
-            <p>See a mistake? <a href="/?topic=correction#contact">Tell Mission Control</a>. I aim to fix cited errors within 14 days and note the change here.</p>
+            <p>See a mistake? <a href="/community/?topic=correction#contact">Tell Mission Control</a>. I aim to fix cited errors within 14 days and note the change here.</p>
           </div>
           <aside class="panel author-card" aria-label="About the author">
             <h3>${author.name}</h3>
@@ -273,47 +275,21 @@ const html = `<!DOCTYPE html>
         </div>
       </section>
 
-      <div id="contact-root">
+      <!-- Keep preview contact static even when the site assembler loads. -->
       <section class="chapter" id="contact" aria-labelledby="contact-title">
         <div class="wrap notebook">
           <p class="kicker">Chapter 6 · Mission Control</p>
           <h2 id="contact-title" tabindex="-1">Send a message to Mission Control</h2>
-          <p class="section-intro">The note opens a GitHub issue so I can reply. This page does not show my email address. GitHub issues may be public, so leave out secrets.</p>
-          <div id="contact-panel">
-            <form id="contact-form" class="contact-form panel" action="${site.contact.issuesUrl}" method="post" data-contact-endpoint="">
-              <label>Name<input name="name" autocomplete="name" required></label>
-              <label>Your email, so I can reply<input name="email" type="email" autocomplete="email" required></label>
-              <label>Topic
-                <select name="topic">
-                  <option value="general">General</option>
-                  <option value="correction">Correction</option>
-                  <option value="lab-idea">Lab idea</option>
-                  <option value="collaboration">Collaboration</option>
-                  <option value="accessibility">Accessibility issue</option>
-                </select>
-              </label>
-              <label>Lab, if you have one
-                <select name="lab"><option value="">No specific lab</option></select>
-              </label>
-              <label>Message<textarea name="message" maxlength="4000" required></textarea></label>
-              <label><input name="consent" type="checkbox" required> Use my message only to reply. <a href="/privacy.html">Privacy</a></label>
-              <p class="honeypot" aria-hidden="true"><label>Company<input name="company" tabindex="-1" autocomplete="off"></label></p>
-              <button class="btn primary" type="submit">Send a message</button>
-              <p><a href="${site.contact.issuesUrl}" rel="noopener">Open a GitHub issue instead<span class="sr-only"> (opens new tab)</span></a></p>
-            </form>
-            <div class="form-status" data-form-status tabindex="-1" hidden></div>
-            <noscript><p>JavaScript is off. Use the GitHub issue link in the form. Nothing on this page shows an email address.</p></noscript>
-          </div>
+          <p class="section-intro"><a href="/community/#contact">Contact Mission Control</a></p>
         </div>
       </section>
-      </div>
     </main>
     <div id="footer-root">
       <div class="wrap">
         <section class="ground-rules" id="disclaimer" aria-labelledby="disclaimer-title">
           <h2 id="disclaimer-title">Independent, free, and cited</h2>
-          <p><strong>Independent and educational.</strong> CypherMonkey Labs is a free, independent learning project. It is <strong>not affiliated with, sponsored by, or endorsed by</strong> Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names and trademarks belong to their owners and are used only to describe what each lab teaches. We work to keep every lesson truthful and cite our sources, but technology changes, so always check official documentation before using anything in production. Spotted a mistake? <a href="/?topic=correction#contact">Tell Mission Control</a>.</p>
-          <p><strong>Code:</strong> MIT License · <strong>Content</strong> (text, diagrams, timeline): <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener">CC BY-NC-SA 4.0</a> · <strong>Brand</strong> (name, logo, mascot): all rights reserved.</p>
+          <p><strong>Independent and educational.</strong> CypherMonkey Labs is a free, independent learning project. It is <strong>not affiliated with, sponsored by, or endorsed by</strong> Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names and trademarks belong to their owners and are used only to describe what each lab teaches. We work to keep every lesson truthful and cite our sources, but technology changes, so always check official documentation before using anything in production. Spotted a mistake? <a href="/community/?topic=correction#contact">Tell Mission Control</a>.</p>
+          <p><strong>Code in /js/trust, /css/trust.css, /worker, and /.github:</strong> MIT License · <strong>Content</strong> (disclaimer text, privacy notice, and documents in /docs): <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" rel="license noopener">CC BY-NC-SA 4.0</a> · <strong>Brand</strong> (name, logo, mascot): all rights reserved.</p>
         </section>
         <div class="footer-links">
           <div>
@@ -355,5 +331,4 @@ const html = `<!DOCTYPE html>
 </html>
 `;
 
-writeFileSync(join(root, "index.html"), html);
-console.log("wrote index.html", html.length);
+process.stdout.write(html);

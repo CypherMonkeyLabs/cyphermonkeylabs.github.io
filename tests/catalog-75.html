@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' file:; style-src 'unsafe-inline'; form-action 'none'">
+<title>Lab hub · 75-card offline fixture</title>
+<style>
+  body { font: 1rem/1.5 system-ui; color: #263451; background: #fffcfa; margin: 2rem }
+  form, #lab-results { display: flex; flex-wrap: wrap; gap: 1rem }
+  [hidden] { display: none !important }
+  article { background: #eaf8ff; padding: 1rem; border-radius: 1rem }
+  article:nth-child(even) { background: #f3edff }
+</style>
+<h1>Lab hub · 75 synthetic cards</h1>
+<p id="report" role="status">Waiting for checks…</p>
+<form hidden id="lab-filters">
+  <label>Search <input name="q" type="search"></label>
+  <label>Domain <select name="domain"><option value="">Any</option></select></label>
+  <label>Level <select name="level"><option value="">Any</option></select></label>
+  <label>Time <select name="time"><option value="">Any</option></select></label>
+  <label>Sort <select name="sort"><option value="">Default</option></select></label>
+  <button type="reset">Clear all</button>
+</form>
+<p id="lab-count"></p>
+<p hidden id="lab-empty">No matches</p>
+<div id="lab-results"></div>
+<script>
+const grid = document.getElementById("lab-results");
+const form = document.getElementById("lab-filters");
+const field = name => form.elements.namedItem(name);
+const domains = ["tools", "protocols", "ai", "contact-center", "unified-comms"];
+const levels = ["starter", "explorer", "navigator"];
+const choices = { domain: domains, level: levels, time: ["short", "medium", "long"], sort: ["title", "time"] };
+for (const [name, values] of Object.entries(choices)) {
+  for (const value of values) field(name).add(new Option(value, value));
+}
+
+// Each domain has three blocks of five cards. Equal durations test stable order.
+const original = [];
+for (let i = 0; i < 75; i++) {
+  const id = 75 - i;
+  original.push(id);
+  const domain = domains[Math.floor(i / 15)];
+  const level = levels[Math.floor(i / 5) % 3];
+  const minutes = [120, 9, 300, 45, 9][i % 5];
+  const time = ["medium", "short", "long", "short", "short"][i % 5];
+  const card = document.createElement("article");
+  card.className = "card";
+  Object.assign(card.dataset, { id, domain, level, minutes, time, tags: i % 5 === 4 ? "signal_path" : "routing" });
+  card.innerHTML = `<h2><a>Lab ${String(id).padStart(2, "0")}</a></h2>
+    <p>${domain} practice</p><p class="meta"><span>${level}</span> · ${minutes} min</p>`;
+  grid.append(card);
+}
+</script>
+<!-- Classic loading allows file:// use without a server. -->
+<script src="../assets/js/labs.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const report = document.getElementById("report");
+  let passed = 0;
+  function check(label, expected) {
+    const visible = Array.from(grid.children).filter(card => !card.hidden).map(card => Number(card.dataset.id));
+    const count = document.getElementById("lab-count").textContent;
+    const empty = document.getElementById("lab-empty").hidden;
+    if (grid.childElementCount !== 75 || visible.join() !== expected.join() ||
+        count !== expected.length + " of 75 results" || empty !== Boolean(expected.length)) {
+      throw Error(`${label} — expected [${expected}], saw [${visible}], count "${count}", empty hidden ${empty}`);
+    }
+    passed++;
+  }
+  function change(name, value) {
+    field(name).value = value;
+    field(name).dispatchEvent(new Event(name === "q" ? "input" : "change", { bubbles: true }));
+  }
+  try {
+    if (form.hidden || form.dataset.labsReady !== "true") throw Error("Hub did not initialize");
+    check("initial", original);
+    change("domain", "protocols");
+    check("domain", original.slice(15, 30));
+    change("level", "explorer");
+    check("level", [55, 54, 53, 52, 51]);
+    change("time", "short");
+    check("time", [54, 52, 51]);
+    change("sort", "title");
+    check("title", [51, 52, 54]);
+    change("sort", "time");
+    check("minutes and ties", [54, 51, 52]);
+    change("q", "PRACTICE signal-path");
+    await new Promise(resolve => setTimeout(resolve, 250));
+    check("normalized search", [51]);
+    change("q", "absentword");
+    await new Promise(resolve => setTimeout(resolve, 250));
+    check("no matches", []);
+    form.reset();
+    check("reset", original);
+    change("sort", "title");
+    check("all titles", original.slice().reverse());
+    change("sort", "time");
+    // Expected positions for 9, 45, 120 and 300 minutes in each five-card block.
+    const shortest = [];
+    for (const offsets of [[1, 4], [3], [0], [2]]) {
+      for (let first = 75; first > 0; first -= 5) {
+        for (const offset of offsets) shortest.push(first - offset);
+      }
+    }
+    check("all durations", shortest);
+    change("sort", "");
+    check("default order", original);
+    report.textContent = `PASS · ${passed} checks`;
+  } catch (error) {
+    report.textContent = "FAIL · " + error.message;
+  }
+});
+</script>
+</html>

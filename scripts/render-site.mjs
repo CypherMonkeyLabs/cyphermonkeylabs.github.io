@@ -1,10 +1,11 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { labPath } from '../src/catalog-routes.js';
 
 const ORIGIN = 'https://cyphermonkeylabs.com';
 const TODAY = '2026-12-13';
 const FREE = 'Always free. No fees, no services, no sales.';
-const TAGLINE = 'Free, open-source labs and tools for the community.';
+const TAGLINE = 'Free labs and tools for the community.';
 const DISCLAIMER = 'CypherMonkey Labs is a free, independent learning project. It is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names belong to their owners and are used so a learner can tell the labs apart.';
 const MOTTO = 'Not just fun, also good work.';
 const SITEKEY = '0x4AAAAAAFX-0D95hXYzwVx-';
@@ -58,7 +59,7 @@ function labIndex(labs) {
   return labs.map((lab) => ({
     id: lab.id,
     title: lab.title,
-    href: `/labs/${lab.id}/`,
+    href: labPath(lab.id),
     track: lab.track,
   }));
 }
@@ -104,7 +105,7 @@ ${robots ? `<meta name="robots" content="${robots}">` : ''}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/shell.css">
-<link rel="stylesheet" href="/assets/css/pages.css">
+<link rel="stylesheet" href="/assets/css/pages.css">${current === 'home' ? '\n<link rel="stylesheet" href="/assets/css/home.css">' : ''}
 <script src="/assets/js/boot.js"></script>
 ${jsonLd || ''}
 </head>
@@ -140,7 +141,7 @@ ${jsonLd || ''}
         <label>Theme <select id="set-theme">${['meadow', 'cream', 'mint', 'peach'].map((id) => `<option value="${id}">${id === 'meadow' ? 'Rainbow Meadow' : id === 'cream' ? 'Warm Cream Studio' : id === 'mint' ? 'Mint Sky Lab' : 'Peach Blossom'}</option>`).join('')}</select></label>
         <label>Text size <select id="set-text"><option value="sm">Small</option><option value="md" selected>Medium</option><option value="lg">Large</option><option value="xl">Extra large</option></select></label>
         <label class="checkline"><input id="set-calm" type="checkbox"> Calm mode</label>
-        <label class="checkline"><input id="set-motion" type="checkbox"> Reduce motion</label>
+        <label>Motion <select id="set-motion"><option value="system">Follow system</option><option value="reduce">Reduce motion</option><option value="full">Full motion</option></select></label>
         <label class="checkline"><input id="set-sound" type="checkbox"> UI sounds</label>
         <label class="checkline"><input id="set-narration" type="checkbox"> Narration</label>
         <label>Voice <select id="set-voice"></select></label>
@@ -218,7 +219,7 @@ ${jsonLd || ''}
   </div>
   <p>${esc(TAGLINE)} ${esc(FREE)}</p>
   <p>${esc(DISCLAIMER)}</p>
-  <p><strong>${esc(MOTTO)}</strong> Code is MIT. Learning content is <a href="/privacy.html#licenses">CC BY-NC-SA 4.0</a>.</p>
+  <p><strong>${esc(MOTTO)}</strong> See <a href="/privacy.html#licenses">which site code and text the MIT and CC BY-NC-SA 4.0 licenses cover</a>. Check each repository’s license before reuse.</p>
 </footer>
 <script type="application/json" id="lab-index">${index}</script>
 <script type="module" src="/assets/js/shell.js"></script>
@@ -230,15 +231,15 @@ ${scripts || ''}
 
 function card(lab, index, featured = false) {
   const bucket = timeBucket(lab.time);
-  return `<article class="card${featured ? ' featured' : ''}" data-domain="${esc(lab.category)}" data-level="${esc(lab.difficulty)}" data-time="${bucket}" data-track="${esc(lab.track)}">
+  return `<article class="card${featured ? ' featured' : ''}" data-tags="${esc((lab.tags || []).join(' '))}" data-minutes="${Number.parseFloat(lab.time) * (/min/i.test(lab.time) ? 1 : 60)}" data-domain="${esc(lab.category)}" data-level="${esc(lab.difficulty)}" data-time="${bucket}" data-track="${esc(lab.track)}">
     ${emblem(lab.icon, index)}
-    <h3><a href="/labs/${lab.id}/">${esc(lab.title)}</a></h3>
+    <h2><a href="/labs/${lab.id}/">${esc(lab.title)}</a></h2>
     <p>${esc(lab.tagline)}</p>
     <p class="meta"><span>${esc(lab.difficulty)}</span><span>${esc(lab.time)}</span><span>${esc(lab.track)}</span></p>
   </article>`;
 }
 
-function home(labs, repos) {
+function home(labs, repos, categories) {
   const featured = labs.find((lab) => lab.id === 'sip-universe') || labs[0];
   const tracks = [
     ['/labs/?domain=protocols&level=starter', 'Start with voice', 'SIP first, then trunks and calling APIs.'],
@@ -246,6 +247,20 @@ function home(labs, repos) {
     ['/labs/?domain=ai', 'AI and code', 'Prompts, Python, and Gem desks with the sources left in view.'],
     ['/labs/?domain=unified-comms', 'UC campus', 'Calling, meetings, and the admin surfaces around them.'],
   ];
+  const groups = new Map();
+  for (const lab of labs) {
+    if (!groups.has(lab.category)) groups.set(lab.category, []);
+    groups.get(lab.category).push(lab);
+  }
+  const topics = [...groups].map(([id, items]) => {
+    const category = categories.find((entry) => entry.id === id);
+    return {
+      id, items,
+      label: category?.label || id.replaceAll('-', ' '),
+      icon: category?.glyph || items[0].icon,
+      order: category?.order ?? Infinity,
+    };
+  }).sort((a, b) => a.order - b.order);
   const graph = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -276,35 +291,53 @@ function home(labs, repos) {
       <div>
         <p class="eyebrow">Community studio · <span data-theme-name>Rainbow Meadow</span></p>
         <h1>${esc(TAGLINE)}</h1>
-        <p class="lede">A bright garden of free labs for voice, unified communications, contact centers, and AI. Practice at your own pace. Every lesson stays educational, open, and independent.</p>
+        <p class="lede">Trace a voice call, explore a contact center, or practice Python. Choose a topic and learn at your own pace.</p>
         <p class="free-line">${esc(FREE)}</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="/labs/">Browse the labs</a>
+          <a class="btn-primary" href="/labs/">Browse all labs</a>
+          <a class="btn" href="#topics-title">Explore by topic ↓</a>
           <a class="btn" href="/community/">Bring a lab to your community</a>
         </div>
       </div>
       <div class="garden-wrap">
         <canvas data-garden="hero" aria-hidden="true"></canvas>
+        <button type="button" class="btn" data-garden-pause hidden>Pause garden demo</button>
         <p class="visually-hidden">A decorative canvas garden of pastel paths and geometric plants. It pauses when it is off screen or when motion is reduced.</p>
+      </div>
+    </section>
+    <section class="section discovery" aria-labelledby="topics-title">
+      <h2 id="topics-title" tabindex="-1">What would you like to explore?</h2>
+      <p>Choose a shortcut to the lab hub or expand a topic to see individual lessons.</p>
+      <div class="chip-row">
+        <a class="btn" href="/labs/?level=starter">First steps</a>
+        <a class="btn" href="/labs/?time=short">90 minutes or less</a>
+        <a class="btn" href="/labs/?domain=protocols&amp;level=starter">Start with voice</a>
+      </div>
+      <div class="topics">
+        ${topics.map(({ id, label, icon, items }, index) => `<details class="topic swatch-${SWATCHES[index % SWATCHES.length]}">
+          <summary>${emblem(icon, index)}<span>${esc(label)}<small>${items.length} ${items.length === 1 ? 'resource' : 'resources'}</small></span></summary>
+          <ul>${items.map((lab) => `<li><a href="/labs/${esc(lab.id)}/">${esc(lab.title)}<small>${esc(lab.difficulty)} · ${esc(lab.time)}</small></a></li>`).join('')}</ul>
+          <a href="/labs/?domain=${encodeURIComponent(id)}">Browse ${esc(label)} →</a>
+        </details>`).join('')}
       </div>
     </section>
     <section class="section" aria-labelledby="featured-title">
       <h2 id="featured-title">Featured lab</h2>
-      <div class="card featured">
+      <div class="card featured spotlight">
         ${emblem(featured.icon, 4)}
         <h3><a href="/labs/${featured.id}/">${esc(featured.title)}</a></h3>
         <p>${esc(featured.summary)}</p>
         <p class="meta"><span>${esc(featured.difficulty)}</span><span>${esc(featured.time)}</span><span>${esc(featured.track)}</span></p>
         <div class="demo-wrap">
-          <canvas data-garden="sip" role="img" aria-label="Mini demo of a SIP answer sequence: invite, trying, ringing, and answer"></canvas>
-          <button type="button" class="btn" data-garden-pause aria-pressed="false">Pause demo</button>
+          <canvas data-garden="sip" role="img" aria-label="SIP call setup in order: INVITE (start the call), 100 Trying, 180 Ringing, 200 OK (answered), ACK (acknowledge the answer)."></canvas>
+          <button type="button" class="btn" data-garden-pause hidden>Pause SIP demo</button>
         </div>
         <p><a class="btn-primary" href="${esc(featured.url)}">Open the free lab</a></p>
       </div>
     </section>
     <section class="section" aria-labelledby="shelf-title">
       <h2 id="shelf-title">Open source tool shelf</h2>
-      <p>Five MIT repositories for practice. Code is free to study. This site does not sell them.</p>
+      <p>Explore five practice projects. Check each repository’s license before reuse.</p>
       <div class="shelf">
         ${repos.map((repo) => `<article class="repo-tile"><h3><a href="${esc(repo.href)}">${esc(repo.name)}</a></h3><p>${esc(repo.summary)}</p></article>`).join('')}
       </div>
@@ -336,25 +369,33 @@ function home(labs, repos) {
 function labsPage(labs) {
   const domains = [...new Set(labs.map((lab) => lab.category))];
   const body = `
-    <header class="prose">
-      <p class="eyebrow">Labs</p>
+    <header class="hub-intro">
+      <p class="eyebrow">Free learning library</p>
       <h1>Lab hub</h1>
-      <p>Fifteen free labs and one gallery. Filter by domain, level, or time. The address updates so you can share the view.</p>
-      <p id="lab-count">${labs.length} labs</p>
+      <p>Explore hands-on labs and the gallery. Share a filtered view by copying the address.</p>
     </header>
-    <form id="lab-filters" class="filter-bar" action="/labs/" method="get">
-      <label>Domain <select name="domain"><option value="">Any</option>${domains.map((id) => `<option value="${esc(id)}">${esc(id)}</option>`).join('')}</select></label>
-      <label>Level <select name="level"><option value="">Any</option><option value="starter">starter</option><option value="explorer">explorer</option><option value="navigator">navigator</option></select></label>
-      <label>Time <select name="time"><option value="">Any</option><option value="short">short</option><option value="medium">medium</option><option value="long">long</option></select></label>
-      <button class="btn" type="submit">Apply</button>
+    <form hidden id="lab-filters" role="search" aria-label="Lab library" action="/labs/" method="get">
+      <label>Find a lab<input type="search" name="q" placeholder="Try SIP or Python" autocomplete="off"></label>
+      <label>Domain<select name="domain"><option value="">Any</option>${domains.map((id) => `<option value="${esc(id)}">${esc(id === 'ai' ? 'AI' : id.replaceAll('-', ' ').replace(/^./, c => c.toUpperCase()))}</option>`).join('')}</select></label>
+      <label>Level<select name="level"><option value="">Any</option><option value="starter">Starter</option><option value="explorer">Explorer</option><option value="navigator">Navigator</option></select></label>
+      <label>Time<select name="time"><option value="">Any</option><option value="short">Short</option><option value="medium">Medium</option><option value="long">Long</option></select></label>
+      <label>Sort by<select name="sort"><option value="">Default</option><option value="title">Title A–Z</option><option value="time">Shortest first</option></select></label>
+      <button class="btn" type="reset">Clear all</button>
     </form>
-    <div class="bento" id="lab-grid">${labs.map((lab, index) => card(lab, index, lab.id === 'sip-universe')).join('')}</div>`;
+    <p id="lab-count" role="status" aria-atomic="true">${labs.length} results</p>
+    <div id="lab-empty" hidden>
+      <h2>No matches</h2>
+      <p>Try fewer words or select Any for a filter.</p>
+      <button class="btn" form="lab-filters" type="reset">Show everything</button>
+    </div>
+    <div class="bento" id="lab-results">${labs.map((lab, index) => card(lab, index, lab.id === 'sip-universe')).join('')}</div>`;
   return layout({
     title: 'Labs · CypherMonkey Labs',
     description: 'Filter free community labs by domain, level, and time.',
     canonical: `${ORIGIN}/labs/`,
     body,
     current: 'labs',
+    scripts: '<script type="module" src="/assets/js/labs.js"></script>',
     csp: CSP_PAGE,
   });
 }
@@ -429,6 +470,12 @@ function ecosystem(glossary, labs) {
     }).join('');
     return head + kids;
   }).join('');
+  const directory = [...labs].sort((a, b) => a.title.localeCompare(b.title, 'en'))
+    .map((lab) => `<li><a href="/labs/${esc(lab.id)}/">${esc(lab.title)}</a></li>`).join('');
+  const topics = columns.map(([title, , nodes]) => {
+    const links = nodes.map(([label, id]) => `<li><a href="/labs/${esc(id)}/">${esc(label)}</a></li>`).join('');
+    return `<div><a href="/ecosystem/#letter-${title[0]}">${esc(title)}</a><ul>${links}</ul></div>`;
+  }).join('');
   const sisters = [
     ['WFM', 'Forecasts and schedules that match people to expected volume.', 'wfm'],
     ['Call recording', 'Saving a contact so a team can review it, with consent left visible.', 'call-recording'],
@@ -440,21 +487,41 @@ function ecosystem(glossary, labs) {
     <header class="prose">
       <p class="eyebrow">Ecosystem</p>
       <h1>From a phone call to an AI handoff</h1>
-      <p>A glossary, a zoomable map, and the neighboring ideas a contact center touches. All of it is free study material.</p>
+      <p>Follow a call through the map, open a practice lab or look up a term.</p>
+      <nav class="eco-jumps" aria-label="Explore the ecosystem">
+        <a href="#map-title">Mind map</a>
+        <a href="#map-links">Topic list</a>
+        <a href="#lab-directory">All labs (${labs.length})</a>
+        <a href="#sister-title">Sister technologies</a>
+        <a href="#sketch-title">Sketches</a>
+        <a href="#glossary-title">Glossary</a>
+      </nav>
     </header>
     <section class="section" aria-labelledby="map-title">
       <h2 id="map-title">Mind map</h2>
-      <div class="zoom-bar">
+      <div class="zoom-bar" hidden>
+        <output aria-label="Map zoom">100%</output>
         <button type="button" class="btn" id="map-in">Zoom in</button>
         <button type="button" class="btn" id="map-out">Zoom out</button>
         <button type="button" class="btn" id="map-reset">Reset</button>
       </div>
-      <div class="mindmap-wrap">
+      <div class="mindmap-wrap" tabindex="0" role="region" aria-labelledby="map-title">
         <svg viewBox="0 0 840 340" role="group" aria-label="Mind map from voice to AI">
           <g id="map-scene">${mapNodes}</g>
         </svg>
       </div>
-      <p class="hint">Hold Ctrl or Command and scroll to zoom. Each shape is a link.</p>
+      <p class="hint">Scroll within the map or use the same links below. Topic headings jump to glossary letters.</p>
+      <h3 id="map-links">Map by topic</h3>
+      <nav class="eco-topics" aria-labelledby="map-links">${topics}</nav>
+    </section>
+    <section class="section" aria-labelledby="lab-directory">
+      <h2 id="lab-directory">All labs</h2>
+      <div class="eco-filter" hidden>
+        <label>Find a lab <input id="lab-search" type="search"></label>
+        <button class="btn" type="button">Clear<span class="visually-hidden"> lab search</span></button>
+        <span role="status" aria-atomic="true"></span>
+      </div>
+      <ul class="eco-labs">${directory}</ul>
     </section>
     <section class="section" aria-labelledby="sister-title">
       <h2 id="sister-title">Sister technologies</h2>
@@ -498,7 +565,11 @@ function ecosystem(glossary, labs) {
     <section class="section" aria-labelledby="glossary-title">
       <h2 id="glossary-title">Glossary</h2>
       <p>${glossary.length} terms across voice, UC, contact centers, and AI. Each one points at a lab when a lab teaches it.</p>
-      <label>Find a term <input id="glossary-search" type="search" aria-label="Find a glossary term"></label>
+      <div class="eco-filter" hidden>
+        <label>Find a term <input id="glossary-search" type="search"></label>
+        <button class="btn" type="button">Clear<span class="visually-hidden"> glossary search</span></button>
+        <span role="status" aria-atomic="true"></span>
+      </div>
       <nav class="alpha" aria-label="Letters">${letters.map((letter) => `<a href="#letter-${letter}">${letter}</a>`).join('')}</nav>
       ${cards}
     </section>`;
@@ -513,32 +584,57 @@ function ecosystem(glossary, labs) {
 }
 
 function openSource(repos) {
+  const topics = {
+    'hot-seat': 'Billing practice',
+    'ivr-test-kit-mcp': 'Phone menu testing',
+    'migration-copilot': 'Migration planning',
+    'signoff': 'Release review',
+    'ucce-sandbox': 'Call routing',
+  };
   const body = `
-    <header class="prose">
-      <p class="eyebrow">Open source</p>
-      <h1>MIT tools for the community</h1>
-      <p>These five repositories are free to read, run, and study. Live tiles refresh the public description when GitHub answers. The words below stay if it does not.</p>
-      <p>Code in the repositories is MIT. Words, diagrams, and lessons on this site are <a href="/privacy.html#licenses">CC BY-NC-SA 4.0</a> unless a lab page says otherwise.</p>
-    </header>
-    <div class="repo-grid">
-      ${repos.map((repo) => `<article class="repo-tile" data-repo="${esc(repo.id)}">
-        <h3><a href="${esc(repo.href)}">${esc(repo.name)}</a></h3>
-        <p data-repo-desc>${esc(repo.summary)}</p>
-        <p class="meta" data-repo-stars>MIT</p>
-      </article>`).join('')}
+    <link rel="stylesheet" href="/assets/css/open-source.css">
+    <div class="oss">
+      <header class="oss-intro">
+        <p class="oss-label">Open source</p>
+        <h1>Contact center and testing tools</h1>
+        <p>Practice a billing conversation, trace a call through a queue, or plan a migration. Explore the projects below and follow each link to the source on GitHub.</p>
+      </header>
+      <div class="repo-options" data-pagefind-ignore hidden>
+        <p id="stars-info">Loading stars sends one request per project to GitHub’s API. GitHub receives your IP address and browser information. The summaries stay unchanged.</p>
+        <button type="button" class="btn" aria-describedby="stars-info">Load GitHub stars</button>
+        <p role="status" aria-atomic="true"></p>
+      </div>
+      <div class="oss-grid project-list">
+        ${repos.map((repo) => `<article class="oss-card" data-project="${esc(repo.id)}">
+          <p class="oss-label">${esc(topics[repo.id] || 'Project')}</p>
+          <h2>${esc(repo.name)}</h2>
+          <p>${esc(repo.summary)}</p>
+          <small data-pagefind-ignore>GitHub<span data-stars></span></small>
+          <a href="${esc(repo.href)}" aria-label="View on GitHub — ${esc(repo.name)}">View on GitHub <span aria-hidden="true">↗</span></a>
+        </article>`).join('\n        ')}
+      </div>
+      <section class="oss-notes" aria-labelledby="reuse">
+        <h2 id="reuse">Before you reuse a project</h2>
+        <p>Check the license in each GitHub repository for permission to use, modify, or share its code. If the terms are missing or unclear, ask the maintainer.</p>
+        <p>The <a href="/docs/MIT-LICENSE.md">MIT license</a> lists <code>/js/trust</code>, <code>/css/trust.css</code>, <code>/worker</code>, and <code>/.github</code>.</p>
+        <p>CypherMonkey Labs shares the wording of its disclaimer, its privacy notice, and the documents in its <code>docs/</code> folder under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Credit CypherMonkey Labs, link to the license, use the material only for noncommercial purposes, and share adaptations under the same license.</p>
+        <p>The name, logo, and mascot are excluded from this grant. All rights reserved for those brand assets.</p>
+      </section>
     </div>`;
   return layout({
     title: 'Open Source · CypherMonkey Labs',
-    description: 'Five MIT repositories: hot-seat, ivr-test-kit-mcp, migration-copilot, signoff, and ucce-sandbox.',
+    description: 'Explore tools for billing practice, phone menu testing, contact center migration, release review, and call routing. Check each project license before reuse.',
     canonical: `${ORIGIN}/open-source/`,
     body,
     current: 'oss',
+    scripts: '<script type="module" src="/assets/js/repo-stars.js"></script>',
     csp: CSP_OSS,
   });
 }
 
 function community() {
   const body = `
+    <div class="community-layout">
     <header class="prose">
       <p class="eyebrow">Community</p>
       <h1>Bring a lab to your community</h1>
@@ -547,7 +643,8 @@ function community() {
       <p>${esc(DISCLAIMER)}</p>
     </header>
     <div id="contact-root"></div>
-    <noscript><p>JavaScript is off, so the form cannot run the spam check. You can open a public GitHub issue instead. Do not put an email address in a public issue.</p><p><a href="https://github.com/CypherMonkeyLabs/cyphermonkeylabs.github.io/issues/new">Open a public issue</a></p></noscript>`;
+    <noscript><p id="contact">JavaScript is off, so the form cannot run the spam check. You can open a public GitHub issue instead. Do not put an email address in a public issue.</p><p><a href="https://github.com/CypherMonkeyLabs/cyphermonkeylabs.github.io/issues/new" rel="noopener noreferrer">Open a public issue</a></p></noscript>
+    </div>`;
   return layout({
     title: 'Community · CypherMonkey Labs',
     description: 'Bring a free lab to your community. Always free. No fees, no services, no sales.',
@@ -561,16 +658,30 @@ function community() {
 
 function about() {
   const body = `
-    <article class="prose">
+    <link rel="stylesheet" href="/css/about-lost.css">
+    <article class="studio-about">
+      <header class="studio-intro">
       <p class="eyebrow">About</p>
       <h1>Learning in public</h1>
+      <p class="lede">${esc(TAGLINE)}</p>
+      <p class="free-line">Always free. No fees, no services, no sales.</p>
+      </header>
+      <section>
+      <h2>Inside the studio</h2>
       <p>CypherMonkey Labs is a free community studio. The labs grow from a background in voice, video, and contact centers, and they now reach into AI and coding. They are practice rooms. They are not official training, and they do not speak for any company.</p>
-      <p>${esc(TAGLINE)}</p>
-      <p class="free-line">${esc(FREE)}</p>
-      <p>${esc(DISCLAIMER)}</p>
       <p><strong>${esc(MOTTO)}</strong></p>
-      <p>Code on this site and in the tool repositories is MIT. Learning content is shared under CC BY-NC-SA 4.0 unless a lab page says otherwise. The name, logo, and mascot are not part of that grant.</p>
+      </section>
+      <section>
+      <h2>Independence</h2>
+      <p>${esc(DISCLAIMER)}</p>
+      </section>
+      <section class="studio-license">
+      <h2>Code and content licenses</h2>
+      <p>Before reusing code or learning materials, check the project’s LICENSE file and any notices for the specific material.</p>
+      <p>This site’s MIT license covers code in <code>/js/trust</code>, <code>/css/trust.css</code>, <code>/worker</code>, and <code>/.github</code>.</p>
+      <p>CC BY-NC-SA 4.0 covers the text of the disclaimer, the privacy notice, and the documents in <code>/docs</code>. The name, logo, and mascot are excluded from this grant.</p>
       <p><a href="/privacy.html#licenses">Read the license notes</a></p>
+      </section>
     </article>`;
   return layout({
     title: 'About · CypherMonkey Labs',
@@ -614,13 +725,53 @@ async function write(file, text) {
   await writeFile(file, text);
 }
 
+// Only these exact campus routes have an established no-JS root alternative.
+const recoveryRoots = new Map([
+  ['https://cyphermonkeylabs.com/uc-lab-free-university-mesmerizing/campus/uc-lab-free-university.html', 'https://cyphermonkeylabs.com/uc-lab-free-university-mesmerizing/'],
+  ['https://cyphermonkeylabs.com/amazon-connect-lab-free-university-mesmerizing/campus/', 'https://cyphermonkeylabs.com/amazon-connect-lab-free-university-mesmerizing/'],
+  ['https://cyphermonkeylabs.com/microsoft-voice-cc-lab-free-university-mesmerizing/campus/', 'https://cyphermonkeylabs.com/microsoft-voice-cc-lab-free-university-mesmerizing/'],
+  ['https://cyphermonkeylabs.com/five9-lab-free-university-mesmerizing/campus/', 'https://cyphermonkeylabs.com/five9-lab-free-university-mesmerizing/'],
+  ['https://cyphermonkeylabs.com/genesys-cloud-lab-free-university-mesmerizing/campus/', 'https://cyphermonkeylabs.com/genesys-cloud-lab-free-university-mesmerizing/'],
+  ['https://cyphermonkeylabs.com/nice-cxone-lab-free-university-mesmerizing/campus/', 'https://cyphermonkeylabs.com/nice-cxone-lab-free-university-mesmerizing/'],
+  ['https://cyphermonkeylabs.com/sip-universe-lab-free-university-mesmerizing/campus/', 'https://cyphermonkeylabs.com/sip-universe-lab-free-university-mesmerizing/'],
+  ['https://cyphermonkeylabs.com/ai-lab-free-university-mesmerizing/campus/ai-lab-university.html', 'https://cyphermonkeylabs.com/ai-lab-free-university-mesmerizing/'],
+]);
+
+// The HTML is the release snapshot. Publish it with catalog changes. Already
+// cached HTML can still show old links until revalidation, and old HTML paired
+// with old JS can still fetch stale manifests. New JS cannot revoke those copies.
+export function renderRecovery(html, labs) {
+  const marker = /<ul role="list" data-recovery="3">[\s\S]*?<\/ul>/g;
+  if (html.match(marker)?.length !== 1) throw new Error('Missing or ambiguous 404 directory');
+  const rows = labs.filter(lab => ['live', 'beta'].includes(lab.status)).map(lab => {
+    for (const value of [lab.url, ...(lab.repo ? [lab.repo] : [])]) {
+      const url = new URL(value);
+      if (url.protocol !== 'https:' || url.username || url.password) throw new Error('Invalid recovery URL');
+    }
+    const root = recoveryRoots.get(lab.url);
+    const launch = root ? ` data-launch="${esc(lab.url)}"` : '';
+    const vendors = (lab.vendorsReferenced || []).join(', ');
+    return `            <li><a data-id="${esc(lab.id)}" data-repo="${esc(lab.repo)}" data-vendors="${esc(vendors)}"${launch} href="${esc(root || lab.url)}" rel="noopener noreferrer">${esc(lab.title)}</a></li>`;
+  });
+  return html.replace(marker, () => ['<ul role="list" data-recovery="3">', ...rows, '          </ul>'].join('\n'));
+}
+
 export async function renderSite() {
   const labsDoc = JSON.parse(await readFile('data/labs.json', 'utf8'));
   const labs = labsDoc.labs;
+  const ids = new Set();
+  for (const lab of labs) {
+    if (!labPath(lab?.id) || ids.has(lab.id) || typeof lab.title !== 'string' || !lab.title.trim()) {
+      throw new Error('Expected unique lab slugs and nonempty titles in data/labs.json');
+    }
+    ids.add(lab.id);
+  }
   const glossary = JSON.parse(await readFile('data/glossary.json', 'utf8')).terms;
   const repos = JSON.parse(await readFile('data/repos.json', 'utf8'));
   globalThis.__labs = labs;
-  await write('index.html', home(labs, repos));
+  await write('404.html', renderRecovery(await readFile('404.html', 'utf8'), labs));
+  const categories = JSON.parse(await readFile('data/categories.json', 'utf8'));
+  await write('index.html', home(labs, repos, categories));
   await write('labs/index.html', labsPage(labs));
   for (const [index, lab] of labs.entries()) {
     await write(`labs/${lab.id}/index.html`, labPage(lab, index, labs));

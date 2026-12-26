@@ -1,4 +1,5 @@
 import { LIMITS, hashKey, timingError, validateFields } from '../../../js/trust/message-rules.js';
+import { withDeadline } from '../../../js/trust/deadline.js';
 
 const ORIGINS = new Set([
   'https://cyphermonkeylabs.com',
@@ -38,7 +39,7 @@ function knownLabs(env) {
   return raw.split(',').map((id) => id.trim()).filter(Boolean);
 }
 
-export async function defaultVerify(env, token, ip) {
+export async function defaultVerify(env, token, ip, signal) {
   const body = new URLSearchParams({
     secret: String(env.TURNSTILE_SECRET || ''),
     response: String(token || ''),
@@ -46,8 +47,10 @@ export async function defaultVerify(env, token, ip) {
   });
   const response = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
     method: 'POST',
+    signal,
     body,
   });
+  if (!response.ok) return { success: false };
   const data = await response.json();
   return turnstileVerdict(data);
 }
@@ -63,6 +66,48 @@ async function defaultRateLimit(env, key) {
     return { success: true };
   }
   return { success: false, unconfigured: true };
+}
+
+async function boundedForm(req, signal) {
+  if (!req.body) throw new TypeError('Missing body');
+  const reader = req.body.getReader();
+  const cancel = () => { void reader.cancel().catch(() => {}); };
+  signal.addEventListener('abort', cancel, { once: true });
+  const bytes = new Uint8Array(LIMITS.bodyBytes);
+  let used = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      signal.throwIfAborted();
+      if (done) break;
+      if (value.byteLength > bytes.length - used) {
+        void reader.cancel().catch(() => {});
+        return null;
+      }
+      bytes.set(value, used);
+      used += value.byteLength;
+    }
+  } finally {
+    signal.removeEventListener('abort', cancel);
+    reader.releaseLock();
+  }
+  // Preserve the multipart boundary without forwarding the declared length.
+  return new Response(bytes.subarray(0, used), {
+    headers: { 'content-type': req.headers.get('content-type') || '' },
+  }).formData();
+}
+
+const fields = new Set([
+  'name', 'email', 'topic', 'lab', 'message', 'consent', 'company', 't', 'cf-turnstile-response',
+]);
+
+function validShape(form) {
+  const seen = new Set();
+  for (const [key, value] of form) {
+    if (!fields.has(key) || seen.has(key) || typeof value !== 'string') return false;
+    seen.add(key);
+  }
+  return true;
 }
 
 export async function handleContact(req, env, deps = {}) {
@@ -84,33 +129,45 @@ export async function handleContact(req, env, deps = {}) {
   const declared = Number(req.headers.get('content-length') ?? 0);
   if (Number.isFinite(declared) && declared > LIMITS.bodyBytes) return json(413, { ok: false }, origin);
 
-  const form = await req.formData();
-  if (String(form.get('company') ?? '')) return json(200, { ok: true }, origin);
+  try {
+    return await withDeadline(deps.timeoutMs ?? 15000, signal => processContact(req, env, deps, origin, signal));
+  } catch {
+    return json(504, { ok: false, code: 'delivery_unknown' }, origin);
+  }
+}
+
+async function processContact(req, env, deps, origin, signal) {
+  let form;
+  try {
+    form = await boundedForm(req, signal);
+  } catch {
+    return json(400, { ok: false, code: 'invalid' }, origin);
+  }
+  if (!form) return json(413, { ok: false }, origin);
+  if (!validShape(form)) return json(400, { ok: false, code: 'invalid' }, origin);
+  if (String(form.get('company') ?? '')) return json(400, { ok: false, code: 'invalid' }, origin);
   if (timingError(form.get('t'))) return json(400, { ok: false, code: 'too_fast' }, origin);
 
+  const checked = validateFields(Object.fromEntries(form), { knownLabs: knownLabs(env) });
+  if (!checked.ok) return json(422, { ok: false, code: 'invalid' }, origin);
+  const token = form.get('cf-turnstile-response');
+  if (!token?.trim()) return json(400, { ok: false, code: 'captcha' }, origin);
   const ip = req.headers.get('CF-Connecting-IP') ?? '';
+  signal.throwIfAborted();
   const verify = deps.verifyTurnstile
-    ? deps.verifyTurnstile(String(form.get('cf-turnstile-response') ?? ''), ip)
-    : defaultVerify(env, form.get('cf-turnstile-response'), ip);
+    ? deps.verifyTurnstile(token, ip)
+    : defaultVerify(env, token, ip, signal);
   const verdict = await verify;
   if (!verdict || !verdict.success) return json(400, { ok: false, code: 'captcha' }, origin);
 
   const key = await hashKey(ip, env.SALT || '');
+  signal.throwIfAborted();
   const limit = deps.rateLimit ? await deps.rateLimit(key) : await defaultRateLimit(env, key);
   if (limit && limit.unconfigured) return json(503, { ok: false, code: 'unconfigured' }, origin);
   if (!limit || !limit.success) return json(429, { ok: false, code: 'rate' }, origin);
 
-  const checked = validateFields({
-    name: form.get('name'),
-    email: form.get('email'),
-    topic: form.get('topic'),
-    lab: form.get('lab'),
-    message: form.get('message'),
-    consent: form.get('consent'),
-  }, { knownLabs: knownLabs(env) });
-  if (!checked.ok) return json(422, { ok: false, code: 'invalid' }, origin);
-
-  if (!env.FROM_ADDR || !env.TO_ADDR || (!env.SEND_EMAIL && !deps.sendEmail)) {
+  if (![env.FROM_ADDR, env.TO_ADDR].every(value => typeof value === 'string' && value.trim()) ||
+      typeof deps.sendEmail !== 'function') {
     return json(503, { ok: false, code: 'unconfigured' }, origin);
   }
   const { name, email, topic, lab, message } = checked.value;
@@ -125,9 +182,14 @@ export async function handleContact(req, env, deps = {}) {
     text,
   };
   try {
-    if (deps.sendEmail) await deps.sendEmail(payload);
+    signal.throwIfAborted();
+    const result = await deps.sendEmail(payload);
+    if (result === false || result?.ok === false || result?.success === false) {
+      return json(502, { ok: false, code: 'delivery_unknown' }, origin);
+    }
   } catch {
-    return json(422, { ok: false, code: 'invalid' }, origin);
+    // The provider may have accepted the message before throwing.
+    return json(502, { ok: false, code: 'delivery_unknown' }, origin);
   }
   return json(200, { ok: true }, origin);
 }

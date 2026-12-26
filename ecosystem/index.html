@@ -47,21 +47,41 @@
     <header class="prose">
       <p class="eyebrow">Ecosystem</p>
       <h1>From a phone call to an AI handoff</h1>
-      <p>A glossary, a zoomable map, and the neighboring ideas a contact center touches. All of it is free study material.</p>
+      <p>Follow a call through the map, open a practice lab or look up a term.</p>
+      <nav class="eco-jumps" aria-label="Explore the ecosystem">
+        <a href="#map-title">Mind map</a>
+        <a href="#map-links">Topic list</a>
+        <a href="#lab-directory">All labs (15)</a>
+        <a href="#sister-title">Sister technologies</a>
+        <a href="#sketch-title">Sketches</a>
+        <a href="#glossary-title">Glossary</a>
+      </nav>
     </header>
     <section class="section" aria-labelledby="map-title">
       <h2 id="map-title">Mind map</h2>
-      <div class="zoom-bar">
+      <div class="zoom-bar" hidden>
+        <output aria-label="Map zoom">100%</output>
         <button type="button" class="btn" id="map-in">Zoom in</button>
         <button type="button" class="btn" id="map-out">Zoom out</button>
         <button type="button" class="btn" id="map-reset">Reset</button>
       </div>
-      <div class="mindmap-wrap">
+      <div class="mindmap-wrap" tabindex="0" role="region" aria-labelledby="map-title">
         <svg viewBox="0 0 840 340" role="group" aria-label="Mind map from voice to AI">
           <g id="map-scene"><a href="/ecosystem/#letter-V"><rect x="20" y="8" width="170" height="36" rx="12" class="swatch swatch-sky"></rect><text x="32" y="32">Voice</text></a><a href="/labs/sip-universe/"><rect x="20" y="70" width="170" height="48" rx="12"></rect><text x="32" y="100">SIP</text></a><a href="/labs/sip-universe/"><rect x="20" y="134" width="170" height="48" rx="12"></rect><text x="32" y="164">RTP</text></a><a href="/labs/uc/"><rect x="20" y="198" width="170" height="48" rx="12"></rect><text x="32" y="228">SBC</text></a><a href="/labs/cpaas/"><rect x="20" y="262" width="170" height="48" rx="12"></rect><text x="32" y="292">CPaaS</text></a><a href="/ecosystem/#letter-U"><rect x="220" y="8" width="170" height="36" rx="12" class="swatch swatch-mint"></rect><text x="232" y="32">UC</text></a><a href="/labs/uc/"><rect x="220" y="70" width="170" height="48" rx="12"></rect><text x="232" y="100">UC</text></a><a href="/labs/webex/"><rect x="220" y="134" width="170" height="48" rx="12"></rect><text x="232" y="164">Webex</text></a><a href="/labs/microsoft-voice-cc/"><rect x="220" y="198" width="170" height="48" rx="12"></rect><text x="232" y="228">Teams Phone</text></a><a href="/labs/uc/"><rect x="220" y="262" width="170" height="48" rx="12"></rect><text x="232" y="292">Dial plan</text></a><a href="/ecosystem/#letter-C"><rect x="420" y="8" width="170" height="36" rx="12" class="swatch swatch-peach"></rect><text x="432" y="32">Contact center</text></a><a href="/labs/amazon-connect/"><rect x="420" y="70" width="170" height="48" rx="12"></rect><text x="432" y="100">Queue</text></a><a href="/labs/five9/"><rect x="420" y="134" width="170" height="48" rx="12"></rect><text x="432" y="164">IVR</text></a><a href="/labs/genesys-cloud/"><rect x="420" y="198" width="170" height="48" rx="12"></rect><text x="432" y="228">ACD</text></a><a href="/labs/nice-cxone/"><rect x="420" y="262" width="170" height="48" rx="12"></rect><text x="432" y="292">CCaaS</text></a><a href="/ecosystem/#letter-A"><rect x="620" y="8" width="170" height="36" rx="12" class="swatch swatch-lilac"></rect><text x="632" y="32">AI</text></a><a href="/labs/ai-lab/"><rect x="620" y="70" width="170" height="48" rx="12"></rect><text x="632" y="100">Prompt</text></a><a href="/labs/ai-lab/"><rect x="620" y="134" width="170" height="48" rx="12"></rect><text x="632" y="164">RAG</text></a><a href="/labs/python-lab/"><rect x="620" y="198" width="170" height="48" rx="12"></rect><text x="632" y="228">Python</text></a><a href="/labs/gemini-gems/"><rect x="620" y="262" width="170" height="48" rx="12"></rect><text x="632" y="292">Gem</text></a></g>
         </svg>
       </div>
-      <p class="hint">Hold Ctrl or Command and scroll to zoom. Each shape is a link.</p>
+      <p class="hint">Scroll within the map or use the same links below. Topic headings jump to glossary letters.</p>
+      <h3 id="map-links">Map by topic</h3>
+      <nav class="eco-topics" aria-labelledby="map-links"><div><a href="/ecosystem/#letter-V">Voice</a><ul><li><a href="/labs/sip-universe/">SIP</a></li><li><a href="/labs/sip-universe/">RTP</a></li><li><a href="/labs/uc/">SBC</a></li><li><a href="/labs/cpaas/">CPaaS</a></li></ul></div><div><a href="/ecosystem/#letter-U">UC</a><ul><li><a href="/labs/uc/">UC</a></li><li><a href="/labs/webex/">Webex</a></li><li><a href="/labs/microsoft-voice-cc/">Teams Phone</a></li><li><a href="/labs/uc/">Dial plan</a></li></ul></div><div><a href="/ecosystem/#letter-C">Contact center</a><ul><li><a href="/labs/amazon-connect/">Queue</a></li><li><a href="/labs/five9/">IVR</a></li><li><a href="/labs/genesys-cloud/">ACD</a></li><li><a href="/labs/nice-cxone/">CCaaS</a></li></ul></div><div><a href="/ecosystem/#letter-A">AI</a><ul><li><a href="/labs/ai-lab/">Prompt</a></li><li><a href="/labs/ai-lab/">RAG</a></li><li><a href="/labs/python-lab/">Python</a></li><li><a href="/labs/gemini-gems/">Gem</a></li></ul></div></nav>
+    </section>
+    <section class="section" aria-labelledby="lab-directory">
+      <h2 id="lab-directory">All labs</h2>
+      <div class="eco-filter" hidden>
+        <label>Find a lab <input id="lab-search" type="search"></label>
+        <button class="btn" type="button">Clear<span class="visually-hidden"> lab search</span></button>
+        <span role="status" aria-atomic="true"></span>
+      </div>
+      <ul class="eco-labs"><li><a href="/labs/ai-lab/">AI Lab</a></li><li><a href="/labs/amazon-connect/">Amazon Connect Lab</a></li><li><a href="/labs/ba-lab/">BA Lab</a></li><li><a href="/labs/cpaas/">CPaaS Lab</a></li><li><a href="/labs/five9/">Five9 Lab</a></li><li><a href="/labs/gemini-gems/">Gemini Gems Gallery</a></li><li><a href="/labs/genesys-cloud/">Genesys Cloud Lab</a></li><li><a href="/labs/microsoft-voice-cc/">Microsoft Voice &amp; Contact Center Lab</a></li><li><a href="/labs/nice-cxone/">NICE CXone Lab</a></li><li><a href="/labs/python-lab/">Python Lab</a></li><li><a href="/labs/sip-universe/">SIP Universe</a></li><li><a href="/labs/sutra-nexus/">Sutra Nexus</a></li><li><a href="/labs/uc/">Unified Communications Lab</a></li><li><a href="/labs/webex/">Webex Lab</a></li><li><a href="/labs/zoom-talkdesk-avaya/">Zoom, Talkdesk and Avaya Lab</a></li></ul>
     </section>
     <section class="section" aria-labelledby="sister-title">
       <h2 id="sister-title">Sister technologies</h2>
@@ -105,7 +125,11 @@
     <section class="section" aria-labelledby="glossary-title">
       <h2 id="glossary-title">Glossary</h2>
       <p>156 terms across voice, UC, contact centers, and AI. Each one points at a lab when a lab teaches it.</p>
-      <label>Find a term <input id="glossary-search" type="search" aria-label="Find a glossary term"></label>
+      <div class="eco-filter" hidden>
+        <label>Find a term <input id="glossary-search" type="search"></label>
+        <button class="btn" type="button">Clear<span class="visually-hidden"> glossary search</span></button>
+        <span role="status" aria-atomic="true"></span>
+      </div>
       <nav class="alpha" aria-label="Letters"><a href="#letter-#">#</a><a href="#letter-A">A</a><a href="#letter-B">B</a><a href="#letter-C">C</a><a href="#letter-D">D</a><a href="#letter-E">E</a><a href="#letter-F">F</a><a href="#letter-G">G</a><a href="#letter-H">H</a><a href="#letter-I">I</a><a href="#letter-J">J</a><a href="#letter-L">L</a><a href="#letter-M">M</a><a href="#letter-N">N</a><a href="#letter-O">O</a><a href="#letter-P">P</a><a href="#letter-Q">Q</a><a href="#letter-R">R</a><a href="#letter-S">S</a><a href="#letter-T">T</a><a href="#letter-U">U</a><a href="#letter-V">V</a><a href="#letter-W">W</a><a href="#letter-Z">Z</a></nav>
       <section aria-labelledby="letter-#"><h2 id="letter-#">#</h2><div class="glossary-list"><article class="glossary-card" id="term-100-trying" data-term="100 trying 100 trying a provisional response that means the next hop is working on the invite.">
         <h3>100 Trying</h3>
@@ -907,7 +931,7 @@
         <label>Theme <select id="set-theme"><option value="meadow">Rainbow Meadow</option><option value="cream">Warm Cream Studio</option><option value="mint">Mint Sky Lab</option><option value="peach">Peach Blossom</option></select></label>
         <label>Text size <select id="set-text"><option value="sm">Small</option><option value="md" selected>Medium</option><option value="lg">Large</option><option value="xl">Extra large</option></select></label>
         <label class="checkline"><input id="set-calm" type="checkbox"> Calm mode</label>
-        <label class="checkline"><input id="set-motion" type="checkbox"> Reduce motion</label>
+        <label>Motion <select id="set-motion"><option value="system">Follow system</option><option value="reduce">Reduce motion</option><option value="full">Full motion</option></select></label>
         <label class="checkline"><input id="set-sound" type="checkbox"> UI sounds</label>
         <label class="checkline"><input id="set-narration" type="checkbox"> Narration</label>
         <label>Voice <select id="set-voice"></select></label>
@@ -983,9 +1007,9 @@
     <a class="linktree" href="https://linktr.ee/CypherMonkey">Community links</a>
     <a href="https://github.com/CypherMonkeyLabs">GitHub</a>
   </div>
-  <p>Free, open-source labs and tools for the community. Always free. No fees, no services, no sales.</p>
+  <p>Free labs and tools for the community. Always free. No fees, no services, no sales.</p>
   <p>CypherMonkey Labs is a free, independent learning project. It is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names belong to their owners and are used so a learner can tell the labs apart.</p>
-  <p><strong>Not just fun, also good work.</strong> Code is MIT. Learning content is <a href="/privacy.html#licenses">CC BY-NC-SA 4.0</a>.</p>
+  <p><strong>Not just fun, also good work.</strong> See <a href="/privacy.html#licenses">which site code and text the MIT and CC BY-NC-SA 4.0 licenses cover</a>. Check each repository’s license before reuse.</p>
 </footer>
 <script type="application/json" id="lab-index">[{"id":"uc","title":"Unified Communications Lab","href":"/labs/uc/","track":"voice"},{"id":"amazon-connect","title":"Amazon Connect Lab","href":"/labs/amazon-connect/","track":"contact-center"},{"id":"microsoft-voice-cc","title":"Microsoft Voice & Contact Center Lab","href":"/labs/microsoft-voice-cc/","track":"voice"},{"id":"webex","title":"Webex Lab","href":"/labs/webex/","track":"voice"},{"id":"five9","title":"Five9 Lab","href":"/labs/five9/","track":"contact-center"},{"id":"genesys-cloud","title":"Genesys Cloud Lab","href":"/labs/genesys-cloud/","track":"contact-center"},{"id":"nice-cxone","title":"NICE CXone Lab","href":"/labs/nice-cxone/","track":"contact-center"},{"id":"sip-universe","title":"SIP Universe","href":"/labs/sip-universe/","track":"voice"},{"id":"ai-lab","title":"AI Lab","href":"/labs/ai-lab/","track":"ai"},{"id":"ba-lab","title":"BA Lab","href":"/labs/ba-lab/","track":"analysis"},{"id":"sutra-nexus","title":"Sutra Nexus","href":"/labs/sutra-nexus/","track":"languages"},{"id":"zoom-talkdesk-avaya","title":"Zoom, Talkdesk and Avaya Lab","href":"/labs/zoom-talkdesk-avaya/","track":"contact-center"},{"id":"cpaas","title":"CPaaS Lab","href":"/labs/cpaas/","track":"voice"},{"id":"python-lab","title":"Python Lab","href":"/labs/python-lab/","track":"ai"},{"id":"gemini-gems","title":"Gemini Gems Gallery","href":"/labs/gemini-gems/","track":"ai"}]</script>
 <script type="module" src="/assets/js/shell.js"></script>

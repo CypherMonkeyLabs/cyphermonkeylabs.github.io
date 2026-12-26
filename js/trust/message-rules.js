@@ -56,8 +56,9 @@ export function validateFields(input, opts = {}) {
   const email = String(input.email ?? '').trim();
   const topic = normalizeTopic(input.topic ?? '') || (String(input.topic ?? '').trim() ? '' : 'general');
   const lab = String(input.lab ?? '').trim();
-  const message = String(input.message ?? '').trim();
-  const consent = Boolean(input.consent);
+  // Multipart uses CRLF for a textarea's LF. Count the same units as the UI.
+  const message = String(input.message ?? '').replace(/\r\n?/g, '\n').trim();
+  const consent = input.consent === true || input.consent === 'yes';
   const errors = [];
 
   if (name.length < LIMITS.nameMin || name.length > LIMITS.nameMax) errors.push({ field: 'name', code: 'name' });

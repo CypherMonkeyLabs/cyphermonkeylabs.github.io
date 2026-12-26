@@ -110,7 +110,6 @@ export function renderFooter(lang) {
   grid.append(
     column(copy.explore, [
       { href: LINKS.labs, label: copy.labs },
-      { href: LINKS.timeline, label: copy.timeline },
       { href: LINKS.gems, label: copy.gems },
     ]),
     column(copy.aboutCol, [

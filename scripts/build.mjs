@@ -20,8 +20,10 @@ await esbuild.build({
   legalComments: 'none',
 });
 
+await copyFile('src/labs.js', 'assets/js/labs.js');
 await copyFile('src/boot.js', 'assets/js/boot.js');
 await copyFile('src/redirect.js', 'assets/js/redirect.js');
+await copyFile('src/repo-stars.js', 'assets/js/repo-stars.js');
 await renderSite();
 
 await exec('npx', [

@@ -15,13 +15,14 @@ function addr(local, host) {
   return [local, host].join('@');
 }
 
-function mockReq({ method = 'POST', origin = 'https://cyphermonkeylabs.com', length = 200, fields = {}, ip = '203.0.113.10' } = {}) {
-  const map = new Map(Object.entries(fields));
-  return {
+function mockReq({ method = 'POST', origin = 'https://cyphermonkeylabs.com', length, fields = {}, ip = '203.0.113.10' } = {}) {
+  const headers = new Headers({ origin, 'cf-connecting-ip': ip });
+  if (length !== undefined) headers.set('content-length', String(length));
+  return new Request('https://example.invalid/', {
     method,
-    headers: new Headers({ origin, 'content-length': String(length), 'cf-connecting-ip': ip }),
-    formData: async () => ({ get: (name) => (map.has(name) ? map.get(name) : null) }),
-  };
+    headers,
+    body: method === 'POST' ? new URLSearchParams(fields) : undefined,
+  });
 }
 
 function goodFields(extra = {}) {
@@ -58,7 +59,7 @@ test('english copy keeps the trust phrases', () => {
 });
 
 test('pages include the ground rules phrases and no mailto', async () => {
-  for (const file of ['privacy.html', '404.html', 'trust-demo.html']) {
+  for (const file of ['privacy.html', '404.html', 'trust-demo.html', 'community/index.html']) {
     const html = await readFile(file, 'utf8');
     assert.match(html, /not affiliated with, sponsored by, or endorsed by/i);
     assert.match(html, /Not just fun, also good work/);
@@ -68,24 +69,22 @@ test('pages include the ground rules phrases and no mailto', async () => {
   }
 });
 
-test('public issue URL leaves the visitor address out', () => {
+test('public issue URL never includes draft fields, even with an embedded address', () => {
   const email = addr('ada', 'example.com');
-  const url = buildPublicIssueUrl({
+  const blank = 'https://github.com/CypherMonkeyLabs/cyphermonkeylabs.github.io/issues/new';
+  assert.equal(buildPublicIssueUrl(), blank);
+  const draft = {
     name: 'Ada',
     email,
     topic: 'correction',
     lab: 'sip-universe',
     message: 'Please cite the RFC in the invite section of the lab.',
-  });
-  assert.equal(decodeURIComponent(url).includes(email), false);
-  assert.match(url, /^https:\/\/github\.com\/CypherMonkeyLabs\/cyphermonkeylabs\.github\.io\/issues\/new\?/);
-  assert.throws(() => buildPublicIssueUrl({
-    name: 'Ada',
-    email,
-    topic: 'general',
-    lab: '',
-    message: `Write me at ${email} please, this note is long enough.`,
-  }));
+  };
+  assert.equal(buildPublicIssueUrl(draft), blank);
+  const embedded = { ...draft, consent: true, message: `Write me at ${email} please, this note is long enough.` };
+  assert.equal(buildPublicIssueUrl(embedded), blank);
+  const result = validateFields(embedded, { rejectPublicEmail: true });
+  assert.ok(result.errors.some(error => error.code === 'public-email'));
 });
 
 test('field rules', () => {
@@ -146,7 +145,8 @@ test('worker rejects the closed cases and sends a good note', async () => {
 
   const honey = deps();
   const honeyRes = await handleContact(mockReq({ fields: { ...goodFields(), company: 'acme' } }), env, honey);
-  assert.equal(honeyRes.status, 200);
+  assert.equal(honeyRes.status, 400);
+  assert.equal((await honeyRes.json()).ok, false);
   assert.equal(honey.calls.send, 0);
   assert.equal(honey.calls.verify, 0);
 
@@ -232,7 +232,8 @@ test('worker mode pages allow Turnstile and keep the endpoint private', async ()
   const tableAt = wrangler.indexOf('[[send_email]]');
   assert.ok(routesAt > -1 && routesAt < tableAt);
   assert.equal(contactFailureCode(429, {}), 'rate');
-  assert.equal(contactFailureCode(503, {}), 'unconfigured');
+  assert.equal(contactFailureCode(503, {}), 'network');
+  assert.equal(contactFailureCode(503, { code: 'unconfigured' }), 'unconfigured');
   assert.equal(contactFailureCode(400, { code: 'too_fast' }), 'too_fast');
   assert.equal(contactFailureCode(400, { code: 'captcha' }), 'captcha');
   assert.equal(contactFailureCode(422, { code: 'invalid' }), 'invalid');
@@ -264,7 +265,7 @@ test('turnstile siteverify requires our hostname and the widget action', async (
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async (url, init) => {
     seen.push({ url: String(url), body: String(init.body) });
-    return { json: async () => payloads.shift() };
+    return { ok: true, json: async () => payloads.shift() };
   };
   try {
     const env = { TURNSTILE_SECRET: 'secret' };

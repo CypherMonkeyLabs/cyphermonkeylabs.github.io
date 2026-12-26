@@ -12,9 +12,10 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/css/tokens.css">
     <link rel="stylesheet" href="/css/trust.css">
+    <link rel="stylesheet" href="/css/about-lost.css">
     <script src="/js/trust/theme-boot.js"></script>
   </head>
-  <body data-trust-boot="lost footer">
+  <body>
     <a class="skip" href="#main">Skip to main content</a>
     <header class="trust-top">
       <a class="wordmark" href="/">CypherMonkey Labs</a>
@@ -22,43 +23,46 @@
       <a href="/privacy.html">Privacy</a>
       <a href="/community/#contact">Contact</a>
     </header>
-    <main id="main" class="page-main" tabindex="-1">
+    <main id="main" class="page-main studio-lost" tabindex="-1">
+      <div class="studio-intro">
+      <span class="orbit-code">404</span>
       <p class="hero-badge"><a href="#disclaimer">Independent · Free · Cited</a></p>
       <h1>Lost in space</h1>
-      <p class="lede">That address is not a page on this site. The labs are still in orbit. Search when JavaScript is on, or use the list.</p>
+      <p class="lede">That address is not a page on this site. The labs are still in orbit. Use the links below to find a lab.</p>
       <p><a class="btn-primary" href="/">Back to the studio</a></p>
+      </div>
       <h2>Labs</h2>
       <div id="lost-root">
-        <noscript>
-          <ul>
-            <li><a href="https://cyphermonkeylabs.com/uc-lab-free-university-mesmerizing/" rel="noopener noreferrer">UC Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/ai-lab-free-university-mesmerizing/" rel="noopener noreferrer">AI Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/amazon-connect-lab-free-university-mesmerizing/" rel="noopener noreferrer">Amazon Connect Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/microsoft-voice-cc-lab-free-university-mesmerizing/" rel="noopener noreferrer">Microsoft Voice &amp; Contact Center Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/five9-lab-free-university-mesmerizing/" rel="noopener noreferrer">Five9 Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/genesys-cloud-lab-free-university-mesmerizing/" rel="noopener noreferrer">Genesys Cloud Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/nice-cxone-lab-free-university-mesmerizing/" rel="noopener noreferrer">NICE CXone Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/sip-universe-lab-free-university-mesmerizing/" rel="noopener noreferrer">SIP Universe</a></li>
-            <li><a href="https://cyphermonkeylabs.com/webex-lab-free-university-mesmerizing/" rel="noopener noreferrer">Webex Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/ba-lab-grok-free-university-mesmerizing/" rel="noopener noreferrer">BA Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/sutra-nexus/" rel="noopener noreferrer">Sutra Nexus</a></li>
-            <li><a href="https://cyphermonkeylabs.com/zoom-talkdesk-avaya-lab-free-university-mesmerizing/" rel="noopener noreferrer">Zoom, Talkdesk and Avaya Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/cpaas-lab-free-university-mesmerizing/" rel="noopener noreferrer">CPaaS Lab</a></li>
-            <li><a href="https://cyphermonkeylabs.com/python-lab-free-university-mesmerizing/" rel="noopener noreferrer">Python Lab</a></li>
+        <p role="status" id="lost-notice"></p>
+          <ul role="list" data-recovery="3">
+            <li><a data-id="uc" data-repo="https://github.com/CypherMonkeyLabs/uc-lab-free-university-mesmerizing" data-vendors="Cisco" data-launch="https://cyphermonkeylabs.com/uc-lab-free-university-mesmerizing/campus/uc-lab-free-university.html" href="https://cyphermonkeylabs.com/uc-lab-free-university-mesmerizing/" rel="noopener noreferrer">Unified Communications Lab</a></li>
+            <li><a data-id="amazon-connect" data-repo="https://github.com/CypherMonkeyLabs/amazon-connect-lab-free-university-mesmerizing" data-vendors="Amazon Web Services, Amazon Connect" data-launch="https://cyphermonkeylabs.com/amazon-connect-lab-free-university-mesmerizing/campus/" href="https://cyphermonkeylabs.com/amazon-connect-lab-free-university-mesmerizing/" rel="noopener noreferrer">Amazon Connect Lab</a></li>
+            <li><a data-id="microsoft-voice-cc" data-repo="https://github.com/CypherMonkeyLabs/microsoft-voice-cc-lab-free-university-mesmerizing" data-vendors="Microsoft" data-launch="https://cyphermonkeylabs.com/microsoft-voice-cc-lab-free-university-mesmerizing/campus/" href="https://cyphermonkeylabs.com/microsoft-voice-cc-lab-free-university-mesmerizing/" rel="noopener noreferrer">Microsoft Voice &amp; Contact Center Lab</a></li>
+            <li><a data-id="webex" data-repo="https://github.com/CypherMonkeyLabs/webex-lab-free-university-mesmerizing" data-vendors="Cisco, Webex by Cisco" href="https://cyphermonkeylabs.com/webex-lab-free-university-mesmerizing/" rel="noopener noreferrer">Webex Lab</a></li>
+            <li><a data-id="five9" data-repo="https://github.com/CypherMonkeyLabs/five9-lab-free-university-mesmerizing" data-vendors="Five9" data-launch="https://cyphermonkeylabs.com/five9-lab-free-university-mesmerizing/campus/" href="https://cyphermonkeylabs.com/five9-lab-free-university-mesmerizing/" rel="noopener noreferrer">Five9 Lab</a></li>
+            <li><a data-id="genesys-cloud" data-repo="https://github.com/CypherMonkeyLabs/genesys-cloud-lab-free-university-mesmerizing" data-vendors="Genesys" data-launch="https://cyphermonkeylabs.com/genesys-cloud-lab-free-university-mesmerizing/campus/" href="https://cyphermonkeylabs.com/genesys-cloud-lab-free-university-mesmerizing/" rel="noopener noreferrer">Genesys Cloud Lab</a></li>
+            <li><a data-id="nice-cxone" data-repo="https://github.com/CypherMonkeyLabs/nice-cxone-lab-free-university-mesmerizing" data-vendors="NICE, NICE CXone" data-launch="https://cyphermonkeylabs.com/nice-cxone-lab-free-university-mesmerizing/campus/" href="https://cyphermonkeylabs.com/nice-cxone-lab-free-university-mesmerizing/" rel="noopener noreferrer">NICE CXone Lab</a></li>
+            <li><a data-id="sip-universe" data-repo="https://github.com/CypherMonkeyLabs/sip-universe-lab-free-university-mesmerizing" data-vendors="" data-launch="https://cyphermonkeylabs.com/sip-universe-lab-free-university-mesmerizing/campus/" href="https://cyphermonkeylabs.com/sip-universe-lab-free-university-mesmerizing/" rel="noopener noreferrer">SIP Universe</a></li>
+            <li><a data-id="ai-lab" data-repo="https://github.com/CypherMonkeyLabs/ai-lab-free-university-mesmerizing" data-vendors="" data-launch="https://cyphermonkeylabs.com/ai-lab-free-university-mesmerizing/campus/ai-lab-university.html" href="https://cyphermonkeylabs.com/ai-lab-free-university-mesmerizing/" rel="noopener noreferrer">AI Lab</a></li>
+            <li><a data-id="ba-lab" data-repo="https://github.com/CypherMonkeyLabs/ba-lab-grok-free-university-mesmerizing" data-vendors="" href="https://cyphermonkeylabs.com/ba-lab-grok-free-university-mesmerizing/" rel="noopener noreferrer">BA Lab</a></li>
+            <li><a data-id="sutra-nexus" data-repo="https://github.com/CypherMonkeyLabs/sutra-nexus" data-vendors="" href="https://cyphermonkeylabs.com/sutra-nexus/" rel="noopener noreferrer">Sutra Nexus</a></li>
+            <li><a data-id="zoom-talkdesk-avaya" data-repo="https://github.com/CypherMonkeyLabs/zoom-talkdesk-avaya-lab-free-university-mesmerizing" data-vendors="Zoom, Talkdesk, Avaya" href="https://cyphermonkeylabs.com/zoom-talkdesk-avaya-lab-free-university-mesmerizing/" rel="noopener noreferrer">Zoom, Talkdesk and Avaya Lab</a></li>
+            <li><a data-id="cpaas" data-repo="https://github.com/CypherMonkeyLabs/cpaas-lab-free-university-mesmerizing" data-vendors="" href="https://cyphermonkeylabs.com/cpaas-lab-free-university-mesmerizing/" rel="noopener noreferrer">CPaaS Lab</a></li>
+            <li><a data-id="python-lab" data-repo="https://github.com/CypherMonkeyLabs/python-lab-free-university-mesmerizing" data-vendors="" href="https://cyphermonkeylabs.com/python-lab-free-university-mesmerizing/" rel="noopener noreferrer">Python Lab</a></li>
+            <li><a data-id="gemini-gems" data-repo="https://github.com/CypherMonkeyLabs/gemini-gems-free-gallery" data-vendors="Google" href="https://cyphermonkeylabs.com/gemini-gems-free-gallery/" rel="noopener noreferrer">Gemini Gems Gallery</a></li>
           </ul>
-        </noscript>
       </div>
     </main>
     <div id="footer-root">
-      <noscript>
         <section id="disclaimer" class="noscript-panel">
           <h2>Ground Rules</h2>
           <p><strong>Independent &amp; educational.</strong> CypherMonkey Labs is a free, independent learning project. It is <strong>not affiliated with, sponsored by, or endorsed by</strong> Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names and trademarks belong to their owners.</p>
           <p><strong>Not just fun, also good work.</strong></p>
+          <p><strong>Code in /js/trust, /css/trust.css, /worker, and /.github:</strong> <a href="/privacy.html#licenses">MIT License</a> · <strong>Content</strong> (disclaimer text, privacy notice, and documents in /docs): <a href="/privacy.html#licenses">CC BY-NC-SA 4.0</a> · <strong>Brand</strong> (name, logo, mascot): all rights reserved.</p>
+          <p><a href="/labs/">Labs</a> · <a href="/labs/gemini-gems/">Gemini Gems</a> · <a href="/about/">About</a></p>
           <p><a href="https://github.com/CypherMonkeyLabs/cyphermonkeylabs.github.io" rel="noopener noreferrer">Repo</a> · <a href="https://github.com/CypherMonkeyLabs" rel="noopener noreferrer">Rate</a> · <a href="https://github.com/CypherMonkeyLabs/cyphermonkeylabs.github.io/issues" rel="noopener noreferrer">Comment</a> · <a href="/community/#contact">Help</a></p>
         </section>
-      </noscript>
     </div>
-    <script type="module" src="/js/trust/boot.js"></script>
+    <script type="module" src="/js/trust/lost-page.js?recovery=3"></script>
   </body>
 </html>

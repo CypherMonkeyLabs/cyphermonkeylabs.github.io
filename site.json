@@ -1,6 +1,6 @@
 {
   "name": "Cypher Monkey Labs",
-  "tagline": "Free, open-source labs and tools for the community.",
+  "tagline": "Free labs and tools for the community.",
   "lede": "CypherMonkey dances in the middle of the map, ready to teach, learn, and speak with you. Each planet is a lab.",
   "description": "Cypher Monkey Labs is a free community studio. Interactive labs cover contact centers, AI, calling, languages, and coding.",
   "origin": "https://cyphermonkeylabs.com",
@@ -14,7 +14,7 @@
     "body": "Schools, libraries, and neighbor groups can use these labs for free. Tell us the language you need and the content you want learners to see. Always free. No fees, no services, no sales."
   },
   "year": 2026,
-  "licenseLine": "Site code is released under the MIT license. Learning content is shared under CC BY-NC-SA 4.0 unless a lab page says otherwise.",
+  "licenseLine": "MIT covers code in /js/trust, /css/trust.css, /worker, and /.github. CC BY-NC-SA 4.0 covers the disclaimer wording, privacy notice, and documents in /docs. The name, logo, and mascot are excluded. Check each repository’s own license.",
   "trademark": "Cypher Monkey Labs is an independent learning project. It is not affiliated with, endorsed by, or sponsored by any company named in the labs. Product names are used only so you can tell the labs apart, and those names belong to their owners.",
   "about": {
     "title": "Learning in public",

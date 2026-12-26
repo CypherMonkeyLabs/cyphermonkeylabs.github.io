@@ -9,7 +9,7 @@ export const PATHS = {
   legal: "/legal/",
   privacy: "/privacy/",
   a11y: "/accessibility/",
-  contact: "/#contact",
+  contact: "/community/#contact",
 };
 
 const DEMO = {
@@ -17,7 +17,7 @@ const DEMO = {
   "/#launchpad": "#launchpad",
   "/#guide": "#guide",
   "/#labs": "#labs",
-  "/#contact": "#contact",
+  "/community/#contact": "#contact",
   "/labs/": "#labs",
   "/timeline/": "#timeline",
   "/gems/": "#gems",

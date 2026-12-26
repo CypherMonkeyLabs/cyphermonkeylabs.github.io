@@ -5,10 +5,10 @@ import { buildPlainMessage } from './mime.js';
 export default {
   async fetch(request, env) {
     return handleContact(request, env, {
-      async sendEmail(payload) {
+      sendEmail: typeof env.SEND_EMAIL?.send === 'function' ? async payload => {
         const raw = buildPlainMessage(payload);
-        await env.SEND_EMAIL.send(new EmailMessage(payload.fromAddr, payload.toAddr, raw));
-      },
+        return env.SEND_EMAIL.send(new EmailMessage(payload.fromAddr, payload.toAddr, raw));
+      } : undefined,
     });
   },
 };

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Open Source · CypherMonkey Labs</title>
-<meta name="description" content="Five MIT repositories: hot-seat, ivr-test-kit-mcp, migration-copilot, signoff, and ucce-sandbox.">
+<meta name="description" content="Explore tools for billing practice, phone menu testing, contact center migration, release review, and call routing. Check each project license before reuse.">
 <link rel="canonical" href="https://cyphermonkeylabs.com/open-source/">
 <meta name="theme-color" id="theme-color" content="#FFFDF7">
 <meta name="color-scheme" content="light">
@@ -13,13 +13,13 @@
 <meta name="cml-contact-endpoint" content="https://contact.cyphermonkeylabs.com">
 <meta name="cml-turnstile-sitekey" content="0x4AAAAAAFX-0D95hXYzwVx-">
 <meta property="og:title" content="Open Source · CypherMonkey Labs">
-<meta property="og:description" content="Five MIT repositories: hot-seat, ivr-test-kit-mcp, migration-copilot, signoff, and ucce-sandbox.">
+<meta property="og:description" content="Explore tools for billing practice, phone menu testing, contact center migration, release review, and call routing. Check each project license before reuse.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cyphermonkeylabs.com/open-source/">
 <meta property="og:image" content="https://cyphermonkeylabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Open Source · CypherMonkey Labs">
-<meta name="twitter:description" content="Five MIT repositories: hot-seat, ivr-test-kit-mcp, migration-copilot, signoff, and ucce-sandbox.">
+<meta name="twitter:description" content="Explore tools for billing practice, phone menu testing, contact center migration, release review, and call routing. Check each project license before reuse.">
 <meta name="twitter:image" content="https://cyphermonkeylabs.com/og.png">
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://api.github.com; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -44,34 +44,62 @@
 </header>
 <div class="frame">
   <main id="main" class="page-main" tabindex="-1" data-pagefind-body>
-    <header class="prose">
-      <p class="eyebrow">Open source</p>
-      <h1>MIT tools for the community</h1>
-      <p>These five repositories are free to read, run, and study. Live tiles refresh the public description when GitHub answers. The words below stay if it does not.</p>
-      <p>Code in the repositories is MIT. Words, diagrams, and lessons on this site are <a href="/privacy.html#licenses">CC BY-NC-SA 4.0</a> unless a lab page says otherwise.</p>
-    </header>
-    <div class="repo-grid">
-      <article class="repo-tile" data-repo="hot-seat">
-        <h3><a href="https://github.com/CypherMonkeyLabs/hot-seat">hot-seat</a></h3>
-        <p data-repo-desc>Text practice simulator for tough billing calls with evidence-based scoring. Demo mode only: no calls and no keys.</p>
-        <p class="meta" data-repo-stars>MIT</p>
-      </article><article class="repo-tile" data-repo="ivr-test-kit-mcp">
-        <h3><a href="https://github.com/CypherMonkeyLabs/ivr-test-kit-mcp">ivr-test-kit-mcp</a></h3>
-        <p data-repo-desc>MCP server and CLI that validate, lint, cover, replay, and diff phone-menu flows. Lab project, no phone calls.</p>
-        <p class="meta" data-repo-stars>MIT</p>
-      </article><article class="repo-tile" data-repo="migration-copilot">
-        <h3><a href="https://github.com/CypherMonkeyLabs/migration-copilot">migration-copilot</a></h3>
-        <p data-repo-desc>Four browser agents turn a synthetic Cisco contact-center export into a cutover pack for Webex, Genesys, or Five9. Static page and CLI.</p>
-        <p class="meta" data-repo-stars>MIT</p>
-      </article><article class="repo-tile" data-repo="signoff">
-        <h3><a href="https://github.com/CypherMonkeyLabs/signoff">signoff</a></h3>
-        <p data-repo-desc>One command turns user stories into browser test evidence and an APPROVED or BLOCKED sign-off decision. Lab project.</p>
-        <p class="meta" data-repo-stars>MIT</p>
-      </article><article class="repo-tile" data-repo="ucce-sandbox">
-        <h3><a href="https://github.com/CypherMonkeyLabs/ucce-sandbox">ucce-sandbox</a></h3>
-        <p data-repo-desc>Teaching simulator for contact-center routing. Play, step, and reset seven scenarios with a plain-English decision log. Runs in the browser.</p>
-        <p class="meta" data-repo-stars>MIT</p>
-      </article>
+    <link rel="stylesheet" href="/assets/css/open-source.css">
+    <div class="oss">
+      <header class="oss-intro">
+        <p class="oss-label">Open source</p>
+        <h1>Contact center and testing tools</h1>
+        <p>Practice a billing conversation, trace a call through a queue, or plan a migration. Explore the projects below and follow each link to the source on GitHub.</p>
+      </header>
+      <div class="repo-options" data-pagefind-ignore hidden>
+        <p id="stars-info">Loading stars sends one request per project to GitHub’s API. GitHub receives your IP address and browser information. The summaries stay unchanged.</p>
+        <button type="button" class="btn" aria-describedby="stars-info">Load GitHub stars</button>
+        <p role="status" aria-atomic="true"></p>
+      </div>
+      <div class="oss-grid project-list">
+        <article class="oss-card" data-project="hot-seat">
+          <p class="oss-label">Billing practice</p>
+          <h2>hot-seat</h2>
+          <p>Text practice simulator for tough billing calls with evidence-based scoring. Demo mode only: no calls and no keys.</p>
+          <small data-pagefind-ignore>GitHub<span data-stars></span></small>
+          <a href="https://github.com/CypherMonkeyLabs/hot-seat" aria-label="View on GitHub — hot-seat">View on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="oss-card" data-project="ivr-test-kit-mcp">
+          <p class="oss-label">Phone menu testing</p>
+          <h2>ivr-test-kit-mcp</h2>
+          <p>MCP server and CLI that validate, lint, cover, replay, and diff phone-menu flows. Lab project, no phone calls.</p>
+          <small data-pagefind-ignore>GitHub<span data-stars></span></small>
+          <a href="https://github.com/CypherMonkeyLabs/ivr-test-kit-mcp" aria-label="View on GitHub — ivr-test-kit-mcp">View on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="oss-card" data-project="migration-copilot">
+          <p class="oss-label">Migration planning</p>
+          <h2>migration-copilot</h2>
+          <p>Four browser agents turn a synthetic Cisco contact-center export into a cutover pack for Webex, Genesys, or Five9. Static page and CLI.</p>
+          <small data-pagefind-ignore>GitHub<span data-stars></span></small>
+          <a href="https://github.com/CypherMonkeyLabs/migration-copilot" aria-label="View on GitHub — migration-copilot">View on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="oss-card" data-project="signoff">
+          <p class="oss-label">Release review</p>
+          <h2>signoff</h2>
+          <p>One command turns user stories into browser test evidence and an APPROVED or BLOCKED sign-off decision. Lab project.</p>
+          <small data-pagefind-ignore>GitHub<span data-stars></span></small>
+          <a href="https://github.com/CypherMonkeyLabs/signoff" aria-label="View on GitHub — signoff">View on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="oss-card" data-project="ucce-sandbox">
+          <p class="oss-label">Call routing</p>
+          <h2>ucce-sandbox</h2>
+          <p>Teaching simulator for contact-center routing. Play, step, and reset seven scenarios with a plain-English decision log. Runs in the browser.</p>
+          <small data-pagefind-ignore>GitHub<span data-stars></span></small>
+          <a href="https://github.com/CypherMonkeyLabs/ucce-sandbox" aria-label="View on GitHub — ucce-sandbox">View on GitHub <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <section class="oss-notes" aria-labelledby="reuse">
+        <h2 id="reuse">Before you reuse a project</h2>
+        <p>Check the license in each GitHub repository for permission to use, modify, or share its code. If the terms are missing or unclear, ask the maintainer.</p>
+        <p>The <a href="/docs/MIT-LICENSE.md">MIT license</a> lists <code>/js/trust</code>, <code>/css/trust.css</code>, <code>/worker</code>, and <code>/.github</code>.</p>
+        <p>CypherMonkey Labs shares the wording of its disclaimer, its privacy notice, and the documents in its <code>docs/</code> folder under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Credit CypherMonkey Labs, link to the license, use the material only for noncommercial purposes, and share adaptations under the same license.</p>
+        <p>The name, logo, and mascot are excluded from this grant. All rights reserved for those brand assets.</p>
+      </section>
     </div></main>
   <aside class="dock" id="dock" aria-label="Utility dock" data-pagefind-ignore>
     <div class="dock-tabs" role="tablist" aria-label="Dock">
@@ -91,7 +119,7 @@
         <label>Theme <select id="set-theme"><option value="meadow">Rainbow Meadow</option><option value="cream">Warm Cream Studio</option><option value="mint">Mint Sky Lab</option><option value="peach">Peach Blossom</option></select></label>
         <label>Text size <select id="set-text"><option value="sm">Small</option><option value="md" selected>Medium</option><option value="lg">Large</option><option value="xl">Extra large</option></select></label>
         <label class="checkline"><input id="set-calm" type="checkbox"> Calm mode</label>
-        <label class="checkline"><input id="set-motion" type="checkbox"> Reduce motion</label>
+        <label>Motion <select id="set-motion"><option value="system">Follow system</option><option value="reduce">Reduce motion</option><option value="full">Full motion</option></select></label>
         <label class="checkline"><input id="set-sound" type="checkbox"> UI sounds</label>
         <label class="checkline"><input id="set-narration" type="checkbox"> Narration</label>
         <label>Voice <select id="set-voice"></select></label>
@@ -167,12 +195,12 @@
     <a class="linktree" href="https://linktr.ee/CypherMonkey">Community links</a>
     <a href="https://github.com/CypherMonkeyLabs">GitHub</a>
   </div>
-  <p>Free, open-source labs and tools for the community. Always free. No fees, no services, no sales.</p>
+  <p>Free labs and tools for the community. Always free. No fees, no services, no sales.</p>
   <p>CypherMonkey Labs is a free, independent learning project. It is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names belong to their owners and are used so a learner can tell the labs apart.</p>
-  <p><strong>Not just fun, also good work.</strong> Code is MIT. Learning content is <a href="/privacy.html#licenses">CC BY-NC-SA 4.0</a>.</p>
+  <p><strong>Not just fun, also good work.</strong> See <a href="/privacy.html#licenses">which site code and text the MIT and CC BY-NC-SA 4.0 licenses cover</a>. Check each repository’s license before reuse.</p>
 </footer>
 <script type="application/json" id="lab-index">[{"id":"uc","title":"Unified Communications Lab","href":"/labs/uc/","track":"voice"},{"id":"amazon-connect","title":"Amazon Connect Lab","href":"/labs/amazon-connect/","track":"contact-center"},{"id":"microsoft-voice-cc","title":"Microsoft Voice & Contact Center Lab","href":"/labs/microsoft-voice-cc/","track":"voice"},{"id":"webex","title":"Webex Lab","href":"/labs/webex/","track":"voice"},{"id":"five9","title":"Five9 Lab","href":"/labs/five9/","track":"contact-center"},{"id":"genesys-cloud","title":"Genesys Cloud Lab","href":"/labs/genesys-cloud/","track":"contact-center"},{"id":"nice-cxone","title":"NICE CXone Lab","href":"/labs/nice-cxone/","track":"contact-center"},{"id":"sip-universe","title":"SIP Universe","href":"/labs/sip-universe/","track":"voice"},{"id":"ai-lab","title":"AI Lab","href":"/labs/ai-lab/","track":"ai"},{"id":"ba-lab","title":"BA Lab","href":"/labs/ba-lab/","track":"analysis"},{"id":"sutra-nexus","title":"Sutra Nexus","href":"/labs/sutra-nexus/","track":"languages"},{"id":"zoom-talkdesk-avaya","title":"Zoom, Talkdesk and Avaya Lab","href":"/labs/zoom-talkdesk-avaya/","track":"contact-center"},{"id":"cpaas","title":"CPaaS Lab","href":"/labs/cpaas/","track":"voice"},{"id":"python-lab","title":"Python Lab","href":"/labs/python-lab/","track":"ai"},{"id":"gemini-gems","title":"Gemini Gems Gallery","href":"/labs/gemini-gems/","track":"ai"}]</script>
 <script type="module" src="/assets/js/shell.js"></script>
-
+<script type="module" src="/assets/js/repo-stars.js"></script>
 </body>
 </html>
