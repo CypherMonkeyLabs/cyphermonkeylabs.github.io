@@ -1,0 +1,401 @@
+/* Sunlit Rainbow-Pastel Algorithmic Lab Studio.
+   Zero raw hex literals: every color resolves through assets/css/tokens.css. */
+
+.algo-sorted-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-2);
+  border: 1.5px solid var(--line);
+  background: color-mix(in srgb, var(--surface) 92%, var(--sky));
+  box-shadow: var(--shadow);
+}
+
+.algo-nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.algo-nav-select {
+  font: inherit;
+  font-size: var(--fs-100);
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius-1);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  max-width: 240px;
+}
+
+.algo-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.34rem 0.68rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.algo-nav-pill:hover,
+.algo-nav-pill:focus-visible {
+  background: var(--primary-container);
+  border-color: var(--primary);
+}
+
+.algo-hero-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.algo-icon-3d {
+  flex: 0 0 auto;
+  filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--primary) 18%, transparent));
+}
+
+.algo-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.68rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  background: color-mix(in srgb, var(--mint) 82%, var(--surface));
+  color: var(--success);
+  border: 1.5px solid color-mix(in srgb, var(--success) 38%, var(--mint));
+}
+
+.algo-workbench {
+  margin: 1.25rem 0 1.6rem;
+  padding: clamp(0.95rem, 2.2vw, 1.45rem);
+  border-radius: var(--radius-3);
+  border: 2px solid color-mix(in srgb, var(--primary) 28%, var(--line));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface) 95%, var(--paper)),
+    color-mix(in srgb, var(--surface) 90%, var(--lilac))
+  );
+  box-shadow: var(--shadow);
+}
+
+.algo-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  margin-bottom: 1rem;
+  border-bottom: 1.5px dashed var(--line);
+}
+
+.algo-title-block h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.48rem);
+  color: var(--ink);
+}
+
+.algo-title-block p {
+  margin: 0.2rem 0 0;
+  font-size: var(--fs-100);
+  color: var(--ink-2);
+}
+
+.algo-mode-toggle {
+  display: inline-flex;
+  padding: 0.22rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  gap: 0.2rem;
+}
+
+.algo-mode-btn {
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 0.36rem 0.82rem;
+  font: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink-2);
+}
+
+.algo-mode-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.algo-presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.algo-preset-btn {
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius-pill);
+  padding: 0.32rem 0.75rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.algo-preset-btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--sky) 65%, var(--surface));
+  border-color: var(--primary);
+}
+
+.algo-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.algo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem 1.1rem;
+  align-items: end;
+  padding: 0.9rem;
+  border-radius: var(--radius-2);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+}
+
+.algo-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.algo-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.algo-field-val {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--primary);
+}
+
+.algo-field input[type="range"] {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+.algo-field select,
+.algo-field input[type="text"],
+.algo-field input[type="number"] {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  font-size: 0.88rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: var(--radius-1);
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.algo-toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.algo-stage {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.algo-svg-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: var(--radius-2);
+}
+
+.algo-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+.algo-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+  gap: 0.65rem;
+}
+
+.algo-metric {
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius-2);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+}
+
+.algo-metric small {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.algo-metric strong {
+  display: block;
+  margin-top: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: 1.08rem;
+  color: var(--ink);
+}
+
+.algo-trace-box {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-2);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+}
+
+.algo-trace-box h3 {
+  margin: 0 0 0.5rem;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.algo-trace-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.32rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-2);
+}
+
+.algo-advanced-panel {
+  margin-top: 0.95rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-2);
+  border: 1.5px dashed color-mix(in srgb, var(--primary) 42%, var(--line));
+  background: color-mix(in srgb, var(--lemon) 30%, var(--surface));
+}
+
+.algo-advanced-panel pre {
+  margin: 0.45rem 0 0.7rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: var(--radius-1);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.algo-cards-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0;
+}
+
+.algo-info-card {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-2);
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.algo-info-card.algo-tips {
+  background: color-mix(in srgb, var(--mint) 28%, var(--surface));
+  border-color: color-mix(in srgb, var(--success) 28%, var(--line));
+}
+
+.algo-info-card h2 {
+  margin: 0 0 0.55rem;
+  font-size: 1.05rem;
+  color: var(--ink);
+}
+
+.algo-info-card ol,
+.algo-info-card ul {
+  margin: 0;
+  padding-left: 1.2rem;
+  display: grid;
+  gap: 0.38rem;
+  font-size: 0.92rem;
+  color: var(--ink-2);
+}
+
+.algo-formula-pill {
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-1);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--primary);
+}
+
+.algo-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.algo-track-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.85rem 0 0;
+}
+
+.algo-card-badge {
+  display: inline-block;
+  margin: 0.25rem 0 0.35rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: color-mix(in srgb, var(--mint) 78%, var(--surface));
+  color: var(--success);

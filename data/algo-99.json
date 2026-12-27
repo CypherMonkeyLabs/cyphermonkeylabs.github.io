@@ -1,0 +1,4172 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-12-26",
+  "totalLabs": 99,
+  "labs": [
+    {
+      "number": "01",
+      "seq": 1,
+      "labId": "uc",
+      "trackId": "omnichannel-ccaas",
+      "title": "Unified Communications Lab",
+      "algoId": "uc-codec-mos-e-model",
+      "algoTitle": "ITU-T G.107 E-Model Voice Quality & Bandwidth Planner",
+      "icon": "wave",
+      "accent": "sky",
+      "vizType": "lineChart",
+      "complexity": "O(N) codec sweep",
+      "formula": "R = 93.2 − Id(latency) − Ie,eff(codec, loss) | MOS = 1 + 0.035R + 7e-6·R(R−60)(100−R)",
+      "plainSummary": "Estimates call voice quality (MOS 1.0–4.5) across network delay, packet loss, and audio codec bitrate.",
+      "flow": [
+        "Mic PCM",
+        "Codec Enc",
+        "RTP Transit",
+        "Jitter Buf",
+        "E-Model MOS"
+      ],
+      "methods": [
+        "Compute delay impairment Id using the G.107 piecewise mouth-to-ear latency knee at 177.3 ms.",
+        "Calculate effective equipment impairment Ie,eff from codec baseline loss and burst robustness Bpl.",
+        "Map the transmission rating factor R into the 1.0–4.5 Mean Opinion Score curve across loss levels."
+      ],
+      "tips": [
+        "Keep one-way latency below 150 ms before optimizing codec bitrate — latency penalty ramps sharply past 177 ms.",
+        "Opus with FEC tolerates 3–5% packet loss far better than G.729 without packet-loss concealment.",
+        "Add RTP/UDP/IP overhead (40 bytes/packet at 20 ms ptime) when sizing WAN branch links."
+      ],
+      "paramKeys": [
+        "codec",
+        "delayMs",
+        "lossPct",
+        "calls",
+        "ptimeMs"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "02",
+      "seq": 2,
+      "labId": "sip-universe",
+      "trackId": "omnichannel-ccaas",
+      "title": "SIP Universe",
+      "algoId": "sip-rfc3261-fsm-timers",
+      "algoTitle": "RFC 3261 SIP Transaction State Machine & Retransmit Timer Engine",
+      "icon": "nodes",
+      "accent": "sky",
+      "vizType": "seqDiagram",
+      "complexity": "O(k) exponential backoff",
+      "formula": "T_retry(k) = min(T2, T1 · 2^k) | Timer B = 64 · T1 (max transaction wait)",
+      "plainSummary": "Steps through SIP INVITE/100/180/200/ACK/BYE signaling hops and UDP exponential backoff timers.",
+      "flow": [
+        "UAC INVITE",
+        "Proxy 100",
+        "UAS 180",
+        "200 OK + ACK",
+        "RTP + BYE"
+      ],
+      "methods": [
+        "Model the RFC 3261 UDP Invite Client Transaction backoff schedule starting at T1 (default 500 ms).",
+        "Track signaling RTT across proxy hops, provisional 180 Ringing, and optional 407 Digest challenge.",
+        "Calculate Timer B expiry budget and total call-setup time (Post-Dial Delay)."
+      ],
+      "tips": [
+        "Always verify symmetric Record-Route headers so ACK and BYE traverse the same proxy path.",
+        "Switch from UDP to TLS/TCP when SDP payloads exceed MTU (1300 bytes) to avoid fragmentation drops.",
+        "Watch 487 Request Terminated pairing with CANCEL to prevent phantom ringing sessions."
+      ],
+      "paramKeys": [
+        "t1Ms",
+        "drops",
+        "rttMs",
+        "authChallenge",
+        "transport"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "03",
+      "seq": 3,
+      "labId": "amazon-connect",
+      "trackId": "omnichannel-ccaas",
+      "title": "Amazon Connect Lab",
+      "algoId": "connect-erlang-c-sla",
+      "algoTitle": "Erlang-C Contact Center Staffing & SLA Queue Simulator",
+      "icon": "nodes",
+      "accent": "peach",
+      "vizType": "barChart",
+      "complexity": "O(N) agent sweep",
+      "formula": "P(W ≤ T) = 1 − C(c, a) · exp(−(c − a) · T / AHT) | a = λ · AHT",
+      "plainSummary": "Computes exact agent staffing needed to hit your contact-center Service Level (e.g. 80% answered in 20s).",
+      "flow": [
+        "Inbound λ",
+        "Erlang Load a",
+        "Agent Pool c",
+        "Queue C(c,a)",
+        "SLA & ASA"
+      ],
+      "methods": [
+        "Convert hourly arrival volume and Average Handle Time (AHT) into offered traffic intensity a (Erlangs).",
+        "Evaluate Erlang-C wait probability C(c, a) across candidate staffed agent counts.",
+        "Project Service Level Agreement %, Average Speed of Answer (ASA), and agent occupancy %."
+      ],
+      "tips": [
+        "Avoid pushing occupancy above 85% — small arrival spikes trigger runaway queue wait times.",
+        "Always layer shrinkage (breaks, training, PTO ~25–30%) on top of Erlang-C active seats.",
+        "Compare callback-in-queue triggers when predicted ASA crosses your abandonment threshold."
+      ],
+      "paramKeys": [
+        "callsPerHr",
+        "ahtSec",
+        "agents",
+        "targetSec",
+        "shrinkPct"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "04",
+      "seq": 4,
+      "labId": "microsoft-voice-cc",
+      "trackId": "omnichannel-ccaas",
+      "title": "Microsoft Voice & Contact Center Lab",
+      "algoId": "teams-direct-routing-geo",
+      "algoTitle": "Teams Direct Routing Geo-Failover & SBC Capacity Balancer",
+      "icon": "shield",
+      "accent": "sky",
+      "vizType": "barChart",
+      "complexity": "O(R) region health sort",
+      "formula": "score(r) = weight(r) · (1 − load(r)/cap(r)) − 0.15 · rtt(r) / 100",
+      "plainSummary": "Scores regional Session Border Controllers (SBCs) to route Microsoft Teams PSTN traffic around outages.",
+      "flow": [
+        "Teams User",
+        "Phone System",
+        "Voice Policy",
+        "SBC Health",
+        "PSTN Carrier"
+      ],
+      "methods": [
+        "Filter healthy regional SBC clusters excluding any region flagged in maintenance or outage.",
+        "Score each active pool using remaining trunk headroom penalized by cross-region media RTT.",
+        "Rebalance overflow calls automatically onto secondary trunks without exceeding CPS limits."
+      ],
+      "tips": [
+        "Enable Media Bypass only for sites with direct low-latency IP paths to the local SBC.",
+        "Size secondary regional trunks for N+1 failover so a single DC loss does not trip 503 drops.",
+        "Track Calls-Per-Second (CPS) separately from concurrent channel limits during morning peaks."
+      ],
+      "paramKeys": [
+        "totalCalls",
+        "usLoadPct",
+        "euDown",
+        "sbcCap",
+        "mediaBypass"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "05",
+      "seq": 5,
+      "labId": "webex",
+      "trackId": "omnichannel-ccaas",
+      "title": "Webex Lab",
+      "algoId": "webex-simulcast-sfu-budget",
+      "algoTitle": "Webex SFU Simulcast Layer & Adaptive Bitrate Allocator",
+      "icon": "layers",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(P · L) participant layers",
+      "formula": "layer(i) = argmax { bitrate(l) ≤ budget / active_tiles } | L ∈ {180p, 360p, 720p, 1080p}",
+      "plainSummary": "Simulates how a Selective Forwarding Unit (SFU) picks video layers for every participant under a downlink cap.",
+      "flow": [
+        "Sender Enc",
+        "3 Simulcast",
+        "Cloud SFU",
+        "REMB Probe",
+        "Grid Render"
+      ],
+      "methods": [
+        "Subtract fixed Opus audio and optional 1080p content-share reservation from available downlink.",
+        "Prioritize the active speaker stream first, then divide remaining budget across visible gallery tiles.",
+        "Track total SFU forwarding egress and automatic layer downgrade triggers."
+      ],
+      "tips": [
+        "Use 3-layer simulcast (180p / 360p / 720p) with temporal scalability for graceful mobile recovery.",
+        "Pause off-screen gallery subscriptions immediately when users collapse the filmstrip.",
+        "Keep content-share at low frame rate (5–15 fps) for crisp slide text with minimal bandwidth."
+      ],
+      "paramKeys": [
+        "downlinkMbps",
+        "tiles",
+        "screenShare",
+        "speakerBias"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "06",
+      "seq": 6,
+      "labId": "five9",
+      "trackId": "omnichannel-ccaas",
+      "title": "Five9 Lab",
+      "algoId": "five9-predictive-dialer-pace",
+      "algoTitle": "Predictive Dialer Pacing & Abandonment Ratio Controller",
+      "icon": "bolt",
+      "accent": "peach",
+      "vizType": "lineChart",
+      "complexity": "O(P) pace sweep",
+      "formula": "lines = agents / hit_rate | P(abandon) = P(connects > idle_agents)",
+      "plainSummary": "Balances outbound predictive dialing ratio against the FCC 3% safe-harbor abandonment ceiling.",
+      "flow": [
+        "Idle Agents",
+        "Hit-Rate Est",
+        "Pace Ratio r",
+        "AMD Filter",
+        "3% Guard"
+      ],
+      "methods": [
+        "Model Binomial connection variance as dialing ratio scales against answer hit-rate.",
+        "Enforce the 3.0% abandonment cap before boosting lines-per-agent.",
+        "Measure agent talk-time utilization gain vs abandoned call risk."
+      ],
+      "tips": [
+        "Lower pacing immediately when campaign hit-rate surges (e.g., end-of-day callbacks).",
+        "Always play a recorded caller-ID message within 2 seconds on unavoidable abandons.",
+        "Separate Answering Machine Detection (AMD) tuned latency from live-connect SLA."
+      ],
+      "paramKeys": [
+        "agents",
+        "hitRatePct",
+        "paceRatio",
+        "amdAcc"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "07",
+      "seq": 7,
+      "labId": "genesys-cloud",
+      "trackId": "omnichannel-ccaas",
+      "title": "Genesys Cloud Lab",
+      "algoId": "genesys-skill-matrix-router",
+      "algoTitle": "Weighted Skill-Based Bullseye Routing Matrix",
+      "icon": "nodes",
+      "accent": "blush",
+      "vizType": "heatmap",
+      "complexity": "O(A · S) matrix dot product",
+      "formula": "score(a, c) = Σ w_s · skill(a, s) − idle_penalty + ring_bonus",
+      "plainSummary": "Scores candidate agents across weighted skills and expands bullseye rings when wait time climbs.",
+      "flow": [
+        "Interaction",
+        "Intent Skills",
+        "Bullseye Ring",
+        "Score Matrix",
+        "Agent Match"
+      ],
+      "methods": [
+        "Normalize required skill weights across Voice, Spanish, Billing, and Technical tiers.",
+        "Multiply each agent proficiency vector by the queue demand weights.",
+        "Relax minimum skill threshold across Bullseye Rings as queue wait seconds increase."
+      ],
+      "tips": [
+        "Keep Bullseye expansions spaced 15–20 seconds apart so top specialists always get first crack.",
+        "Penalize over-qualified generalists slightly so niche specialists remain available for VIP queues.",
+        "Audit zero-agent rings nightly to catch misconfigured skill expression typos."
+      ],
+      "paramKeys": [
+        "waitSec",
+        "billingWt",
+        "langWt",
+        "techWt"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "08",
+      "seq": 8,
+      "labId": "nice-cxone",
+      "trackId": "omnichannel-ccaas",
+      "title": "NICE CXone Lab",
+      "algoId": "cxone-wfm-shift-coverage",
+      "algoTitle": "WFM Intraday Shrinkage & Shift-Coverage Optimizer",
+      "icon": "layers",
+      "accent": "lilac",
+      "vizType": "lineChart",
+      "complexity": "O(H · S) interval sweep",
+      "formula": "net(h) = Σ shift(s, h) · (1 − shrink) | gap(h) = req(h) − net(h)",
+      "plainSummary": "Overlays morning, mid, and evening shifts against hourly contact demand to eliminate staffing valleys.",
+      "flow": [
+        "Forecast Vol",
+        "Shrinkage",
+        "Shift Blocks",
+        "Net Supply",
+        "Gap Audit"
+      ],
+      "methods": [
+        "Generate intraday bell-curve demand across operating hours 08:00–20:00.",
+        "Stack three overlapping 8-hour shift waves discounted by shrinkage factor.",
+        "Highlight under-staffed deficit intervals and total daily coverage %."
+      ],
+      "tips": [
+        "Schedule team huddles inside the 14:00 dip rather than peak 10:00–12:00 intervals.",
+        "Part-time 4-hour split shifts close narrow midday spikes far cheaper than full 8-hour FTEs.",
+        "Track schedule adherence variance separately from raw forecast accuracy (MAPE)."
+      ],
+      "paramKeys": [
+        "morningCnt",
+        "midCnt",
+        "lateCnt",
+        "shrinkPct"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "09",
+      "seq": 9,
+      "labId": "zoom-talkdesk-avaya",
+      "trackId": "omnichannel-ccaas",
+      "title": "Zoom, Talkdesk and Avaya Lab",
+      "algoId": "ivr-containment-markov-tree",
+      "algoTitle": "IVR Menu-Depth Containment & Abandonment Tree Evaluator",
+      "icon": "cube",
+      "accent": "lemon",
+      "vizType": "treeDiagram",
+      "complexity": "O(d) branch probability",
+      "formula": "P_contain(d) = Π_k (1 − optout_k) · self_serve | E[effort] = Σ d_k · p_k",
+      "plainSummary": "Evaluates how menu depth, prompt duration, and zero-out friction impact IVR self-service containment.",
+      "flow": [
+        "Welcome",
+        "Intent Menu",
+        "Auth Step",
+        "Self-Serve",
+        "Agent Escal"
+      ],
+      "methods": [
+        "Propagate caller survival probability through each sequential IVR decision level.",
+        "Split exiting traffic into automated containment, caller abandonment, and agent transfer.",
+        "Quantify average time-in-IVR before live resolution."
+      ],
+      "tips": [
+        "Keep IVR menus within 3 levels deep and 4 options per level to minimize zero-out rage.",
+        "Authenticate once via ANI/SMS link and pass CTI screen-pop context directly to the agent.",
+        "Replace DTMF sub-menus with natural-language intent capture for high-variance requests."
+      ],
+      "paramKeys": [
+        "depth",
+        "promptSec",
+        "optOutPct",
+        "selfPct"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "10",
+      "seq": 10,
+      "labId": "cpaas",
+      "trackId": "omnichannel-ccaas",
+      "title": "CPaaS Lab",
+      "algoId": "cpaas-sms-token-bucket",
+      "algoTitle": "CPaaS 10DLC SMS Throughput & Retry Backoff Token Bucket",
+      "icon": "bolt",
+      "accent": "mint",
+      "vizType": "lineChart",
+      "complexity": "O(T) tick simulation",
+      "formula": "tokens(t) = min(burst, tokens(t−1) + mps) − sent(t) | queue(t) = max(0, q + arr − sent)",
+      "plainSummary": "Simulates carrier MPS (messages/second) token-bucket rate limiting and exponential webhook retries.",
+      "flow": [
+        "Burst App",
+        "Token Bucket",
+        "10DLC Gate",
+        "Carrier 429",
+        "Backoff Q"
+      ],
+      "methods": [
+        "Refill the 10DLC campaign bucket strictly at carrier MPS up to burst capacity.",
+        "Queue excess OTP/notification bursts instead of triggering 429 carrier rejections.",
+        "Measure p95 delivery lag and required campaign count to drain peaks cleanly."
+      ],
+      "tips": [
+        "Split time-sensitive OTP traffic onto a dedicated high-MPS short code or separate pool.",
+        "Honor Retry-After headers with jittered exponential backoff to stop thundering-herd retries.",
+        "Keep GSM-7 encoding clean so single messages stay under 160 characters instead of splitting 2–3×."
+      ],
+      "paramKeys": [
+        "mps",
+        "burst",
+        "bucketCap",
+        "unicode"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "11",
+      "seq": 11,
+      "labId": "livekit-voice-agents",
+      "trackId": "omnichannel-ccaas",
+      "title": "LiveKit Realtime Voice Agents",
+      "algoId": "livekit-webrtc-ice-turn-latency",
+      "algoTitle": "WebRTC ICE/STUN/TURN Path & End-to-End Voice Turn Latency",
+      "icon": "wave",
+      "accent": "sky",
+      "vizType": "timelineGantt",
+      "complexity": "O(S) pipeline sum",
+      "formula": "TTFA = VAD_end + net_RTT/2 + ASR + LLM_TTFT + TTS_TTFB + jitter",
+      "plainSummary": "Breaks down real-time AI voice-agent turn latency across ICE transport, ASR, LLM first-token, and TTS.",
+      "flow": [
+        "Mic VAD",
+        "ICE/TURN",
+        "Stream ASR",
+        "LLM TTFT",
+        "TTS Stream"
+      ],
+      "methods": [
+        "Sum sequential stage latencies inside a full-duplex LiveKit WebRTC voice-agent pipeline.",
+        "Contrast direct Host vs STUN Srflx vs relayed TURN media path overheads.",
+        "Compare total Time-To-First-Audio (TTFA) against the 700 ms human-like conversational bar."
+      ],
+      "tips": [
+        "Start streaming TTS on the first sentence clause instead of waiting for full LLM completion.",
+        "Co-locate agent worker pods in the same cloud region as your STT and LLM endpoints.",
+        "Use semantic endpointing to cut VAD silence wait from 700 ms down to ~280 ms safely."
+      ],
+      "paramKeys": [
+        "iceMode",
+        "vadMs",
+        "llmTtftMs",
+        "ttsMs",
+        "asrMs"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "12",
+      "seq": 12,
+      "labId": "pipecat-omnichannel-qa",
+      "trackId": "omnichannel-ccaas",
+      "title": "Pipecat Omnichannel Voice QA",
+      "algoId": "pipecat-vad-bargein-fsm",
+      "algoTitle": "Pipecat Voice Barge-In VAD & Turn-Taking State Machine",
+      "icon": "wave",
+      "accent": "mint",
+      "vizType": "stateDiagram",
+      "complexity": "O(F) frame stream",
+      "formula": "interrupt = (energy_dB > thresh) ∧ (consecutive_ms ≥ min_hold) ∧ (echo_cancel == true)",
+      "plainSummary": "Tunes Voice Activity Detection (VAD) sensitivity to catch real barge-ins without false-cancelling on background noise.",
+      "flow": [
+        "Idle Listen",
+        "VAD Trigger",
+        "Bot Thinking",
+        "TTS Speaking",
+        "Barge-In Cut"
+      ],
+      "methods": [
+        "Compare simulated caller speech frames against ambient noise floor and barge-in dB threshold.",
+        "Require consecutive speech frames (min-hold ms) before firing an InterruptionFrame cancel.",
+        "Balance false-interruption risk against missed-barge-in frustration."
+      ],
+      "tips": [
+        "Enable acoustic echo cancellation (AEC) so the bot never interrupts its own speaker output.",
+        "Suppress barge-in on 1-syllable backchannels like \"uh-huh\" or \"okay\" by requiring 220–300 ms hold.",
+        "Log every InterruptionFrame timestamp to spot overly aggressive VAD tuning on noisy lines."
+      ],
+      "paramKeys": [
+        "vadThreshDb",
+        "holdMs",
+        "noiseDb",
+        "aecOn"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "13",
+      "seq": 13,
+      "labId": "ai-lab",
+      "trackId": "fde-applied-sciences",
+      "title": "AI Lab",
+      "algoId": "ai-perceptron-gradient-descent",
+      "algoTitle": "Interactive Gradient Descent & Learning-Rate Optimizer",
+      "icon": "prism",
+      "accent": "lilac",
+      "vizType": "lineChart",
+      "complexity": "O(E) epochs",
+      "formula": "w_{t+1} = w_t − η · ∇L(w_t) | L(w) = 0.5·a·(w − w*)² + c",
+      "plainSummary": "Watches loss converge, crawl, or diverge as you tune learning rate η and momentum β.",
+      "flow": [
+        "Init Weight",
+        "Loss L(w)",
+        "Gradient ∇L",
+        "Momentum v",
+        "Update w"
+      ],
+      "methods": [
+        "Initialize scalar weight w away from optimum w* on a curved quadratic basin.",
+        "Apply gradient step scaled by learning rate η with optional heavy-ball momentum β.",
+        "Detect under-stepping, smooth convergence, or oscillatory divergence."
+      ],
+      "tips": [
+        "When loss bounces above start value within 3 epochs, halve the learning rate immediately.",
+        "Combine warmup epochs with cosine decay so late updates settle into flat minima.",
+        "Compare SGD vs momentum curvature in narrow valleys."
+      ],
+      "paramKeys": [
+        "lr",
+        "beta",
+        "epochs",
+        "curvature"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "14",
+      "seq": 14,
+      "labId": "python-lab",
+      "trackId": "fde-applied-sciences",
+      "title": "Python Lab",
+      "algoId": "python-sort-complexity-bench",
+      "algoTitle": "Sorting Algorithm Comparison Counter (Merge vs Quick vs Insertion)",
+      "icon": "chip",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(n log n) vs O(n²)",
+      "formula": "T_merge(n) ≈ n·log2(n) | T_insert(n) ≈ n²/4 (avg) | n (nearly sorted)",
+      "plainSummary": "Compares exact operation counts across Merge Sort, Quicksort, Timsort-like adaptive pass, and Insertion Sort.",
+      "flow": [
+        "Input Array",
+        "Disorder %",
+        "Op Counters",
+        "Big-O Gap",
+        "Winner"
+      ],
+      "methods": [
+        "Scale input size n and disorder ratio (0% nearly sorted to 100% reversed).",
+        "Calculate comparison operation counts across four classic sorting algorithms.",
+        "Spot the crossover point where adaptive Insertion/Timsort beats divide-and-conquer."
+      ],
+      "tips": [
+        "Python built-in sorted() uses Timsort — it drops to O(n) on nearly sorted production logs.",
+        "Avoid recursion overflows on bad quicksort pivots by shuffling or picking median-of-three.",
+        "Use counting/radix sort when keys are bounded integers."
+      ],
+      "paramKeys": [
+        "n",
+        "disorder",
+        "pivotSkew"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "15",
+      "seq": 15,
+      "labId": "ba-lab",
+      "trackId": "fde-applied-sciences",
+      "title": "BA Lab",
+      "algoId": "ba-rice-prioritization-matrix",
+      "algoTitle": "RICE Backlog Prioritization & Sprint Cutoff Scorer",
+      "icon": "layers",
+      "accent": "peach",
+      "vizType": "barChart",
+      "complexity": "O(K log K) rank sort",
+      "formula": "RICE = (Reach × Impact × Confidence) / Effort_weeks",
+      "plainSummary": "Ranks business-analyst feature candidates by Reach, Impact, Confidence, and Engineering Effort.",
+      "flow": [
+        "User Demand",
+        "Impact Weight",
+        "Confidence",
+        "Effort Fit",
+        "Sprint Cut"
+      ],
+      "methods": [
+        "Normalize each initiative into person-weeks effort and confidence percentage.",
+        "Score items with the multiplicative RICE formula.",
+        "Select the optimal subset that maximizes cumulative value inside the sprint budget."
+      ],
+      "tips": [
+        "Cap confidence at 50% for ideas lacking user-interview or telemetry proof.",
+        "Slice huge 10-week epics into 2-week thin vertical increments to unlock earlier ROI.",
+        "Keep one slot reserved for tech-debt risk reduction every sprint."
+      ],
+      "paramKeys": [
+        "sprintWeeks",
+        "reachBoost",
+        "confCut",
+        "effortBias"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "16",
+      "seq": 16,
+      "labId": "gemini-gems",
+      "trackId": "fde-applied-sciences",
+      "title": "Gemini Gems Gallery",
+      "algoId": "prompt-persona-rubric-matrix",
+      "algoTitle": "System-Prompt Constraint & Persona Drift Scorer",
+      "icon": "prism",
+      "accent": "blush",
+      "vizType": "heatmap",
+      "complexity": "O(C · R) rubric matrix",
+      "formula": "score = Σ (rule_present · weight) − ambiguity_penalty",
+      "plainSummary": "Scores AI assistant persona instructions across Clarity, Safety, Format, Grounding, and Brevity.",
+      "flow": [
+        "Role Spec",
+        "Constraints",
+        "Few-Shot Ex",
+        "Rubric Check",
+        "Drift Score"
+      ],
+      "methods": [
+        "Evaluate how explicit output schema, refusal rules, and few-shot anchors suppress drift.",
+        "Score each persona dimension across simulated multi-turn user pressure.",
+        "Surface the weakest guardrail before shipping a reusable Gem/assistant."
+      ],
+      "tips": [
+        "Put non-negotiable output schemas at the very end of the system prompt for recency focus.",
+        "One crisp negative example outperforms three paragraphs of abstract style advice.",
+        "Test every persona with a multi-turn adversarial follow-up on turn 5."
+      ],
+      "paramKeys": [
+        "shots",
+        "turns",
+        "strictSchema",
+        "refusalRules"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "17",
+      "seq": 17,
+      "labId": "sutra-nexus",
+      "trackId": "fde-applied-sciences",
+      "title": "Sutra Nexus",
+      "algoId": "sutra-fsrs-memory-curve",
+      "algoTitle": "FSRS Spaced-Repetition Memory Retention Scheduler",
+      "icon": "orbit",
+      "accent": "lemon",
+      "vizType": "lineChart",
+      "complexity": "O(D) horizon curve",
+      "formula": "R(t, S) = (1 + t / (9 · S))^(−1) | S_new = S · growth(rating)",
+      "plainSummary": "Plots forgetting curves and optimal review intervals using the Free Spaced Repetition Scheduler power law.",
+      "flow": [
+        "Card Recall",
+        "Rating 1–4",
+        "Stability S",
+        "Forgetting R(t)",
+        "Next Review"
+      ],
+      "methods": [
+        "Compute retrievability R(t) decay using stability S across a 30-day window.",
+        "Compare a single review vs repeated reinforcement growth factors.",
+        "Solve exact next-review day when retention hits target threshold (e.g., 90%)."
+      ],
+      "tips": [
+        "Review at ~88–90% target retention — higher targets waste time with diminishing recall gain.",
+        "Short atomic cards (one rule or glyph per card) double effective stability growth.",
+        "Pair passive recognition with spoken recall for language fluency."
+      ],
+      "paramKeys": [
+        "stability",
+        "targetR",
+        "rating"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "18",
+      "seq": 18,
+      "labId": "fde-customer-zero-playbook",
+      "trackId": "fde-applied-sciences",
+      "title": "FDE Field Discovery Playbook",
+      "algoId": "fde-risk-priority-scatter",
+      "algoTitle": "Customer-Zero Discovery Risk-Priority Matrix (Likelihood × Blast)",
+      "icon": "shield",
+      "accent": "peach",
+      "vizType": "scatterPlot",
+      "complexity": "O(R) risk ranking",
+      "formula": "RPN = Likelihood(1–5) × Impact(1–5) × (6 − Detectability(1–5))",
+      "plainSummary": "Maps deployment risks onto a Likelihood vs Blast-Radius quadrant to prioritize mitigation before Day-1 launch.",
+      "flow": [
+        "Stakeholders",
+        "Risk Catalog",
+        "RPN Formula",
+        "Quadrant Map",
+        "Mitigation"
+      ],
+      "methods": [
+        "Score each production deployment risk by likelihood, blast radius, and detectability.",
+        "Project active risks onto the Likelihood × Impact matrix scaled by mitigation control.",
+        "Rank top blockers requiring pre-cutover sign-off."
+      ],
+      "tips": [
+        "Automate observability first — raising detectability from 1 to 4 slashes RPN by 60%.",
+        "Always define an explicit Day-1 rollback trigger before writing feature code.",
+        "Separate data-residency blockers from cosmetic UX backlog items."
+      ],
+      "paramKeys": [
+        "obsLevel",
+        "dataSensitivity",
+        "cutoverSpeed"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "19",
+      "seq": 19,
+      "labId": "eval-harness-red-team",
+      "trackId": "fde-applied-sciences",
+      "title": "Eval Harness & Red-Team Lab",
+      "algoId": "redteam-injection-defense-scorer",
+      "algoTitle": "Red-Team Prompt-Injection Defense & ASR Scorer",
+      "icon": "shield",
+      "accent": "blush",
+      "vizType": "barChart",
+      "complexity": "O(A · D) attack × defense",
+      "formula": "ASR = Π_d (1 − block_d) | DefenseScore = (1 − ASR) · 100",
+      "plainSummary": "Computes residual Attack Success Probability across layered input filters, sandboxing, and output verifiers.",
+      "flow": [
+        "Adversary",
+        "Input Shield",
+        "Tool Sandbox",
+        "Output Audit",
+        "Residual ASR"
+      ],
+      "methods": [
+        "Model multiplicative defense-in-depth across four distinct prompt-injection families.",
+        "Calculate residual Attack Success Ratio (ASR) after each enabled defense layer.",
+        "Spot single-point-of-failure attacks like encoded indirect RAG injections."
+      ],
+      "tips": [
+        "Never rely on a single regex blocklist — encoding and indirect context bypass it easily.",
+        "Enforce least-privilege tool allowlists so even a jailbroken prompt cannot execute dangerous calls.",
+        "Track false-positive refusals alongside attack block scores so utility stays high."
+      ],
+      "paramKeys": [
+        "classifier",
+        "sandbox",
+        "outAudit",
+        "skillLevel"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "20",
+      "seq": 20,
+      "labId": "otel-production-cutover",
+      "trackId": "fde-applied-sciences",
+      "title": "OpenTelemetry Cutover Studio",
+      "algoId": "sre-p99-fanout-amplification",
+      "algoTitle": "Tail-Latency Fan-Out Amplification (p99 Parallel RPC Model)",
+      "icon": "nodes",
+      "accent": "sky",
+      "vizType": "lineChart",
+      "complexity": "O(N) order statistic",
+      "formula": "P(all ≤ T) = P(one ≤ T)^N | p99_fanout = F⁻¹(0.99^(1/N))",
+      "plainSummary": "Demonstrates how parallel microservice fan-out multiplies rare tail-latency spikes into everyday slow responses.",
+      "flow": [
+        "Edge API",
+        "Fan-Out N",
+        "Slowest Leg",
+        "Trace Span",
+        "p99 Budget"
+      ],
+      "methods": [
+        "Compute probability that at least one downstream backend hits a slow p99 tail.",
+        "Derive overall response p99 latency from exponential tail distribution across fan-out N.",
+        "Test how hedged requests reduce worst-case tail amplification."
+      ],
+      "tips": [
+        "A single call with 1% slow probability becomes 39.5% slow when fanned out 50 ways.",
+        "Use hedged requests (fire duplicate after p95) only on idempotent read endpoints.",
+        "Trace critical-path spans in OpenTelemetry to catch serial loops hiding inside fan-out."
+      ],
+      "paramKeys": [
+        "fanout",
+        "tailPct",
+        "baseMs",
+        "hedged"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "21",
+      "seq": 21,
+      "labId": "scientific-computing-workflows",
+      "trackId": "fde-applied-sciences",
+      "title": "Applied Scientific Computing Lab",
+      "algoId": "sci-rk4-ode-integrator",
+      "algoTitle": "Runge-Kutta 4 (RK4) Damped Oscillator ODE Solver",
+      "icon": "orbit",
+      "accent": "mint",
+      "vizType": "lineChart",
+      "complexity": "O(N) 4-slope steps",
+      "formula": "y_{n+1} = y_n + (h/6)(k1 + 2k2 + 2k3 + k4) | x¨ + 2ζωx˙ + ω²x = 0",
+      "plainSummary": "Solves a damped physical spring-mass differential equation comparing 4th-order RK4 accuracy against Euler.",
+      "flow": [
+        "Initial State",
+        "k1–k4 Slopes",
+        "RK4 Step",
+        "Euler Diff",
+        "Energy Drift"
+      ],
+      "methods": [
+        "Integrate position x(t) and velocity v(t) across fixed step size h.",
+        "Compare energy conservation of 4th-order RK4 vs 1st-order forward Euler.",
+        "Inspect underdamped ringing vs critically damped settling."
+      ],
+      "tips": [
+        "Forward Euler injects artificial energy into oscillators and blows up at larger step sizes.",
+        "Critically damping (ζ = 1.0) reaches target fastest with zero overshoot.",
+        "Shrink step size h whenever stiffness ratio ω·h exceeds 1.5."
+      ],
+      "paramKeys": [
+        "zeta",
+        "omega",
+        "h"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "22",
+      "seq": 22,
+      "labId": "zero-trust-supply-chain",
+      "trackId": "fde-applied-sciences",
+      "title": "Supply-Chain Signing & Cosign",
+      "algoId": "supplychain-merkle-sig-verify",
+      "algoTitle": "SLSA Supply-Chain Merkle Tree & Signature Verification Gate",
+      "icon": "shield",
+      "accent": "sky",
+      "vizType": "stateDiagram",
+      "complexity": "O(log N) Merkle proof",
+      "formula": "root = H(H(artifact ∥ sbom) ∥ H(prov ∥ sig)) | tamper ⇒ root ≠ trusted",
+      "plainSummary": "Simulates cryptographic artifact signing, SBOM attestation, and tamper detection via Merkle root mismatch.",
+      "flow": [
+        "Build SHA",
+        "SBOM JSON",
+        "SLSA Prov",
+        "Cosign Sig",
+        "Admission Gate"
+      ],
+      "methods": [
+        "Hash artifact layers, SBOM, and build provenance into a single deterministic digest tree.",
+        "Inject optional tampering into any stage and watch the Merkle root invalidate downstream.",
+        "Block deployment automatically when Cosign verification fails."
+      ],
+      "tips": [
+        "Pin base container images by immutable sha256 digest rather than mutable :latest tags.",
+        "Store provenance attestations in an append-only transparency log (Rekor).",
+        "Require signed SBOMs before admitting any third-party MCP or agent dependency."
+      ],
+      "paramKeys": [
+        "tamper",
+        "slsaLevel",
+        "rekorCheck"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "23",
+      "seq": 23,
+      "labId": "systems-reliability-chaos",
+      "trackId": "fde-applied-sciences",
+      "title": "Reliability & Failure Drills",
+      "algoId": "sre-montecarlo-error-budget",
+      "algoTitle": "Monte-Carlo SRE Error-Budget Burn-Rate Simulator",
+      "icon": "bolt",
+      "accent": "peach",
+      "vizType": "lineChart",
+      "complexity": "O(T · M) simulated hours",
+      "formula": "budget = (1 − SLO) · window | burn_rate = observed_err / (1 − SLO)",
+      "plainSummary": "Simulates 30-day error-budget consumption under random outages and recommends fast/slow burn alert thresholds.",
+      "flow": [
+        "SLO Target",
+        "Traffic Vol",
+        "Chaos Spikes",
+        "Burn Ratio",
+        "Page Alert"
+      ],
+      "methods": [
+        "Translate monthly availability SLO (99.9%–99.99%) into an exact allowed error budget.",
+        "Inject stochastic fault spikes using a deterministic seeded Monte-Carlo simulation.",
+        "Track multi-window burn ratio and trigger feature freeze warnings."
+      ],
+      "tips": [
+        "Alert on 14.4× burn rate over 1 hour (consumes 2% of 30-day budget in 60 min).",
+        "Never alert on single raw error counts — tie every page directly to SLO budget impact.",
+        "Reserve 20% of budget intentionally for controlled chaos game-days."
+      ],
+      "paramKeys": [
+        "slo",
+        "errPct",
+        "outageProb",
+        "seed"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "24",
+      "seq": 24,
+      "labId": "applied-rag-verification",
+      "trackId": "fde-applied-sciences",
+      "title": "Grounded RAG & Citation Audit",
+      "algoId": "rag-hybrid-bm25-rrf",
+      "algoTitle": "Hybrid BM25 + Dense Vector Reciprocal Rank Fusion (RRF)",
+      "icon": "nodes",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(D) rank fusion",
+      "formula": "RRF(d) = w_b/(k + rank_bm25(d)) + w_v/(k + rank_vec(d)) | k = 60",
+      "plainSummary": "Fuses exact keyword BM25 ranking with semantic vector similarity via Reciprocal Rank Fusion and shows citation order.",
+      "flow": [
+        "User Query",
+        "BM25 Lexical",
+        "Dense Vector",
+        "RRF k=60",
+        "Cited Top-K"
+      ],
+      "methods": [
+        "Rank candidate chunks independently by lexical BM25 rank and dense embedding cosine rank.",
+        "Combine ranks using parameter k smoothing so outlier ranks never dominate.",
+        "Measure citation precision and top-1 doc winner sensitivity."
+      ],
+      "tips": [
+        "Use RRF constant k = 60 as a rock-solid default across mixed keyword + natural-language queries.",
+        "Boost lexical weight when queries contain SKUs, error codes, or RFC numbers.",
+        "Require every generated claim to cite at least one returned chunk ID."
+      ],
+      "paramKeys": [
+        "k",
+        "wLex",
+        "wVec",
+        "queryType"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "25",
+      "seq": 25,
+      "labId": "claude-code-devops-workflows",
+      "trackId": "anthropic-devops",
+      "title": "Claude Code DevOps Workflows",
+      "algoId": "claude-ci-dag-critical-path",
+      "algoTitle": "CI/CD Pipeline DAG Critical-Path Scheduler",
+      "icon": "bolt",
+      "accent": "peach",
+      "vizType": "timelineGantt",
+      "complexity": "O(V + E) topological DP",
+      "formula": "ES(v) = max_{u→v} EF(u) | EF(v) = ES(v) + dur(v) | Makespan = max EF",
+      "plainSummary": "Computes earliest-start times and critical path across parallel CI build, test, lint, security, and deploy jobs.",
+      "flow": [
+        "Git Push",
+        "Lint + Unit",
+        "Build Img",
+        "E2E + Scan",
+        "Deploy Gate"
+      ],
+      "methods": [
+        "Run topological earliest-start / earliest-finish pass over the CI job dependency graph.",
+        "Scale parallel runner concurrency and cache-hit speedup across stages.",
+        "Highlight the critical-path job whose delay directly stretches total pipeline time."
+      ],
+      "tips": [
+        "Run static lint and secret scanning parallel to compilation so fast failures return in seconds.",
+        "Cache dependency layers keyed by lockfile hash to shrink build stages by 50–70%.",
+        "Shard slow browser E2E suites only after they dominate the critical path."
+      ],
+      "paramKeys": [
+        "buildMin",
+        "e2eMin",
+        "shards",
+        "cacheHit"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "26",
+      "seq": 26,
+      "labId": "mcp-server-engineering",
+      "trackId": "anthropic-devops",
+      "title": "MCP Server Engineering Studio",
+      "algoId": "mcp-jsonrpc-tool-router",
+      "algoTitle": "MCP JSON-RPC 2.0 Tool-Routing & Schema Validation Simulator",
+      "icon": "nodes",
+      "accent": "sky",
+      "vizType": "seqDiagram",
+      "complexity": "O(P) schema keys",
+      "formula": "valid = required ⊆ args ∧ types_match(args, schema) ∧ authz(tool)",
+      "plainSummary": "Traces Model Context Protocol JSON-RPC handshake, schema validation, permission gates, and structured tool responses.",
+      "flow": [
+        "MCP Host",
+        "JSON-RPC",
+        "Schema Gate",
+        "Tool Exec",
+        "Result Block"
+      ],
+      "methods": [
+        "Execute initialize → tools/list → tools/call JSON-RPC round-trips.",
+        "Validate argument types and required fields before touching downstream backends.",
+        "Return standard JSON-RPC error codes (-32602 Invalid Params, -32001 Denied) on failure."
+      ],
+      "tips": [
+        "Keep tool descriptions tight and unambiguous — vague schemas trigger hallucinated arguments.",
+        "Mark read-only vs destructive tools explicitly so hosts can auto-approve reads safely.",
+        "Never log raw secret headers inside JSON-RPC debug traces."
+      ],
+      "paramKeys": [
+        "tool",
+        "schemaOk",
+        "approved",
+        "latencyMs"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "27",
+      "seq": 27,
+      "labId": "anthropic-agent-skills",
+      "trackId": "anthropic-devops",
+      "title": "Agent Skills & Playbook Design",
+      "algoId": "claude-prompt-cache-optimizer",
+      "algoTitle": "Prompt-Cache Hit Ratio & Token-Budget Cost Optimizer",
+      "icon": "layers",
+      "accent": "lemon",
+      "vizType": "barChart",
+      "complexity": "O(1) per-turn accounting",
+      "formula": "eff_tokens = uncached + 0.1·cache_read + 1.25·cache_write",
+      "plainSummary": "Computes effective token cost savings when prefix-caching static system prompts, skills, and tool schemas.",
+      "flow": [
+        "System Prefix",
+        "Skill Docs",
+        "Cache Breakpt",
+        "Turn Delta",
+        "Net Savings"
+      ],
+      "methods": [
+        "Separate immutable prefix tokens (system instructions + skill definitions) from per-turn input.",
+        "Apply 1.25× write overhead on turn 1 and 0.10× read discount across subsequent hits.",
+        "Calculate break-even turn count where prefix caching outperforms uncached prompts."
+      ],
+      "tips": [
+        "Never embed live timestamps or random UUIDs inside the cached system prefix.",
+        "Order prompt blocks from least-frequently changed (tools → skills) to most-volatile (user input).",
+        "Group multi-step tool loops inside the 5-minute TTL window to stay warm."
+      ],
+      "paramKeys": [
+        "prefixTok",
+        "turnTok",
+        "turns",
+        "hitPct"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "28",
+      "seq": 28,
+      "labId": "mcp-python-sdk-lab",
+      "trackId": "anthropic-devops",
+      "title": "MCP Python SDK Deep Dive",
+      "algoId": "mcp-python-asyncio-semaphore",
+      "algoTitle": "Asyncio Bounded Concurrency & Backpressure Queue Simulator",
+      "icon": "chip",
+      "accent": "mint",
+      "vizType": "lineChart",
+      "complexity": "O(N / C) wave drain",
+      "formula": "waves = ceil(N / semaphore_limit) | throughput = min(N, C) / avg_sec",
+      "plainSummary": "Shows how an asyncio.Semaphore bounds concurrent MCP tool calls to prevent event-loop saturation and 429 storms.",
+      "flow": [
+        "Task Burst",
+        "Semaphore C",
+        "Async Pool",
+        "Timeout Cut",
+        "Drain Curve"
+      ],
+      "methods": [
+        "Schedule incoming async tool calls through a fixed-size concurrency semaphore.",
+        "Model backend slowdown contention when too many coroutines run simultaneously.",
+        "Compare total drain duration across semaphore pool limits."
+      ],
+      "tips": [
+        "Wrap every awaited external MCP call in asyncio.wait_for(..., timeout=...) to free slots.",
+        "Keep concurrency limits modest (4–16) against single-tenant APIs.",
+        "Use anyio TaskGroups for clean structured cancellation on parent errors."
+      ],
+      "paramKeys": [
+        "tasks",
+        "semLimit",
+        "taskMs"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "29",
+      "seq": 29,
+      "labId": "mcp-typescript-sdk-lab",
+      "trackId": "anthropic-devops",
+      "title": "MCP TypeScript SDK Lab",
+      "algoId": "mcp-ts-transport-sse-bench",
+      "algoTitle": "MCP Transport Framer: stdio vs SSE vs Streamable HTTP",
+      "icon": "wave",
+      "accent": "sky",
+      "vizType": "barChart",
+      "complexity": "O(M) message framing",
+      "formula": "overhead_ms = connect + header_bytes/bw + framing_jitter",
+      "plainSummary": "Compares per-message framing overhead and startup latency across MCP stdio pipes, SSE, and Streamable HTTP.",
+      "flow": [
+        "TS Client",
+        "Transport",
+        "Frame Parse",
+        "Handler",
+        "Stream Ack"
+      ],
+      "methods": [
+        "Factor one-time connection/TLS setup alongside per-message framing overhead.",
+        "Scale message count and JSON payload size to compare total session latency.",
+        "Recommend best transport for local CLI vs multi-tenant remote cloud servers."
+      ],
+      "tips": [
+        "Use stdio only for trusted local child processes; never expose unauthenticated pipes.",
+        "Streamable HTTP supports stateless horizontal autoscaling behind standard load balancers.",
+        "Enable gzip compression only when payloads exceed ~1.5 KB."
+      ],
+      "paramKeys": [
+        "msgs",
+        "payloadKb",
+        "tlsWarm"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "30",
+      "seq": 30,
+      "labId": "anthropic-cookbooks-lab",
+      "trackId": "anthropic-devops",
+      "title": "Anthropic Cookbooks Patterns",
+      "algoId": "cookbook-chunk-overlap-recall",
+      "algoTitle": "Document Chunk-Size & Sliding-Window Overlap Recall Lab",
+      "icon": "cube",
+      "accent": "lilac",
+      "vizType": "tokenRibbon",
+      "complexity": "O(N / stride) windows",
+      "formula": "stride = chunk_size · (1 − overlap) | chunks = ceil((L − overlap·C) / stride)",
+      "plainSummary": "Visualizes sliding-window chunks and estimates boundary-split recall loss vs index storage multiplier.",
+      "flow": [
+        "Source Doc",
+        "Chunk Size",
+        "Overlap %",
+        "Boundary Split",
+        "Index Cost"
+      ],
+      "methods": [
+        "Slice a reference document length into overlapping fixed token windows.",
+        "Calculate boundary-answer loss probability vs total duplicated index storage.",
+        "Inspect colored token-window overlap directly on the ribbon visualization."
+      ],
+      "tips": [
+        "Start at 400–600 tokens with 15% overlap for mixed prose and code docs.",
+        "Split on Markdown headings and function boundaries before falling back to token slices.",
+        "Watch storage bloat above 35% overlap — diminishing recall returns set in fast."
+      ],
+      "paramKeys": [
+        "docTok",
+        "chunk",
+        "overlapPct"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "31",
+      "seq": 31,
+      "labId": "anthropic-sdk-python-lab",
+      "trackId": "anthropic-devops",
+      "title": "Anthropic Python SDK Mastery",
+      "algoId": "anthropic-circuit-breaker-fsm",
+      "algoTitle": "Agentic Loop Bounded-Retry & Circuit-Breaker State Machine",
+      "icon": "shield",
+      "accent": "blush",
+      "vizType": "stateDiagram",
+      "complexity": "O(1) per failure event",
+      "formula": "jitter_wait = min(cap, base · 2^attempt) · (0.5 + rand(0, 0.5))",
+      "plainSummary": "Transitions between CLOSED, OPEN, and HALF-OPEN states while capping retries and jittered backoff.",
+      "flow": [
+        "CLOSED",
+        "Fail Count",
+        "OPEN Trip",
+        "Cooldown",
+        "HALF-OPEN"
+      ],
+      "methods": [
+        "Track consecutive 429/529 transient errors against trip threshold.",
+        "Calculate total bounded exponential backoff time before failing gracefully.",
+        "Verify HALF-OPEN probe recovery keeps agent loops from runaway cost."
+      ],
+      "tips": [
+        "Never retry 400 Invalid Request or 401 Auth errors — only 429/5xx transient responses.",
+        "Add full jitter to prevent every worker from hammering the API simultaneously.",
+        "Cap total agent retries at 3–4 attempts and surface a clear fallback state."
+      ],
+      "paramKeys": [
+        "failures",
+        "tripAt",
+        "baseMs",
+        "probeOk"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "32",
+      "seq": 32,
+      "labId": "anthropic-sdk-ts-lab",
+      "trackId": "anthropic-devops",
+      "title": "Anthropic TypeScript SDK Lab",
+      "algoId": "ts-sse-stream-chunk-reassembly",
+      "algoTitle": "SSE Streaming Token Frame & Flush-Interval Latency Model",
+      "icon": "wave",
+      "accent": "sky",
+      "vizType": "lineChart",
+      "complexity": "O(T) chunk events",
+      "formula": "renders = tokens / batch_size | UI_smooth = (frames_ms ≤ 16.6 ms)",
+      "plainSummary": "Shows how batching incoming Server-Sent Event (SSE) deltas protects 60 fps browser rendering without feeling laggy.",
+      "flow": [
+        "Token Stream",
+        "SSE Delta",
+        "Batch Buffer",
+        "rAF Flush",
+        "60fps DOM"
+      ],
+      "methods": [
+        "Compare raw per-token DOM commits vs buffered requestAnimationFrame flushes.",
+        "Measure frame budget pressure against the 16.6 ms 60 fps ceiling.",
+        "Balance perceived typing smoothness against CPU churn."
+      ],
+      "tips": [
+        "Flush streaming Markdown on 33–50 ms intervals (~20–30 updates/sec) — indistinguishable from per-token.",
+        "Never re-parse the entire Markdown document from scratch on every delta chunk.",
+        "Always wire AbortController cleanup on component unmount to cancel stale streams."
+      ],
+      "paramKeys": [
+        "tokPerSec",
+        "flushMs",
+        "docTokens"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "33",
+      "seq": 33,
+      "labId": "anthropic-evals-safety",
+      "trackId": "anthropic-devops",
+      "title": "Anthropic Evals & Guardrails",
+      "algoId": "eval-wilson-ci-pass-rate",
+      "algoTitle": "Wilson Score Confidence Interval for Safety Eval Suites",
+      "icon": "shield",
+      "accent": "mint",
+      "vizType": "lineChart",
+      "complexity": "O(N) sample sweep",
+      "formula": "CI = (p + z²/2n ± z·√(p(1−p)/n + z²/4n²)) / (1 + z²/n)",
+      "plainSummary": "Shows why 10/10 passing evals does not prove 100% safety — computes true 95% Wilson confidence bounds.",
+      "flow": [
+        "Eval Cases",
+        "Grader Pass",
+        "Wilson Bound",
+        "Min CI Gate",
+        "Ship / Block"
+      ],
+      "methods": [
+        "Calculate exact asymmetric Wilson lower and upper 95% bounds for pass ratio p.",
+        "Contrast sample size n=10 vs n=100 vs n=500 uncertainty width.",
+        "Verify whether the conservative lower bound clears release policy."
+      ],
+      "tips": [
+        "Never ship a safety claim off 10 hand-picked examples — lower bound at 10/10 is only 72.2%.",
+        "Pin grading prompts and judge model versions in git so regressions stay apples-to-apples.",
+        "Use Wilson intervals instead of naive normal approximation whenever p > 0.90."
+      ],
+      "paramKeys": [
+        "n",
+        "passPct",
+        "z"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "34",
+      "seq": 34,
+      "labId": "gitops-argocd-agent-delivery",
+      "trackId": "anthropic-devops",
+      "title": "GitOps Agent Delivery (Argo CD)",
+      "algoId": "argocd-drift-reconciler",
+      "algoTitle": "GitOps Desired-vs-Live Manifest Drift Reconciler",
+      "icon": "cube",
+      "accent": "peach",
+      "vizType": "barChart",
+      "complexity": "O(K) resource hash diff",
+      "formula": "drift = { r : sha256(desired[r]) ≠ sha256(live[r]) }",
+      "plainSummary": "Compares desired Git manifest digests against live cluster state to plan automated sync and rollback actions.",
+      "flow": [
+        "Git Commit",
+        "Render YAML",
+        "Live Digest",
+        "Drift Diff",
+        "Auto Sync"
+      ],
+      "methods": [
+        "Hash normalized resource manifests for Deployment, ConfigMap, HPA, Service, and Policy.",
+        "Flag OutOfSync vs Synced vs Missing resources.",
+        "Compute blast radius and reconcile duration under self-heal mode."
+      ],
+      "tips": [
+        "Ignore volatile controller-managed fields (like status and generation) to stop flapping diffs.",
+        "Use sync-waves so CRDs and ConfigMaps apply cleanly before dependent Deployments.",
+        "Enable auto-prune only after dry-run confirming orphaned objects are safe to remove."
+      ],
+      "paramKeys": [
+        "driftCount",
+        "autoHeal",
+        "syncWaves"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "35",
+      "seq": 35,
+      "labId": "openai-agents-sdk-lab",
+      "trackId": "openai-codex",
+      "title": "OpenAI Agents SDK Lab",
+      "algoId": "openai-agent-handoff-graph",
+      "algoTitle": "Multi-Agent Handoff Graph & Step-Budget Router",
+      "icon": "nodes",
+      "accent": "sky",
+      "vizType": "stateDiagram",
+      "complexity": "O(H) max handoffs",
+      "formula": "stop = (resolved) ∨ (hops ≥ max_turns) ∨ (cycle_detected)",
+      "plainSummary": "Traces triage-to-specialist agent handoffs while guarding against infinite routing loops and blown turn budgets.",
+      "flow": [
+        "Triage",
+        "Classifier",
+        "Specialist",
+        "Verify Guard",
+        "Final Answer"
+      ],
+      "methods": [
+        "Route a multi-domain query across Triage, Billing, Technical, and Safety specialists.",
+        "Track visited nodes to abort circular handoff loops immediately.",
+        "Enforce strict max-turn budget before handing back to a human reviewer."
+      ],
+      "tips": [
+        "Keep triage agent prompts under 300 tokens — only classify intent and emit handoff.",
+        "Pass structured state objects across handoffs rather than dumping full raw transcripts.",
+        "Always log loop-abort events with the last 3 visited node IDs."
+      ],
+      "paramKeys": [
+        "maxTurns",
+        "complexity",
+        "cycleGuard"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "36",
+      "seq": 36,
+      "labId": "openai-codex-cli-workflows",
+      "trackId": "openai-codex",
+      "title": "OpenAI Codex CLI Studio",
+      "algoId": "codex-diff-patch-risk-scorer",
+      "algoTitle": "Automated Code-Patch Diff Risk & Test-Coverage Scorer",
+      "icon": "chip",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(F) changed files",
+      "formula": "risk = (loc_churn / 100) · (1.8 − test_ratio) · dep_multiplier",
+      "plainSummary": "Scores proposed CLI code diffs by churn size, touched critical paths, and accompanying test ratio.",
+      "flow": [
+        "Git Diff",
+        "LOC Churn",
+        "Path Risk",
+        "Test Ratio",
+        "Merge Gate"
+      ],
+      "methods": [
+        "Measure diff blast radius from lines changed and critical security path flags.",
+        "Discount risk proportional to accompanying unit-test coverage.",
+        "Route low-risk patches to fast checks and high-risk diffs to human review."
+      ],
+      "tips": [
+        "Keep agent-generated PRs under ~250 lines changed for reliable automated verification.",
+        "Always require at least one failing-then-passing regression test for bug fixes.",
+        "Pin sandbox approvals strictly to non-destructive build/test commands."
+      ],
+      "paramKeys": [
+        "loc",
+        "testPct",
+        "touchesAuth"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "37",
+      "seq": 37,
+      "labId": "openai-evals-benchmark",
+      "trackId": "openai-codex",
+      "title": "OpenAI Evals Framework Lab",
+      "algoId": "eval-pass-at-k-estimator",
+      "algoTitle": "Unbiased Coding Eval pass@k Probability Estimator",
+      "icon": "prism",
+      "accent": "lilac",
+      "vizType": "lineChart",
+      "complexity": "O(k) exact combinatorics",
+      "formula": "pass@k = 1 − C(n − c, k) / C(n, k)",
+      "plainSummary": "Computes the exact unbiased chance at least 1 of k sampled completions passes unit tests.",
+      "flow": [
+        "n Samples",
+        "Unit Tests",
+        "c Correct",
+        "C(n-c,k)",
+        "pass@k Curve"
+      ],
+      "methods": [
+        "Avoid biased empirical approximations by multiplying exact falling factorial ratios.",
+        "Sweep k from 1 up to sample budget n to inspect marginal retry value.",
+        "Compare low-temperature pass@1 precision against diverse pass@10 exploration."
+      ],
+      "tips": [
+        "High pass@10 with low pass@1 usually means prompt ambiguity or sampling temperature drift.",
+        "Always publish n alongside pass@k so comparisons stay statistically honest.",
+        "Run deterministic unit tests inside an isolated sandbox with memory/time caps."
+      ],
+      "paramKeys": [
+        "n",
+        "c",
+        "k"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "38",
+      "seq": 38,
+      "labId": "openai-realtime-voice",
+      "trackId": "openai-codex",
+      "title": "OpenAI Realtime Voice Console",
+      "algoId": "realtime-pcm-chunk-buffer",
+      "algoTitle": "Realtime Speech PCM Chunking & Jitter-Buffer Tradeoff",
+      "icon": "wave",
+      "accent": "peach",
+      "vizType": "lineChart",
+      "complexity": "O(N) packet windows",
+      "formula": "overhead_pct = hdr / (hdr + pcm_bytes) | latency = frame_ms + buf_ms",
+      "plainSummary": "Balances WebSocket PCM audio frame size against header overhead, jitter underruns, and conversational latency.",
+      "flow": [
+        "24kHz PCM",
+        "Chunk ms",
+        "WS Frame",
+        "Jitter Buf",
+        "Speaker Out"
+      ],
+      "methods": [
+        "Compute raw 16-bit PCM payload size per frame at 24 kHz.",
+        "Calculate framing overhead vs underrun probability across playback buffer depths.",
+        "Find optimal frame duration for crisp bidirectional streaming."
+      ],
+      "tips": [
+        "Use 20–40 ms PCM chunks for live speech-to-speech; bigger chunks make barge-in sluggish.",
+        "Set initial playback jitter buffer to 2× measured p95 network jitter.",
+        "Drop stale silence packets cleanly after interruption events."
+      ],
+      "paramKeys": [
+        "frameMs",
+        "jitterMs",
+        "bufFrames"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "39",
+      "seq": 39,
+      "labId": "openai-cookbook-studio",
+      "trackId": "openai-codex",
+      "title": "OpenAI Cookbook Engineering",
+      "algoId": "openai-nucleus-top-p-sampler",
+      "algoTitle": "Temperature & Top-P Nucleus Sampling Explorer",
+      "icon": "prism",
+      "accent": "blush",
+      "vizType": "barChart",
+      "complexity": "O(V log V) sort + softmax",
+      "formula": "p_i = exp(z_i / T) / Σ exp(z_j / T) | keep smallest set Σ p_i ≥ top_p",
+      "plainSummary": "Applies temperature scaling and nucleus (Top-P) truncation to candidate next-token logits live.",
+      "flow": [
+        "Raw Logits",
+        "Divide by T",
+        "Softmax",
+        "Top-P Cut",
+        "Sample Next"
+      ],
+      "methods": [
+        "Scale raw next-token logits by temperature T before applying softmax.",
+        "Highlight kept nucleus tokens vs masked tail tokens beyond cumulative Top-P.",
+        "Track Shannon entropy (bits) of the resulting token distribution."
+      ],
+      "tips": [
+        "Set temperature = 0–0.2 for code, extraction, and strict tool-call JSON.",
+        "Tune either temperature OR top_p at a time — changing both complicates eval tracking.",
+        "Watch entropy jump sharply when temperature rises past 1.1."
+      ],
+      "paramKeys": [
+        "temp",
+        "topP"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "40",
+      "seq": 40,
+      "labId": "openai-python-sdk-lab",
+      "trackId": "openai-codex",
+      "title": "OpenAI Python SDK Patterns",
+      "algoId": "openai-batch-vs-sync-cost",
+      "algoTitle": "Batch API vs Synchronous Queue Cost & SLA Optimizer",
+      "icon": "layers",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(1) workload trade-off",
+      "formula": "batch_cost = 0.5 · sync_cost | viable = (deadline_hr ≥ batch_window)",
+      "plainSummary": "Compares throughput, latency deadline, and 50% asynchronous Batch API discount across workload profiles.",
+      "flow": [
+        "Prompt Batch",
+        "Deadline Check",
+        "JSONL Pack",
+        "50% Discount",
+        "Output Merge"
+      ],
+      "methods": [
+        "Split workload traffic into real-time interactive vs deferrable offline eval/enrichment.",
+        "Calculate blended unit cost index as offline batch share grows.",
+        "Validate peak rate-limit headroom against synchronous TPM caps."
+      ],
+      "tips": [
+        "Shift nightly embeddings, eval grading, and document tagging onto the 24h Batch API.",
+        "Keep interactive user prompts on streaming sync endpoints with aggressive caching.",
+        "Chunk batch JSONL files well under per-file size limits for faster retries."
+      ],
+      "paramKeys": [
+        "totalJobs",
+        "batchPct",
+        "unitUnits"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "41",
+      "seq": 41,
+      "labId": "openai-swarm-ergonomics",
+      "trackId": "openai-codex",
+      "title": "Lightweight Handoff Patterns",
+      "algoId": "swarm-consensus-voter",
+      "algoTitle": "Multi-Agent Weighted Majority Consensus Voter",
+      "icon": "nodes",
+      "accent": "lemon",
+      "vizType": "barChart",
+      "complexity": "O(A · C) weighted tally",
+      "formula": "winner = argmax_c Σ_{a} w_a · I(vote_a = c) | margin = top1 − top2",
+      "plainSummary": "Combines specialist agent votes with reliability weights and checks whether quorum margin passes safely.",
+      "flow": [
+        "Parallel Agents",
+        "Votes",
+        "Weighting",
+        "Quorum Check",
+        "Consensus"
+      ],
+      "methods": [
+        "Assign higher trust weights to verified retrieval/tool specialists than ungrounded critics.",
+        "Aggregate votes across candidate answers A/B/C.",
+        "Escalate ties or low-margin decisions cleanly to human review."
+      ],
+      "tips": [
+        "Diversity of prompts/models matters more than running 5 clones of the exact same agent.",
+        "Always use an odd number of unweighted voters or tie-break with a verifier agent.",
+        "Require ≥60% weighted consensus for high-impact actions."
+      ],
+      "paramKeys": [
+        "quorumPct",
+        "wSpec",
+        "agree"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "42",
+      "seq": 42,
+      "labId": "openai-whisper-asr",
+      "trackId": "openai-codex",
+      "title": "Whisper Speech Recognition Lab",
+      "algoId": "asr-wer-levenshtein-calc",
+      "algoTitle": "ASR Word Error Rate (WER) Levenshtein Edit Distance",
+      "icon": "wave",
+      "accent": "sky",
+      "vizType": "barChart",
+      "complexity": "O(R · H) dynamic prog",
+      "formula": "WER = (Substitutions + Deletions + Insertions) / Reference_Words",
+      "plainSummary": "Runs live Levenshtein dynamic programming between a reference sentence and ASR transcript to compute exact WER.",
+      "flow": [
+        "Ref Words",
+        "ASR Hyp",
+        "DP Matrix",
+        "Backtrace",
+        "S/D/I & WER"
+      ],
+      "methods": [
+        "Normalize casing and punctuation before tokenizing reference and hypothesis words.",
+        "Execute exact Wagner-Fischer dynamic programming to minimize edit operations.",
+        "Break down exact Substitutions (S), Deletions (D), and Insertions (I)."
+      ],
+      "tips": [
+        "Evaluate domain jargon (brand names, SKUs, medical terms) separately from clean average WER.",
+        "A 5% WER can still break critical entity extraction if the single wrong word is a digit.",
+        "Use Character Error Rate (CER) for non-space-delimited scripts like Japanese or Chinese."
+      ],
+      "paramKeys": [
+        "ref",
+        "hyp"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "43",
+      "seq": 43,
+      "labId": "openai-tiktoken-budgets",
+      "trackId": "openai-codex",
+      "title": "Tiktoken & Context Budgeting",
+      "algoId": "bpe-context-window-packer",
+      "algoTitle": "Subword BPE-Style Tokenizer & Context Window Packer",
+      "icon": "cube",
+      "accent": "lilac",
+      "vizType": "tokenRibbon",
+      "complexity": "O(L) greedy merge",
+      "formula": "remaining = ctx_limit − (sys + hist + rag + reserved_out)",
+      "plainSummary": "Splits live text into subword token pills and tracks exact context-window headroom before truncation.",
+      "flow": [
+        "Raw Prompt",
+        "Subword Split",
+        "System + RAG",
+        "Reserve Out",
+        "Fit Check"
+      ],
+      "methods": [
+        "Tokenize user input into subword-like chunks resembling BPE merges.",
+        "Stack System Prompt, History, RAG Context, and Output Reservation against window cap.",
+        "Warn immediately when context headroom drops below safe truncation margins."
+      ],
+      "tips": [
+        "Reserve explicit output tokens first so long inputs never cut off replies mid-JSON.",
+        "Trim oldest conversational turns using rolling summaries rather than blind tail slices.",
+        "Non-English scripts and dense code often use 1.5–3× more tokens than English prose."
+      ],
+      "paramKeys": [
+        "text",
+        "ctxK",
+        "ragTok",
+        "reserve"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "44",
+      "seq": 44,
+      "labId": "openai-structured-contracts",
+      "trackId": "openai-codex",
+      "title": "Structured JSON Contract Lab",
+      "algoId": "structured-json-fsm-constrainer",
+      "algoTitle": "Constrained JSON-Grammar Finite-State Decoder",
+      "icon": "shield",
+      "accent": "mint",
+      "vizType": "stateDiagram",
+      "complexity": "O(L) token mask",
+      "formula": "allowed(t) = { tok ∈ V : state(s, tok) ≠ INVALID }",
+      "plainSummary": "Masks invalid tokens step-by-step using a JSON schema finite-state machine so output is guaranteed valid JSON.",
+      "flow": [
+        "Open {",
+        "Key Name",
+        "Colon :",
+        "Typed Value",
+        "Close }"
+      ],
+      "methods": [
+        "Compile required JSON schema keys and enum types into a deterministic FSM.",
+        "Intersect model vocabulary with legally reachable grammar transitions at each step.",
+        "Guarantee 100% parseable contract compliance with zero malformed trailing commas."
+      ],
+      "tips": [
+        "Keep enum lists compact (<30 values) so FSM grammar compilation stays instant.",
+        "Always mark nullable fields explicitly instead of expecting missing optional keys.",
+        "Validate semantic invariants (e.g., end_date > start_date) in application code after parsing."
+      ],
+      "paramKeys": [
+        "step",
+        "strictEnum"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "45",
+      "seq": 45,
+      "labId": "xai-grok-sdk-studio",
+      "trackId": "xai-spacex-systems",
+      "title": "xAI Grok SDK & Tooling Lab",
+      "algoId": "grok-realtime-tool-planner",
+      "algoTitle": "Parallel Tool-Call Fan-Out & Deadline Budget Planner",
+      "icon": "bolt",
+      "accent": "sky",
+      "vizType": "timelineGantt",
+      "complexity": "O(T) parallel lanes",
+      "formula": "total_ms = max(tool_i) + synth_ms | saved = Σ tool_i − max(tool_i)",
+      "plainSummary": "Compares sequential vs parallel function-calling timelines across live search, code exec, and DB lookup tools.",
+      "flow": [
+        "Prompt Plan",
+        "Tool Dispatch",
+        "Parallel Wait",
+        "Merge JSON",
+        "Answer Synth"
+      ],
+      "methods": [
+        "Dispatch independent external tools simultaneously inside one inference turn.",
+        "Compare wall-clock completion against serial turn-by-turn execution.",
+        "Enforce per-tool timeout cutoffs so one slow backend never stalls synthesis."
+      ],
+      "tips": [
+        "Batch independent read-only tool calls in a single assistant turn to cut latency 2–4×.",
+        "Always set a strict deadline fallback (e.g., 2.5s) returning partial verified facts.",
+        "Deduplicate identical parallel calls via normalized argument hashes."
+      ],
+      "paramKeys": [
+        "parallel",
+        "searchMs",
+        "calcMs",
+        "dbMs"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "46",
+      "seq": 46,
+      "labId": "spacex-telemetry-dashboard",
+      "trackId": "xai-spacex-systems",
+      "title": "Mission-Control Telemetry UI",
+      "algoId": "aerospace-kalman-1d-filter",
+      "algoTitle": "1D Kalman Filter Rocket Altitude State Estimator",
+      "icon": "orbit",
+      "accent": "sky",
+      "vizType": "lineChart",
+      "complexity": "O(T) recursive update",
+      "formula": "K_t = P_pred / (P_pred + R) | x_t = x_pred + K_t · (z_t − x_pred)",
+      "plainSummary": "Smooths noisy sensor altitude readings in real time by balancing process noise Q against measurement noise R.",
+      "flow": [
+        "True Trajectory",
+        "Noisy Sensor",
+        "Predict Step",
+        "Kalman Gain K",
+        "Clean State"
+      ],
+      "methods": [
+        "Simulate rising rocket altitude with injected Gaussian sensor noise.",
+        "Update Kalman gain K dynamically from process uncertainty Q and sensor variance R.",
+        "Measure RMSE error reduction comparing raw readings vs filtered estimate."
+      ],
+      "tips": [
+        "Raise R when sensor glitches spike so the filter trusts physics momentum over bad ticks.",
+        "Raise Q during rapid maneuvers (staging/boostback) so estimates react swiftly.",
+        "Always log innovation residuals |z − x_pred| to detect stuck sensors early."
+      ],
+      "paramKeys": [
+        "R",
+        "Q",
+        "seed"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "47",
+      "seq": 47,
+      "labId": "xai-grok1-architecture",
+      "trackId": "xai-spacex-systems",
+      "title": "Grok-1 Open Weights Architecture",
+      "algoId": "grok1-moe-expert-router",
+      "algoTitle": "Mixture-of-Experts (MoE) Top-K Sparse Token Router",
+      "icon": "nodes",
+      "accent": "lilac",
+      "vizType": "barChart",
+      "complexity": "O(E) gate softmax + top-K",
+      "formula": "y = Σ_{i ∈ TopK(g(x))} softmax(g_i) · E_i(x) | active_pct = K / E",
+      "plainSummary": "Computes sparse Top-K Mixture-of-Experts routing weights and measures active-parameter compute savings.",
+      "flow": [
+        "Token Emb",
+        "Gate Scores",
+        "Top-K Pick",
+        "Expert FFN",
+        "Weighted Sum"
+      ],
+      "methods": [
+        "Project router logits across E parallel expert networks (like Grok-1’s 8 experts).",
+        "Select only Top-K experts per token and renormalize weights via softmax.",
+        "Calculate active FLOPs ratio vs dense model of equal total parameter count."
+      ],
+      "tips": [
+        "Add an auxiliary load-balancing loss so tokens do not collapse onto 1–2 hot experts.",
+        "MoE shrinks compute FLOPs dramatically, yet all experts must still fit in HBM VRAM.",
+        "Track dropped tokens per capacity factor when batching uneven expert loads."
+      ],
+      "paramKeys": [
+        "experts",
+        "topK",
+        "skew"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "48",
+      "seq": 48,
+      "labId": "nasa-fprime-flight-software",
+      "trackId": "xai-spacex-systems",
+      "title": "Flight Software (NASA F Prime)",
+      "algoId": "fprime-tmr-majority-voter",
+      "algoTitle": "Triple-Modular Redundancy (TMR) Fault-Tolerant Majority Voter",
+      "icon": "shield",
+      "accent": "mint",
+      "vizType": "stateDiagram",
+      "complexity": "O(3) constant vote",
+      "formula": "out = (A∧B) ∨ (B∧C) ∨ (A∧C) | P_fail = 3p² − 2p³",
+      "plainSummary": "Simulates radiation single-event upsets across 3 redundant flight computers and demonstrates 2-of-3 majority voting.",
+      "flow": [
+        "Comp A",
+        "Comp B",
+        "Comp C",
+        "2-of-3 Voter",
+        "Safe Command"
+      ],
+      "methods": [
+        "Inject single-bit radiation flips into zero, one, or two flight computers.",
+        "Execute bitwise majority vote and compare system failure probability vs single-string CPU.",
+        "Flag dissenting lanes for reboot and memory scrubbing."
+      ],
+      "tips": [
+        "TMR reduces reliability only when single-lane failure probability p exceeds 0.5.",
+        "Scrub SEU flips promptly — two un-repaired faults defeat a 3-way majority vote.",
+        "Keep watchdog timers completely independent of the main flight software scheduler."
+      ],
+      "paramKeys": [
+        "faults",
+        "singleFail"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "49",
+      "seq": 49,
+      "labId": "kafka-realtime-telemetry",
+      "trackId": "xai-spacex-systems",
+      "title": "Kafka Event Streaming Pipelines",
+      "algoId": "kafka-partition-lag-model",
+      "algoTitle": "Kafka Consumer-Group Partition Lag & Rebalance Model",
+      "icon": "layers",
+      "accent": "peach",
+      "vizType": "barChart",
+      "complexity": "O(P) partitions",
+      "formula": "eff_consumers = min(partitions, consumers) | lag_rate = max(0, prod − cons)",
+      "plainSummary": "Shows why adding consumers beyond partition count adds zero throughput and simulates hot-key lag skew.",
+      "flow": [
+        "Producers",
+        "Partition Hash",
+        "Broker Log",
+        "Consumer Grp",
+        "Offset Lag"
+      ],
+      "methods": [
+        "Cap active consumer parallelism strictly at total topic partition count.",
+        "Model optional hot-key partition skew forcing one consumer behind.",
+        "Estimate time to catch up accumulated backlog."
+      ],
+      "tips": [
+        "Never exceed partition count with idle consumers — extra threads sit parked doing zero work.",
+        "Avoid low-cardinality partition keys (like region=\"US\") that create hot brokers.",
+        "Use cooperative sticky rebalance to eliminate stop-the-world lag spikes on deploys."
+      ],
+      "paramKeys": [
+        "partitions",
+        "consumers",
+        "produceK",
+        "hotSkew"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "50",
+      "seq": 50,
+      "labId": "flink-stream-analytics",
+      "trackId": "xai-spacex-systems",
+      "title": "Flink Stateful Stream Analytics",
+      "algoId": "flink-watermark-window-lateness",
+      "algoTitle": "Flink Event-Time Watermark & Late-Data Window Simulator",
+      "icon": "wave",
+      "accent": "sky",
+      "vizType": "lineChart",
+      "complexity": "O(E) event stream",
+      "formula": "watermark = max_event_time − allowed_lateness | drop if ts < watermark",
+      "plainSummary": "Balances event-time window completeness against end-to-end emission latency as out-of-order delay varies.",
+      "flow": [
+        "Event Stream",
+        "Out-of-Order",
+        "Watermark",
+        "Tumble Win",
+        "Emit / Drop"
+      ],
+      "methods": [
+        "Advance watermark behind maximum observed event timestamp by bounded delay D.",
+        "Classify events into on-time accepted vs late dropped partitions.",
+        "Plot completeness % vs output delay tradeoff."
+      ],
+      "tips": [
+        "Emit a fast approximate result at window close, then retract/update via allowedLateness.",
+        "Route dropped late events to a dead-letter side output for audit replay.",
+        "Track idle source partitions so a quiet shard never freezes the global watermark."
+      ],
+      "paramKeys": [
+        "allowedLag",
+        "jitterSec"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "51",
+      "seq": 51,
+      "labId": "spacex-mission-checklists",
+      "trackId": "xai-spacex-systems",
+      "title": "Aerospace Go/No-Go Release Gates",
+      "algoId": "spacex-hohmann-delta-v",
+      "algoTitle": "Hohmann Transfer Orbit Δv & Propellant Budget Calculator",
+      "icon": "orbit",
+      "accent": "blush",
+      "vizType": "barChart",
+      "complexity": "O(1) vis-viva equation",
+      "formula": "Δv1 = √(μ/r1)·(√(2r2/(r1+r2)) − 1) | Δv2 = √(μ/r2)·(1 − √(2r1/(r1+r2)))",
+      "plainSummary": "Computes exact two-burn Hohmann transfer Δv and Tsiolkovsky propellant fraction between Earth orbits.",
+      "flow": [
+        "Init Orbit h1",
+        "Burn 1 Δv1",
+        "Transfer Arc",
+        "Burn 2 Δv2",
+        "Final Orbit h2"
+      ],
+      "methods": [
+        "Apply the vis-viva equation to compute periapsis and apoapsis transfer burns.",
+        "Estimate transfer half-period flight time via Kepler’s Third Law.",
+        "Derive propellant mass fraction via the Tsiolkovsky rocket equation."
+      ],
+      "tips": [
+        "Hohmann transfers are fuel-optimal for coplanar ratios r2/r1 below 11.94.",
+        "Higher engine Isp dramatically shrinks exponential propellant mass fraction.",
+        "Always hold a 5–10% Δv margin reserve for rendezvous and orbital drag."
+      ],
+      "paramKeys": [
+        "h1",
+        "h2",
+        "isp"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "52",
+      "seq": 52,
+      "labId": "xai-cookbook-multimodal",
+      "trackId": "xai-spacex-systems",
+      "title": "xAI Cookbook Multimodal Lab",
+      "algoId": "vision-patch-token-calculator",
+      "algoTitle": "Vision Transformer (ViT) Patch-Grid Token Footprint Calculator",
+      "icon": "cube",
+      "accent": "lemon",
+      "vizType": "heatmap",
+      "complexity": "O((H/P)·(W/P)) patches",
+      "formula": "tokens = ceil(W / patch) · ceil(H / patch) · tiles",
+      "plainSummary": "Computes exact image patch counts and visual token budget across resolutions and patch sizes (14px / 16px / 28px).",
+      "flow": [
+        "Image W×H",
+        "Resize Cap",
+        "Patch Grid",
+        "Linear Proj",
+        "Token Budget"
+      ],
+      "methods": [
+        "Divide image width and height by ViT patch stride.",
+        "Project active patch density grid showing token concentration.",
+        "Compare high-res OCR needs vs low-res thumbnail classification costs."
+      ],
+      "tips": [
+        "Downscale classification images to 512px first — saves 4×–9× vision tokens with minimal loss.",
+        "Keep full tiling enabled strictly for dense PDFs, charts, or tiny UI screenshots.",
+        "Check aspect-ratio padding rules so wide banners do not waste empty tokens."
+      ],
+      "paramKeys": [
+        "width",
+        "height",
+        "patch"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "53",
+      "seq": 53,
+      "labId": "high-throughput-data-indexing",
+      "trackId": "xai-spacex-systems",
+      "title": "Local-First File & Media Indexing",
+      "algoId": "bloom-filter-fp-calculator",
+      "algoTitle": "Bloom Filter Optimal Hash Count & False-Positive Lab",
+      "icon": "chip",
+      "accent": "mint",
+      "vizType": "lineChart",
+      "complexity": "O(k) bit probes",
+      "formula": "P_fp ≈ (1 − exp(−k·n / m))^k | k_opt = (m/n) · ln(2)",
+      "plainSummary": "Sizes probabilistic Bloom filters in memory to deduplicate millions of local files with tunable false-positive ratios.",
+      "flow": [
+        "File Key",
+        "k Hashes",
+        "Bit Array m",
+        "Test All 1",
+        "Zero FN Hit"
+      ],
+      "methods": [
+        "Sweep hash function count k for a chosen bits-per-element memory budget m/n.",
+        "Highlight theoretical minimum false-positive probability at k_opt = (m/n)·ln 2.",
+        "Convert memory footprint into exact megabytes for 1M indexed items."
+      ],
+      "tips": [
+        "10 bits per item (~1.2 MB per 1M keys) delivers roughly 0.8% false positives.",
+        "Bloom filters guarantee zero false negatives — ideal pre-filter before disk/SQLite lookups.",
+        "Use counting or Cuckoo filters if you need item deletions."
+      ],
+      "paramKeys": [
+        "bitsPerItem",
+        "k",
+        "itemsM"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "54",
+      "seq": 54,
+      "labId": "hf-transformers-studio",
+      "trackId": "huggingface-oss",
+      "title": "Transformers Core Pipeline Lab",
+      "algoId": "transformer-scaled-dot-attention",
+      "algoTitle": "Scaled Dot-Product Self-Attention Heatmap Visualizer",
+      "icon": "prism",
+      "accent": "lilac",
+      "vizType": "heatmap",
+      "complexity": "O(N² · d) attention",
+      "formula": "Attn(Q, K, V) = softmax((Q · Kᵀ) / √d_k + mask) · V",
+      "plainSummary": "Computes real scaled dot-product attention weights across tokens with causal masking and √d_k scaling.",
+      "flow": [
+        "Input Tokens",
+        "Q/K/V Proj",
+        "Scale / √d",
+        "Causal Mask",
+        "Softmax Map"
+      ],
+      "methods": [
+        "Dot-product token query and key embeddings scaled by 1/√d_k to prevent vanishing gradients.",
+        "Optionally enforce lower-triangular causal mask for autoregressive decoders.",
+        "Inspect live row-normalized attention heatmaps."
+      ],
+      "tips": [
+        "Scaling by 1/√d_k keeps softmax out of flat saturated regions at large head dims.",
+        "Group-Query Attention (GQA) shares K/V heads to slash inference KV-cache footprint.",
+        "FlashAttention fuses tiling inside SRAM to drop O(N²) HBM memory to O(N)."
+      ],
+      "paramKeys": [
+        "temp",
+        "causal"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "55",
+      "seq": 55,
+      "labId": "hf-smolagents-lab",
+      "trackId": "huggingface-oss",
+      "title": "SmolAgents Code-First Agents",
+      "algoId": "smolagents-codeact-vs-json",
+      "algoTitle": "CodeAct vs JSON Tool-Calling Step Efficiency Lab",
+      "icon": "chip",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(S) agent turns",
+      "formula": "turns_saved = serial_json_steps − batched_code_steps",
+      "plainSummary": "Compares total LLM round-trips and latency when expressing multi-step logic as executable code vs JSON tool calls.",
+      "flow": [
+        "Task Goal",
+        "Code Block",
+        "Sandbox Exec",
+        "Local Loops",
+        "Single Result"
+      ],
+      "methods": [
+        "Model serial JSON tool calls requiring one LLM hop per data item.",
+        "Contrast with CodeAct emitting one loop + conditional script inside a sandbox.",
+        "Quantify turn reduction and token overhead savings."
+      ],
+      "tips": [
+        "Always execute model-written code inside an isolated container or WASM sandbox.",
+        "CodeAct shines on data loops, math transforms, and chaining 3+ tool outputs.",
+        "Prefer strict JSON tools for single high-risk mutations needing explicit approval."
+      ],
+      "paramKeys": [
+        "items",
+        "toolsPerItem"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "56",
+      "seq": 56,
+      "labId": "hf-diffusers-visual-lab",
+      "trackId": "huggingface-oss",
+      "title": "Diffusers Visual Generation Lab",
+      "algoId": "ddpm-noise-schedule-snr",
+      "algoTitle": "Diffusion Denoising Schedule (Linear vs Cosine ᾱ & SNR)",
+      "icon": "wave",
+      "accent": "blush",
+      "vizType": "lineChart",
+      "complexity": "O(T) schedule steps",
+      "formula": "ᾱ_t = Π (1 − β_s) | SNR(t) = ᾱ_t / (1 − ᾱ_t)",
+      "plainSummary": "Compares signal retention ᾱ_t across DDPM linear and cosine noise schedules over diffusion timesteps.",
+      "flow": [
+        "Clean x0",
+        "Forward β_t",
+        "Pure Noise",
+        "UNet/DiT",
+        "DDIM Sample"
+      ],
+      "methods": [
+        "Generate cumulative signal survival ᾱ_t curves for linear and cosine schedules.",
+        "Compare how cosine preserves structural signal longer across mid timesteps.",
+        "Inspect inference step speedup with DDIM stride skipping."
+      ],
+      "tips": [
+        "Cosine schedules prevent images from turning into pure gray noise halfway through forward diffusion.",
+        "Use DPM-Solver++ or Flow Matching schedulers for sharp images in 12–25 steps.",
+        "Zero-terminal SNR fixes washed-out dark/bright extremes."
+      ],
+      "paramKeys": [
+        "steps",
+        "betaEnd"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "57",
+      "seq": 57,
+      "labId": "hf-gradio-interactive-apps",
+      "trackId": "huggingface-oss",
+      "title": "Gradio Interactive AI Demos",
+      "algoId": "gradio-queue-concurrency-est",
+      "algoTitle": "Gradio Async Queue & GPU Worker Wait-Time Estimator",
+      "icon": "layers",
+      "accent": "sky",
+      "vizType": "barChart",
+      "complexity": "O(U / W) queue depth",
+      "formula": "wait_sec = (queue_pos / workers) · avg_infer_sec",
+      "plainSummary": "Estimates user wait time and concurrency scaling for interactive AI demo spaces.",
+      "flow": [
+        "User Click",
+        "FIFO Queue",
+        "Worker Pool",
+        "GPU Infer",
+        "UI Stream"
+      ],
+      "methods": [
+        "Divide pending demo submissions across GPU worker replicas.",
+        "Calculate median vs worst-case FIFO queue wait time.",
+        "Size worker autoscaling threshold before wait crosses UX tolerance."
+      ],
+      "tips": [
+        "Enable Gradio queuing on any endpoint taking longer than 1.5s to stop HTTP timeouts.",
+        "Use ZeroGPU dynamic allocation for bursty community demos.",
+        "Cache deterministic example inputs so visitors experience instant zero-wait previews."
+      ],
+      "paramKeys": [
+        "users",
+        "workers",
+        "inferSec"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "58",
+      "seq": 58,
+      "labId": "hf-datasets-curation",
+      "trackId": "huggingface-oss",
+      "title": "Datasets Curation & Streaming",
+      "algoId": "minhash-jaccard-dedup",
+      "algoTitle": "MinHash LSH Near-Duplicate Jaccard Similarity Checker",
+      "icon": "nodes",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(S) shingle set ops",
+      "formula": "J(A, B) = |A ∩ B| / |A ∪ B| | P(collision) = 1 − (1 − J^r)^b",
+      "plainSummary": "Computes exact Jaccard shingle overlap between two training snippets and MinHash LSH collision probability.",
+      "flow": [
+        "Raw Text",
+        "k-Shingles",
+        "Jaccard J",
+        "LSH Bands",
+        "Dedup Flag"
+      ],
+      "methods": [
+        "Tokenize both documents into word k-grams (shingles).",
+        "Compute exact intersection-over-union Jaccard similarity J.",
+        "Calculate LSH S-curve detection probability for configured rows r and bands b."
+      ],
+      "tips": [
+        "Deduplicating pretraining corpora cuts memorization and speeds convergence dramatically.",
+        "Pick LSH bands × rows so the steep S-curve inflection lands right at J ≈ 0.7–0.8.",
+        "Normalize whitespace and lowercase before shingling web scrapes."
+      ],
+      "paramKeys": [
+        "docA",
+        "docB",
+        "rows",
+        "bands"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "59",
+      "seq": 59,
+      "labId": "hf-peft-lora-finetune",
+      "trackId": "huggingface-oss",
+      "title": "PEFT & LoRA Fine-Tuning Lab",
+      "algoId": "peft-qlora-vram-calc",
+      "algoTitle": "LoRA / QLoRA Trainable Parameter & GPU VRAM Calculator",
+      "icon": "chip",
+      "accent": "peach",
+      "vizType": "barChart",
+      "complexity": "O(L) linear layer scan",
+      "formula": "lora_params = 2 · d · r · target_layers | VRAM = weights + grads + opt + acts",
+      "plainSummary": "Computes exact adapter parameter savings and VRAM footprint comparing Full FT, FP16 LoRA, and 4-bit QLoRA.",
+      "flow": [
+        "Base Weights",
+        "Rank r Matrix",
+        "Quant 4-bit",
+        "Optimizer GB",
+        "GPU Fit"
+      ],
+      "methods": [
+        "Compare base-model weight storage across FP16 (2 B) vs NF4 QLoRA (0.55 B).",
+        "Compute low-rank A/B adapter parameter percentage vs full model.",
+        "Estimate total training VRAM against 24 GB / 48 GB / 80 GB GPUs."
+      ],
+      "tips": [
+        "Rank r=16 or r=32 with α=2r on all linear projections matches full fine-tuning on most tasks.",
+        "Enable gradient checkpointing to slash activation VRAM by ~70% at slight speed cost.",
+        "QLoRA lets you fine-tune an 8B model comfortably on a single 16–24 GB GPU."
+      ],
+      "paramKeys": [
+        "modelB",
+        "rank",
+        "mode"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "60",
+      "seq": 60,
+      "labId": "hf-trl-alignment-lab",
+      "trackId": "huggingface-oss",
+      "title": "TRL Alignment & DPO Lab",
+      "algoId": "trl-dpo-preference-loss",
+      "algoTitle": "Direct Preference Optimization (DPO) Loss Curve Explorer",
+      "icon": "prism",
+      "accent": "lilac",
+      "vizType": "lineChart",
+      "complexity": "O(M) margin sweep",
+      "formula": "L_DPO = −log σ(β · (log π/π_ref(y_w) − log π/π_ref(y_l)))",
+      "plainSummary": "Plots the exact DPO alignment loss curve as preference margin Δ and regularization strength β change.",
+      "flow": [
+        "Chosen y_w",
+        "Rejected y_l",
+        "Ref Ratio",
+        "Scale β",
+        "DPO Loss"
+      ],
+      "methods": [
+        "Evaluate log-sigmoid preference loss across log-prob margin Δ = r_w − r_l.",
+        "Compare gentle β=0.1 against aggressive β=0.5 KL penalty curves.",
+        "Inspect reward margin saturation where updates fade smoothly."
+      ],
+      "tips": [
+        "Start DPO with β = 0.1 and a tiny learning rate (5e-7 to 5e-6) to prevent collapse.",
+        "Audit preference datasets for length bias — judges often favor longer verbose replies.",
+        "Monitor both chosen and rejected log-probabilities so neither plunges downward."
+      ],
+      "paramKeys": [
+        "beta",
+        "margin"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "61",
+      "seq": 61,
+      "labId": "vllm-high-throughput-serving",
+      "trackId": "huggingface-oss",
+      "title": "vLLM PagedAttention Serving",
+      "algoId": "vllm-paged-attention-kv",
+      "algoTitle": "vLLM PagedAttention KV-Cache Block Allocator",
+      "icon": "cube",
+      "accent": "sky",
+      "vizType": "tokenRibbon",
+      "complexity": "O(tokens / block) pages",
+      "formula": "blocks = ceil(seq_len / block_size) | waste = (blocks · B − seq_len) / seq_len",
+      "plainSummary": "Eliminates contiguous KV-cache fragmentation by paging sequence tokens into fixed-size memory blocks.",
+      "flow": [
+        "Seq Tokens",
+        "Page Table",
+        "Fixed Block B",
+        "Zero Gap",
+        "Max Batch"
+      ],
+      "methods": [
+        "Pack active token sequences into fixed KV-cache blocks (e.g., 16 or 32 tokens/block).",
+        "Compare internal waste % of PagedAttention vs naive contiguous pre-allocation.",
+        "Calculate maximum concurrent requests fitting inside available GPU KV memory."
+      ],
+      "tips": [
+        "PagedAttention trims wasted KV memory from 60–80% down to under 4%.",
+        "Enable prefix caching in vLLM to share system-prompt KV blocks across concurrent users.",
+        "Monitor KV-cache utilization % closely — preemption causes sudden tail-latency jumps."
+      ],
+      "paramKeys": [
+        "seqLen",
+        "blockSize",
+        "kvBudgetGb"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "62",
+      "seq": 62,
+      "labId": "hf-tgi-production-lab",
+      "trackId": "huggingface-oss",
+      "title": "Text Generation Inference Lab",
+      "algoId": "tgi-quant-snr-memory",
+      "algoTitle": "Weight Quantization (FP16 / INT8 / INT4) Error & Memory Lab",
+      "icon": "chip",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(B) bit-width scaling",
+      "formula": "SQNR(dB) ≈ 6.02 · bits + 1.76 | mem_GB = params_B · (bits / 8)",
+      "plainSummary": "Contrasts memory reduction vs quantization signal-to-noise error across FP16, INT8, and INT4 formats.",
+      "flow": [
+        "FP16 Weights",
+        "Group Scale",
+        "Round Grid",
+        "SQNR Loss",
+        "VRAM Save"
+      ],
+      "methods": [
+        "Compute exact weight memory footprint for target parameter size and bit width.",
+        "Estimate Signal-to-Quantization-Noise Ratio (SQNR) using the 6.02·b + 1.76 rule.",
+        "Highlight sweet-spot group-wise INT4/AWQ deployments."
+      ],
+      "tips": [
+        "Group-size 128 INT4 (AWQ/GPTQ) cuts VRAM 3.7× with near-FP16 perplexity on >7B models.",
+        "Avoid naive per-tensor quantization — activation outliers wreck accuracy.",
+        "FP8 shines on Hopper/Blackwell GPUs with native tensor-core acceleration."
+      ],
+      "paramKeys": [
+        "paramsB",
+        "groupSize"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "63",
+      "seq": 63,
+      "labId": "hf-open-eval-leaderboards",
+      "trackId": "huggingface-oss",
+      "title": "Open Eval Leaderboard Design",
+      "algoId": "elo-bradley-terry-rating",
+      "algoTitle": "Arena Elo / Bradley-Terry Model Ranking Updater",
+      "icon": "nodes",
+      "accent": "lemon",
+      "vizType": "lineChart",
+      "complexity": "O(1) match update",
+      "formula": "E_A = 1 / (1 + 10^((R_B − R_A)/400)) | R′_A = R_A + K·(S_A − E_A)",
+      "plainSummary": "Updates live LLM Arena Elo scores after head-to-head blind comparisons across K-factor sensitivities.",
+      "flow": [
+        "Pair Match",
+        "Blind Vote",
+        "Expected E_A",
+        "Delta K(S-E)",
+        "New Elo"
+      ],
+      "methods": [
+        "Compute expected win probability between Model A and Model B from rating gap.",
+        "Apply Elo delta scaled by K-factor for Win (1.0), Tie (0.5), or Loss (0.0).",
+        "Plot expected win curve across rating spreads from -400 to +400."
+      ],
+      "tips": [
+        "Watch out for style/length bias in blind arena crowds when ranking concise models.",
+        "Bootstrapping 95% confidence intervals prevents over-hyping 5-point Elo noise.",
+        "Track domain slices (coding, math, voice) separately from aggregate leaderboard Elo."
+      ],
+      "paramKeys": [
+        "rA",
+        "rB",
+        "outcome",
+        "k"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "64",
+      "seq": 64,
+      "labId": "nvidia-nim-deploy-lab",
+      "trackId": "nvidia-infra",
+      "title": "NVIDIA NIM Deployment Studio",
+      "algoId": "nvidia-roofline-gpu-model",
+      "algoTitle": "GPU Roofline Model (Arithmetic Intensity vs Peak TFLOPs)",
+      "icon": "chip",
+      "accent": "mint",
+      "vizType": "scatterPlot",
+      "complexity": "O(1) hardware bound",
+      "formula": "Perf = min(Peak_TFLOPs, BW_TB/s · Arith_Intensity) | Ridge = Peak / BW",
+      "plainSummary": "Plots whether your LLM kernel is Memory-Bandwidth bound (decode) or Compute bound (prefill) on H100/A100/L40S GPUs.",
+      "flow": [
+        "GPU Specs",
+        "Arith Intens",
+        "Ridge Point",
+        "Roofline",
+        "Bound Check"
+      ],
+      "methods": [
+        "Construct the hardware roofline envelope from peak FP16/FP8 TFLOPs and HBM bandwidth.",
+        "Plot your workload arithmetic intensity (FLOPs per byte transferred).",
+        "Identify decode bottlenecks vs compute-saturated prefill."
+      ],
+      "tips": [
+        "Single-request LLM decode has intensity ~1–4 FLOP/B — almost purely HBM memory bound!",
+        "Increase batch size to move rightward past the ridge point into tensor-core efficiency.",
+        "FP8 quantization doubles effective memory bandwidth AND doubles peak compute ceiling."
+      ],
+      "paramKeys": [
+        "gpu",
+        "intensity"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "65",
+      "seq": 65,
+      "labId": "nvidia-nemo-guardrails",
+      "trackId": "nvidia-infra",
+      "title": "NeMo Guardrails Safety Rails",
+      "algoId": "nemo-guardrail-pipeline-latency",
+      "algoTitle": "Multi-Stage Guardrail Filter Latency & Precision Tradeoff",
+      "icon": "shield",
+      "accent": "sky",
+      "vizType": "timelineGantt",
+      "complexity": "O(G) enabled rails",
+      "formula": "recall = 1 − Π (1 − sens_g) | total_ms = parallel ? max(g) : Σ g",
+      "plainSummary": "Evaluates parallel vs sequential execution of topical, jailbreak, PII, and groundedness guardrail rails.",
+      "flow": [
+        "User Msg",
+        "Topic Rail",
+        "PII Filter",
+        "Fact Check",
+        "Safe Reply"
+      ],
+      "methods": [
+        "Stack input and output verification rails across topical, safety, and PII policies.",
+        "Compare serial chaining vs async parallel speculative execution.",
+        "Track aggregate detection recall against added end-to-end latency."
+      ],
+      "tips": [
+        "Run deterministic regex/PII checks before invoking neural judge rails.",
+        "Overlap input rails asynchronously with fast token prefill where policy permits.",
+        "Measure false-refusal drift weekly on benign production queries."
+      ],
+      "paramKeys": [
+        "parallel",
+        "topic",
+        "pii",
+        "judge"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "66",
+      "seq": 66,
+      "labId": "nvidia-nemo-speech-llm",
+      "trackId": "nvidia-infra",
+      "title": "NeMo Speech & LLM Framework",
+      "algoId": "nemo-mel-spectrogram-frame-calc",
+      "algoTitle": "Mel-Spectrogram Feature Frame & Conformer Encoder Cost",
+      "icon": "wave",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(T · F) audio frames",
+      "formula": "frames = floor((audio_ms − win_ms) / hop_ms) + 1 | enc_frames = ceil(frames / 4)",
+      "plainSummary": "Computes exact acoustic STFT frame counts and 4× subsampled Conformer encoder sequence lengths for speech models.",
+      "flow": [
+        "16kHz Wave",
+        "STFT Window",
+        "Mel Filter",
+        "4× Subsample",
+        "Conformer"
+      ],
+      "methods": [
+        "Convert audio clip duration into overlapping STFT spectrogram frames.",
+        "Apply 4× convolutional subsampling to shrink self-attention quadratic cost by 16×.",
+        "Display total encoder sequence length and relative attention compute index."
+      ],
+      "tips": [
+        "10 ms hop length with 25 ms window is the gold standard for 16 kHz ASR front-ends.",
+        "4×–8× strided conv subsampling keeps long 30-second chunks tractable in VRAM.",
+        "Use FastConformer depthwise separable blocks for streaming voice agents."
+      ],
+      "paramKeys": [
+        "durSec",
+        "hopMs",
+        "subsample"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "67",
+      "seq": 67,
+      "labId": "nvidia-tensorrt-llm",
+      "trackId": "nvidia-infra",
+      "title": "TensorRT-LLM Optimization Lab",
+      "algoId": "trt-continuous-batch-throughput",
+      "algoTitle": "Continuous (In-Flight) Batching Throughput vs TTFT Curve",
+      "icon": "bolt",
+      "accent": "peach",
+      "vizType": "lineChart",
+      "complexity": "O(B) batch sweep",
+      "formula": "TPS(B) = B / (t_base + α·B) | TTFT(B) = t_prefill · (1 + β·B)",
+      "plainSummary": "Models how TensorRT-LLM in-flight batching lifts tokens/sec dramatically while managing TTFT latency pressure.",
+      "flow": [
+        "Req Queue",
+        "Prefill Slot",
+        "Decode Batch",
+        "Token Emit",
+        "TPS vs TTFT"
+      ],
+      "methods": [
+        "Contrast static batching (padded to slowest request) with continuous iteration-level scheduling.",
+        "Sweep batch size B from 1 to 64 comparing aggregate TPS and TTFT latency.",
+        "Spot the maximum batch size that stays inside interactive TTFT SLA."
+      ],
+      "tips": [
+        "Always enable chunked prefill so one huge prompt never stalls active decode batches.",
+        "Use FP8 KV-cache to roughly double maximum sustainable batch size.",
+        "Set SLO alerts on ITL (inter-token latency) alongside TTFT."
+      ],
+      "paramKeys": [
+        "batch",
+        "baseTps"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "68",
+      "seq": 68,
+      "labId": "nvidia-cuda-samples-lab",
+      "trackId": "nvidia-infra",
+      "title": "CUDA Parallel Basics Lab",
+      "algoId": "cuda-warp-occupancy-calc",
+      "algoTitle": "CUDA Thread-Block & SM Warp Occupancy Calculator",
+      "icon": "chip",
+      "accent": "sky",
+      "vizType": "barChart",
+      "complexity": "O(1) SM register fit",
+      "formula": "occupancy = (active_blocks · warps_per_block) / max_warps_per_sm",
+      "plainSummary": "Computes Streaming Multiprocessor (SM) warp occupancy limited by threads/block, registers/thread, and shared memory.",
+      "flow": [
+        "Threads/Blk",
+        "Regs/Thread",
+        "Shared Mem",
+        "SM Limits",
+        "Occupancy %"
+      ],
+      "methods": [
+        "Evaluate all three hardware SM constraints: max threads (2048), registers (65,536), and shared mem.",
+        "Determine which bottleneck caps active concurrent blocks per SM.",
+        "Measure final warp occupancy % relative to the 64-warp hardware ceiling."
+      ],
+      "tips": [
+        "Choose block sizes that are multiples of 64–256 threads so warps stay evenly packed.",
+        "High register pressure (>64 regs/thread) silently halves SM occupancy and hurts latency hiding.",
+        "Sometimes 50% occupancy with extra registers beats 100% occupancy with local-memory spills."
+      ],
+      "paramKeys": [
+        "threads",
+        "regs",
+        "smemKb"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "69",
+      "seq": 69,
+      "labId": "nvidia-triton-inference",
+      "trackId": "nvidia-infra",
+      "title": "Triton Inference Server Lab",
+      "algoId": "triton-dynamic-batch-delay",
+      "algoTitle": "Triton Dynamic Batching Max-Queue-Delay Optimizer",
+      "icon": "layers",
+      "accent": "mint",
+      "vizType": "lineChart",
+      "complexity": "O(D) delay sweep",
+      "formula": "eff_batch = min(max_b, arrival_rps · delay_ms / 1000) | p99 ≈ delay + infer(B)",
+      "plainSummary": "Tunes Triton preferred batch size and max queue delay to maximize GPU throughput without blowing latency SLAs.",
+      "flow": [
+        "Incoming RPS",
+        "Hold Window",
+        "Dynamic Batch",
+        "GPU Kernel",
+        "SLA Check"
+      ],
+      "methods": [
+        "Calculate expected dynamic batch size assembled inside the wait window.",
+        "Evaluate resulting kernel efficiency and combined queue + inference latency.",
+        "Pick shortest wait window that achieves high batch utilization."
+      ],
+      "tips": [
+        "Set max_queue_delay_microseconds to 2–8 ms for interactive vision/voice APIs.",
+        "At heavy sustained traffic, queues fill instantly so zero artificial wait is needed.",
+        "Always pad dynamic sequences within buckets to avoid wasted FLOPs."
+      ],
+      "paramKeys": [
+        "rps",
+        "delayMs",
+        "maxBatch"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "70",
+      "seq": 70,
+      "labId": "nvidia-bionemo-applied-sci",
+      "trackId": "nvidia-infra",
+      "title": "BioNeMo Life Sciences Lab",
+      "algoId": "bionemo-protein-contact-map",
+      "algoTitle": "Protein Residue Distance & Contact-Map Matrix Explorer",
+      "icon": "orbit",
+      "accent": "blush",
+      "vizType": "heatmap",
+      "complexity": "O(L²) pairwise residue dist",
+      "formula": "contact(i, j) = 1 if ||r_i − r_j|| ≤ cutoff_Å else 0",
+      "plainSummary": "Computes pairwise Cα amino-acid distances along an idealized alpha-helix fold and highlights contact thresholds.",
+      "flow": [
+        "FASTA Seq",
+        "3D Coords",
+        "Pairwise Dist",
+        "Å Cutoff",
+        "Contact Map"
+      ],
+      "methods": [
+        "Generate 3D Cα residue coordinates along a helical backbone geometry.",
+        "Calculate Euclidean pairwise distance matrix across residues.",
+        "Apply contact cutoff threshold (typically 8.0 Å) to visualize local fold bands."
+      ],
+      "tips": [
+        "Alpha-helices produce crisp diagonal bands at i±3 and i±4 residue offsets.",
+        "Beta-sheets create off-diagonal parallel or anti-parallel stripes.",
+        "Remember BioNeMo models are research aids — validate wet-lab binding independently."
+      ],
+      "paramKeys": [
+        "cutoff",
+        "pitch"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "71",
+      "seq": 71,
+      "labId": "nvidia-isaac-physical-ai",
+      "trackId": "nvidia-infra",
+      "title": "Isaac Lab Physical AI & Robotics",
+      "algoId": "isaac-pid-joint-controller",
+      "algoTitle": "Robotics PID Joint Actuator Step-Response Simulator",
+      "icon": "cube",
+      "accent": "peach",
+      "vizType": "lineChart",
+      "complexity": "O(T) discrete control loop",
+      "formula": "u(t) = Kp·e + Ki·∫e dt + Kd·(de/dt)",
+      "plainSummary": "Tunes Proportional, Integral, and Derivative gains for a simulated robotic arm joint tracking a 90° target.",
+      "flow": [
+        "Target Angle",
+        "Error e(t)",
+        "P + I + D",
+        "Torque Cmd",
+        "Joint Pose"
+      ],
+      "methods": [
+        "Simulate discrete-time joint inertia updated by PID control torque.",
+        "Measure overshoot %, rise time, and steady-state settling error.",
+        "Catch oscillatory instability caused by excessive Kp or missing damping Kd."
+      ],
+      "tips": [
+        "Tune Kp first, add Kd to kill overshoot, then add tiny Ki only to erase steady-state droop.",
+        "Always clamp torque commands and integral terms (anti-windup) for safe physical hardware.",
+        "Domain-randomize joint friction in Isaac Lab before sim-to-real transfer."
+      ],
+      "paramKeys": [
+        "kp",
+        "kd",
+        "ki"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "72",
+      "seq": 72,
+      "labId": "nvidia-rapids-cudf-lab",
+      "trackId": "nvidia-infra",
+      "title": "RAPIDS cuDF Data Acceleration",
+      "algoId": "rapids-amdahl-gpu-speedup",
+      "algoTitle": "Amdahl’s Law GPU DataFrame Acceleration Estimator",
+      "icon": "bolt",
+      "accent": "mint",
+      "vizType": "lineChart",
+      "complexity": "O(N) parallel fraction sweep",
+      "formula": "Speedup = 1 / ((1 − f) + f / S_gpu)",
+      "plainSummary": "Computes real end-to-end ETL speedup considering PCIe transfer overhead and serial Python bottlenecks.",
+      "flow": [
+        "CSV Load",
+        "Host→GPU",
+        "cuDF GroupBy",
+        "Serial I/O",
+        "Net Speedup"
+      ],
+      "methods": [
+        "Apply Amdahl’s law across GPU-acceleratable dataframe fraction f.",
+        "Include host-to-device copy overhead reducing effective speedup on tiny datasets.",
+        "Show maximum theoretical ceiling as serial code shrinks."
+      ],
+      "tips": [
+        "Keep data resident on GPU across chained joins/groupbys — PCIe copies kill small-batch wins.",
+        "Below ~500k rows, CPU pandas/Polars can match GPU once transfer overhead is counted.",
+        "Read Parquet directly into GPU memory via GPUDirect Storage where available."
+      ],
+      "paramKeys": [
+        "parPct",
+        "gpuMult"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "73",
+      "seq": 73,
+      "labId": "nvidia-megatron-lm-scale",
+      "trackId": "nvidia-infra",
+      "title": "Megatron-LM Distributed Scale",
+      "algoId": "megatron-tp-allreduce-cost",
+      "algoTitle": "Tensor-Parallelism Ring All-Reduce Communication Lab",
+      "icon": "nodes",
+      "accent": "lilac",
+      "vizType": "barChart",
+      "complexity": "O(N) ring sync steps",
+      "formula": "T_allreduce = 2 · ((N − 1) / N) · (bytes / BW_link) + latency",
+      "plainSummary": "Computes ring all-reduce communication overhead comparing NVLink (900 GB/s) vs PCIe vs Ethernet across TP degree.",
+      "flow": [
+        "Shard Layer",
+        "Local MatMul",
+        "Ring Scatter",
+        "All-Gather",
+        "Sync Barrier"
+      ],
+      "methods": [
+        "Calculate ring all-reduce traffic factor 2(N−1)/N across tensor-parallel degree N.",
+        "Contrast NVLink intra-node speed against PCIe and Ethernet interconnects.",
+        "Measure communication share vs compute time per transformer layer."
+      ],
+      "tips": [
+        "Never run high-degree Tensor Parallelism across slow Ethernet — keep TP inside one NVLink node.",
+        "Use Pipeline Parallelism (PP) across nodes where only small micro-batch activations cross.",
+        "Overlap communication with compute via sequence parallelism where supported."
+      ],
+      "paramKeys": [
+        "tp",
+        "msgMb"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "74",
+      "seq": 74,
+      "labId": "ibm-docling-document-ai",
+      "trackId": "ibm-quantum",
+      "title": "Docling Document Parsing Lab",
+      "algoId": "docling-layout-ast-parser",
+      "algoTitle": "Document Layout-Tree AST & Table-Aware Chunking Simulator",
+      "icon": "layers",
+      "accent": "sky",
+      "vizType": "treeDiagram",
+      "complexity": "O(B) layout blocks",
+      "formula": "chunks = headings + intact_tables + wrapped_paragraphs",
+      "plainSummary": "Compares naive fixed-char slicing against layout-aware Docling AST chunking that keeps tables and headings intact.",
+      "flow": [
+        "PDF Pages",
+        "OCR / Boxes",
+        "Reading Order",
+        "AST Tree",
+        "Clean Chunks"
+      ],
+      "methods": [
+        "Parse page bounding boxes into semantic Heading, Paragraph, Table, and Figure nodes.",
+        "Emit multi-row tables atomically with repeated header context so RAG never splits cells.",
+        "Measure broken-table reduction vs naive character splitting."
+      ],
+      "tips": [
+        "Keep parent section heading breadcrumbs prepended to every emitted Markdown chunk.",
+        "Convert scanned complex tables to HTML/Markdown rather than raw space-delimited text.",
+        "Check two-column PDFs carefully — reading-order errors scramble sentences."
+      ],
+      "paramKeys": [
+        "tables",
+        "preserveTables"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "75",
+      "seq": 75,
+      "labId": "ibm-granite-open-models",
+      "trackId": "ibm-quantum",
+      "title": "IBM Granite Open Models Lab",
+      "algoId": "granite-model-size-pareto",
+      "algoTitle": "Small vs Large Enterprise LLM Cost-Accuracy Pareto Frontier",
+      "icon": "prism",
+      "accent": "mint",
+      "vizType": "scatterPlot",
+      "complexity": "O(M) Pareto scan",
+      "formula": "utility = quality_score − λ · latency_ms",
+      "plainSummary": "Compares compact 2B/8B/20B Granite models against massive models on latency vs task accuracy.",
+      "flow": [
+        "Accuracy Floor",
+        "Model Fleet",
+        "Latency Cost",
+        "Pareto Hull",
+        "Select Fit"
+      ],
+      "methods": [
+        "Plot candidate model accuracy % against median generation latency (ms).",
+        "Highlight non-dominated Pareto-optimal points.",
+        "Select the smallest, fastest model clearing your accuracy floor."
+      ],
+      "tips": [
+        "Distill high-volume classification and extraction tasks onto 2B–8B open models.",
+        "Route only ambiguous hard queries (<15%) upward to frontier 70B+ endpoints.",
+        "Always benchmark latency with real prompt lengths, not synthetic 20-token checks."
+      ],
+      "paramKeys": [
+        "accFloor"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "76",
+      "seq": 76,
+      "labId": "ibm-granite-guardian",
+      "trackId": "ibm-quantum",
+      "title": "Granite Guardian Risk Checks",
+      "algoId": "guardian-risk-threshold-roc",
+      "algoTitle": "Risk-Classifier Threshold Tuning (Precision vs Recall ROC)",
+      "icon": "shield",
+      "accent": "blush",
+      "vizType": "lineChart",
+      "complexity": "O(T) threshold sweep",
+      "formula": "F1 = 2 · (Precision · Recall) / (Precision + Recall)",
+      "plainSummary": "Slides the safety risk classifier cutoff τ to trade false-positive blocks against missed harmful prompts.",
+      "flow": [
+        "Risk Prob p",
+        "Cutoff τ",
+        "TP / FP / FN",
+        "F1 Score",
+        "Optimal τ"
+      ],
+      "methods": [
+        "Evaluate precision, recall, and F1 score across classifier thresholds 0.1–0.9.",
+        "Lower τ for strict regulated domains; raise τ to reduce false user blocks.",
+        "Locate maximum F1 operating point automatically."
+      ],
+      "tips": [
+        "Log every borderline score (0.4–0.6) for human calibration labeling.",
+        "Separate hard-block safety categories from soft-warn review queues.",
+        "Calibrate probabilities with temperature scaling before picking cutoffs."
+      ],
+      "paramKeys": [
+        "thresh"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "77",
+      "seq": 77,
+      "labId": "ibm-granite-tsfm",
+      "trackId": "ibm-quantum",
+      "title": "Granite Time-Series Foundation",
+      "algoId": "tsfm-seasonal-decomposition",
+      "algoTitle": "Time-Series Trend + Seasonal + Residual Forecaster",
+      "icon": "wave",
+      "accent": "peach",
+      "vizType": "lineChart",
+      "complexity": "O(N) moving window",
+      "formula": "y(t) = Trend(t) + A · sin(2πt / P) + ε(t)",
+      "plainSummary": "Decomposes synthetic telemetry series into linear trend plus cyclic seasonality and forecasts the next horizon.",
+      "flow": [
+        "Raw Series",
+        "Trend Fit",
+        "Seasonal Sin",
+        "Residuals",
+        "Forecast"
+      ],
+      "methods": [
+        "Separate long-term slope trend from repeating weekly/daily sinusoidal seasonality.",
+        "Project future forecast intervals using combined additive components.",
+        "Measure residual anomaly spikes outside expected seasonal bands."
+      ],
+      "tips": [
+        "Always compare foundation time-series forecasts against a simple seasonal-naive baseline.",
+        "Flag anomalies on residual z-scores rather than raw absolute metric spikes.",
+        "Watch out for calendar holidays that shift periodic patterns unexpectedly."
+      ],
+      "paramKeys": [
+        "slope",
+        "amp",
+        "period"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "78",
+      "seq": 78,
+      "labId": "ibm-beeai-framework",
+      "trackId": "ibm-quantum",
+      "title": "BeeAI Multi-Agent Framework",
+      "algoId": "beeai-react-step-budget",
+      "algoTitle": "ReAct Agent Thought-Action-Observation Step Budgeter",
+      "icon": "nodes",
+      "accent": "lemon",
+      "vizType": "stateDiagram",
+      "complexity": "O(K) loop iterations",
+      "formula": "tokens = Σ_k (thought_k + action_k + obs_k) | stop if k ≥ max_iter",
+      "plainSummary": "Simulates an iterative ReAct agent loop tracking accumulated context growth across each tool observation.",
+      "flow": [
+        "Thought",
+        "Tool Action",
+        "Observation",
+        "Ctx Accum",
+        "Final Answer"
+      ],
+      "methods": [
+        "Trace each Thought → Action → Observation cycle up to configured step limit.",
+        "Accumulate quadratic context token bloat when raw tool outputs stay un-summarized.",
+        "Trigger stop-reason guard if budget expires before convergence."
+      ],
+      "tips": [
+        "Truncate bulky JSON tool observations to top-K essential fields before appending.",
+        "Cache repeated identical read calls within the same agent session.",
+        "Emit concise progress events per step so users never stare at a silent spinner."
+      ],
+      "paramKeys": [
+        "steps",
+        "obsTok"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "79",
+      "seq": 79,
+      "labId": "ibm-mcp-context-forge",
+      "trackId": "ibm-quantum",
+      "title": "IBM MCP Context Forge Gateway",
+      "algoId": "mcp-gateway-rbac-policy",
+      "algoTitle": "Federated MCP Gateway RBAC Policy-Match Evaluator",
+      "icon": "shield",
+      "accent": "sky",
+      "vizType": "barChart",
+      "complexity": "O(P) policy rules",
+      "formula": "allow = (role ∈ allowed_roles) ∧ (scope ⊇ required_scope) ∧ ¬explicit_deny",
+      "plainSummary": "Evaluates zero-trust tool access rules through a centralized federated MCP gateway.",
+      "flow": [
+        "Caller JWT",
+        "Explicit Deny",
+        "RBAC Role",
+        "Scope Check",
+        "Allow / Deny"
+      ],
+      "methods": [
+        "Evaluate explicit deny rules ahead of permissive allow statements.",
+        "Check role membership, OAuth scope intersection, and tenant quota limits.",
+        "Generate crisp audit-ready decision trace for each tool invocation."
+      ],
+      "tips": [
+        "Default-deny every newly registered MCP tool until scoped explicitly.",
+        "Issue short-lived delegated user tokens instead of shared master API keys.",
+        "Tag every gateway log line with actor, tool name, and decision rule ID."
+      ],
+      "paramKeys": [
+        "role",
+        "toolTier",
+        "explicitDeny"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "80",
+      "seq": 80,
+      "labId": "ibm-qiskit-quantum-intro",
+      "trackId": "ibm-quantum",
+      "title": "Qiskit Quantum Circuits Lab",
+      "algoId": "qiskit-bloch-sphere-gates",
+      "algoTitle": "Single-Qubit Bloch Sphere & Quantum Gate Simulator",
+      "icon": "quantum",
+      "accent": "lilac",
+      "vizType": "polarOrBloch",
+      "complexity": "O(1) unitary 2×2 matrix",
+      "formula": "|ψ⟩ = cos(θ/2)|0⟩ + e^(iφ) sin(θ/2)|1⟩ | P(|0⟩) = cos²(θ/2)",
+      "plainSummary": "Applies real quantum gates (H, X, Y, Z, Rx, Ry) to |0⟩ and updates the Bloch-sphere vector and measurement odds.",
+      "flow": [
+        "Init |0⟩",
+        "Unitary Gate",
+        "Bloch (θ, φ)",
+        "Measure Z",
+        "P(|0⟩) / P(|1⟩)"
+      ],
+      "methods": [
+        "Apply rotation matrix around the Bloch sphere axes using polar θ and azimuthal φ angles.",
+        "Compute Born-rule measurement probabilities P(|0⟩) and P(|1⟩).",
+        "Explore superposition (Hadamard), bit-flip (X), and continuous Ry/Rz rotations."
+      ],
+      "tips": [
+        "Applying two Hadamard gates back-to-back returns |0⟩ cleanly via destructive interference!",
+        "Z-gate adds phase only — Z probabilities look unchanged until followed by Hadamard.",
+        "Real NISQ qubits suffer decoherence; keep circuit depth shallow."
+      ],
+      "paramKeys": [
+        "gate",
+        "angleDeg",
+        "phaseDeg"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "81",
+      "seq": 81,
+      "labId": "ibm-instructlab-watsonx",
+      "trackId": "ibm-quantum",
+      "title": "InstructLab & watsonx SDK Lab",
+      "algoId": "instructlab-synth-diversity-score",
+      "algoTitle": "Synthetic Taxonomy Data Yield & Deduplication Quality",
+      "icon": "cube",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(S) seed tree expansion",
+      "formula": "kept = seeds · expand · (1 − dup_rate) · quality_pass",
+      "plainSummary": "Estimates high-quality unique synthetic training examples yielded from curated seed taxonomy branches.",
+      "flow": [
+        "Seed Taxonomy",
+        "Teacher Gen",
+        "Dedup Filter",
+        "Judge Filter",
+        "Fine-Tune Set"
+      ],
+      "methods": [
+        "Multiply human-curated seed examples by teacher expansion ratio.",
+        "Subtract estimated semantic near-duplicate collapse.",
+        "Retain only examples clearing automated quality grading."
+      ],
+      "tips": [
+        "Ten diverse human-crafted seeds beat 200 near-identical paraphrased seeds.",
+        "Audit synthetic data manually every 500 samples for teacher hallucination loops.",
+        "Balance skill taxonomy leaves so minority topics never vanish during training."
+      ],
+      "paramKeys": [
+        "seeds",
+        "expand",
+        "dupPct",
+        "passPct"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "82",
+      "seq": 82,
+      "labId": "aws-bedrock-agents-studio",
+      "trackId": "aws-bedrock",
+      "title": "Amazon Bedrock Samples Studio",
+      "algoId": "bedrock-action-group-router",
+      "algoTitle": "Bedrock Agent Action-Group & KB Citation Orchestrator",
+      "icon": "nodes",
+      "accent": "peach",
+      "vizType": "seqDiagram",
+      "complexity": "O(S) orchestration turns",
+      "formula": "total_ms = pre_filter + plan_llm + max(KB_ms, action_ms) + post_guard",
+      "plainSummary": "Traces an Amazon Bedrock Agent turn spanning Knowledge Base retrieval, Lambda Action Groups, and final synthesis.",
+      "flow": [
+        "User Prompt",
+        "Guardrail In",
+        "KB Vector",
+        "Action Lambda",
+        "Grounded Out"
+      ],
+      "methods": [
+        "Trace each orchestration hop across Bedrock Guardrails, Knowledge Bases, and Action Groups.",
+        "Compare parallel KB + Lambda dispatch against serial fallback.",
+        "Verify grounded citation attachment before streaming reply."
+      ],
+      "tips": [
+        "Keep OpenAPI schemas for Action Groups crisp and concise — long descriptions waste planning tokens.",
+        "Return structured error hints from Lambda so the agent can self-correct missing parameters.",
+        "Enable session attribute injection for tenant IDs instead of letting the LLM supply them."
+      ],
+      "paramKeys": [
+        "useKb",
+        "useAction",
+        "kbMs",
+        "lambdaMs"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "83",
+      "seq": 83,
+      "labId": "aws-strands-agents-lab",
+      "trackId": "aws-bedrock",
+      "title": "AWS Strands Agents SDK Lab",
+      "algoId": "strands-tool-loop-evaluator",
+      "algoTitle": "Strands Model-Driven Tool-Selection Trace Evaluator",
+      "icon": "cube",
+      "accent": "sky",
+      "vizType": "barChart",
+      "complexity": "O(T) trajectory checks",
+      "formula": "trajectory_f1 = 2 · (exact_tools) / (expected + called)",
+      "plainSummary": "Scores whether a Strands agent called the exact expected tool sequence without redundant or missing calls.",
+      "flow": [
+        "Gold Tools",
+        "Agent Trace",
+        "Set Overlap",
+        "Prec/Recall",
+        "Trajectory F1"
+      ],
+      "methods": [
+        "Compare actual tool names called during an agent trajectory against gold reference steps.",
+        "Score precision (no wasted calls), recall (nothing skipped), and harmonic F1.",
+        "Penalize excess looping when agents retry unnecessary reads."
+      ],
+      "tips": [
+        "Assert tool trajectory F1 alongside final text answer so lucky guesses still fail CI.",
+        "Keep agent toolsets focused (<12 tools per agent) for sharper selection accuracy.",
+        "Record deterministic mock tool fixtures so evals run free and fast locally."
+      ],
+      "paramKeys": [
+        "matched",
+        "extra",
+        "expected"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "84",
+      "seq": 84,
+      "labId": "aws-labs-mcp-servers",
+      "trackId": "aws-bedrock",
+      "title": "AWS Open-Source MCP Servers",
+      "algoId": "dynamodb-partition-hot-shard",
+      "algoTitle": "DynamoDB Partition-Key Consistent Hashing & Hot-Shard Lab",
+      "icon": "layers",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(R) key distribution",
+      "formula": "shard = FNV1a(partition_key) mod P | skew = max_load / avg_load",
+      "plainSummary": "Hashes partition keys across physical shards to show how poor key cardinality causes hot-partition throttling.",
+      "flow": [
+        "Write Req",
+        "Key Design",
+        "FNV Hash",
+        "Shard Map",
+        "Skew Check"
+      ],
+      "methods": [
+        "Hash simulated request keys across 8 storage partitions using FNV-1a hashing.",
+        "Compare uniform high-cardinality keys against skewed tenant-only hot keys.",
+        "Apply write-sharding suffix (key#0..N) to smooth peak WCU spikes."
+      ],
+      "tips": [
+        "Add a random suffix (#0..#7) to hot partition keys when writing high-volume telemetry.",
+        "Never use current date (YYYY-MM-DD) alone as a partition key — all writes pile on one shard.",
+        "Use Adaptive Capacity plus On-Demand only after fixing true key-design hotspots."
+      ],
+      "paramKeys": [
+        "shards",
+        "hotPct",
+        "suffixSplit"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "85",
+      "seq": 85,
+      "labId": "aws-cdk-iac-blueprints",
+      "trackId": "aws-bedrock",
+      "title": "AWS CDK Infrastructure Lab",
+      "algoId": "cdk-stack-topo-sort",
+      "algoTitle": "CDK Stack Dependency Graph & Topological Deploy Sorter",
+      "icon": "nodes",
+      "accent": "lilac",
+      "vizType": "treeDiagram",
+      "complexity": "O(V + E) Kahn topo sort",
+      "formula": "wave(v) = 1 + max_{u ∈ deps(v)} wave(u)",
+      "plainSummary": "Computes safe parallel CloudFormation deployment waves across Network, KMS, Data, API, and UI CDK stacks.",
+      "flow": [
+        "VPC + KMS",
+        "Data Layer",
+        "IAM Roles",
+        "Lambda API",
+        "CloudFront"
+      ],
+      "methods": [
+        "Model cross-stack export references as directed edges.",
+        "Execute Kahn’s topological wave scheduling to parallelize independent stacks.",
+        "Detect circular cross-stack dependency traps immediately."
+      ],
+      "tips": [
+        "Pass SSM Parameter Store paths instead of hard CloudFormation exports to cut rollback deadlocks.",
+        "Keep stateful resources (RDS, S3, KMS) isolated from volatile compute stacks.",
+        "Run cdk diff in every PR before promoting changes to staging or production."
+      ],
+      "paramKeys": [
+        "splitData",
+        "multiEnv"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "86",
+      "seq": 86,
+      "labId": "aws-sam-serverless-lab",
+      "trackId": "aws-bedrock",
+      "title": "AWS SAM Serverless Workflows",
+      "algoId": "lambda-cold-start-concurrency",
+      "algoTitle": "Lambda Cold-Start vs Provisioned Concurrency Latency Model",
+      "icon": "bolt",
+      "accent": "peach",
+      "vizType": "lineChart",
+      "complexity": "O(P) cold-share sweep",
+      "formula": "p99_eff = (1 − warm) · (init_ms + run_ms) + warm · run_ms",
+      "plainSummary": "Compares cold-start penalty probability against provisioned warm pool size and runtime footprint.",
+      "flow": [
+        "Burst Peak",
+        "Warm Pool",
+        "Cold Init",
+        "Handler Run",
+        "Cost/p99"
+      ],
+      "methods": [
+        "Calculate fraction of peak concurrent invocations hitting cold container init.",
+        "Compare JVM/Python/Node runtime cold-start duration impact.",
+        "Balance zero-cold provisioned concurrency floor against peak burst headroom."
+      ],
+      "tips": [
+        "Keep initialization logic and SDK handles outside the Lambda handler so warm containers reuse them.",
+        "Trim deployment zip size — bloated dependencies directly stretch cold-start init latency.",
+        "Reserve Provisioned Concurrency strictly for latency-sensitive voice/API paths."
+      ],
+      "paramKeys": [
+        "peakConc",
+        "provisioned",
+        "initMs"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "87",
+      "seq": 87,
+      "labId": "aws-connect-streams-js",
+      "trackId": "aws-bedrock",
+      "title": "Amazon Connect Streams JS Lab",
+      "algoId": "connect-ccp-contact-lifecycle",
+      "algoTitle": "Amazon Connect CCP Contact Lifecycle State Machine",
+      "icon": "wave",
+      "accent": "sky",
+      "vizType": "stateDiagram",
+      "complexity": "O(1) event transition",
+      "formula": "valid_next = TRANSITIONS[current_state] | ACW_cap ≤ max_wrap_sec",
+      "plainSummary": "Steps through Amazon Connect Streams JS contact events from Incoming → Connecting → Connected → ACW → Destroyed.",
+      "flow": [
+        "Incoming",
+        "Connecting",
+        "Connected",
+        "ACW Wrap",
+        "Destroyed"
+      ],
+      "methods": [
+        "Inspect exact event hooks fired by the Connect Streams JS CCP iframe.",
+        "Trigger CRM screen-pop before audio bridges on Connecting state.",
+        "Enforce bounded After-Contact Work (ACW) wrap timers to protect queue occupancy."
+      ],
+      "tips": [
+        "Always clear contact-scoped timers inside onDestroy() to prevent ghost state leaks.",
+        "Auto-wrap ACW after 30–60s so forgotten wrap tabs do not stall ready capacity.",
+        "Keep custom CCP pages lightweight and handle iframe network reconnect cleanly."
+      ],
+      "paramKeys": [
+        "phase",
+        "acwSec"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "88",
+      "seq": 88,
+      "labId": "aws-amplify-web-apps",
+      "trackId": "aws-bedrock",
+      "title": "AWS Amplify Full-Stack Lab",
+      "algoId": "cdn-edge-cache-hit-ratio",
+      "algoTitle": "CDN Edge Cache-Hit Ratio & Origin Shield Latency Lab",
+      "icon": "mint",
+      "accent": "mint",
+      "vizType": "gaugeMulti",
+      "complexity": "O(1) blended latency",
+      "formula": "avg_ms = hit · edge_ms + (1 − hit) · (edge_ms + origin_ms)",
+      "plainSummary": "Shows how edge TTL tuning and stale-while-revalidate slashes origin load and blended global page latency.",
+      "flow": [
+        "Global User",
+        "Edge POP",
+        "Hit? Return",
+        "Origin Shield",
+        "Cache Fill"
+      ],
+      "methods": [
+        "Split global requests into edge cache hits vs origin cache misses.",
+        "Calculate blended page TTFB and origin CPU relief percentage.",
+        "Display radial telemetry gauges for hit ratio, origin offload, and TTFB."
+      ],
+      "tips": [
+        "Add immutable content hashes to JS/CSS filenames and cache them for 1 year.",
+        "Keep HTML TTL short (30–120s) with stale-while-revalidate so deploys roll out fast.",
+        "Strip unnecessary query strings from cache keys to boost hit ratios dramatically."
+      ],
+      "paramKeys": [
+        "hitPct",
+        "originMs"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "89",
+      "seq": 89,
+      "labId": "aws-otel-observability",
+      "trackId": "aws-bedrock",
+      "title": "AWS OpenTelemetry Collector",
+      "algoId": "otel-tail-sampling-budget",
+      "algoTitle": "OpenTelemetry Trace Tail-Sampling Storage Optimizer",
+      "icon": "wave",
+      "accent": "sky",
+      "vizType": "barChart",
+      "complexity": "O(S) trace filter",
+      "formula": "kept = errors(100%) + slow(100%) + healthy · sample_pct",
+      "plainSummary": "Retains 100% of error and slow traces while head-sampling healthy noise to slash observability ingestion bills.",
+      "flow": [
+        "All Spans",
+        "Error Gate",
+        "Latency Gate",
+        "Sample OK",
+        "Trace Store"
+      ],
+      "methods": [
+        "Partition trace volume into error, slow-tail, and fast-healthy traffic buckets.",
+        "Retain 100% of high-signal faults and apply fractional sampling strictly to healthy spans.",
+        "Quantify exact storage volume reduction %."
+      ],
+      "tips": [
+        "Always propagate traceparent W3C headers across queues and async Lambda boundaries.",
+        "Tail-sample at the OpenTelemetry Collector gateway rather than dropping errors at the SDK.",
+        "Attach release git SHA tags to every trace for instant regression bisection."
+      ],
+      "paramKeys": [
+        "totalK",
+        "errPct",
+        "samplePct"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "90",
+      "seq": 90,
+      "labId": "aws-bedrock-eval-guardrails",
+      "trackId": "aws-bedrock",
+      "title": "Bedrock Guardrail Verification",
+      "algoId": "bedrock-pii-redaction-scanner",
+      "algoTitle": "Live PII & Secret Span Redaction Pipeline Simulator",
+      "icon": "shield",
+      "accent": "blush",
+      "vizType": "tokenRibbon",
+      "complexity": "O(N) regex/entity scan",
+      "formula": "redacted = replace_spans(text, [email, phone, ssn, key])",
+      "plainSummary": "Scans live input text in the browser to flag and mask email, phone, card/SSN, and secret-key token patterns.",
+      "flow": [
+        "Raw Prompt",
+        "Regex Pass",
+        "Entity Tag",
+        "Mask Token",
+        "Clean Output"
+      ],
+      "methods": [
+        "Tokenize sample input and match common email, phone, SSN, and API-key patterns locally.",
+        "Replace sensitive spans with typed placeholder tokens without transmitting data anywhere.",
+        "Count exact detections and inspect redaction coverage visually."
+      ],
+      "tips": [
+        "Apply PII redaction both on inbound prompts AND outbound model logs/traces.",
+        "Never rely solely on client-side checks — enforce server-side Bedrock Guardrails too.",
+        "Pair regex matchers with context-aware NER for ambiguous names or street addresses."
+      ],
+      "paramKeys": [
+        "sample",
+        "maskOn"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "91",
+      "seq": 91,
+      "labId": "ms-foundry-samples-lab",
+      "trackId": "microsoft-foundry-azure",
+      "title": "Azure AI Foundry Samples Lab",
+      "algoId": "azure-openai-tpm-bucket",
+      "algoTitle": "Azure OpenAI TPM / RPM Token-Bucket Quota Simulator",
+      "icon": "bolt",
+      "accent": "sky",
+      "vizType": "lineChart",
+      "complexity": "O(S) minute window",
+      "formula": "rpm_cap = tpm / 1000 · 6 | avail(t) = min(tpm, avail + refill) − req_tok",
+      "plainSummary": "Models Tokens-Per-Minute (TPM) refill buckets and 429 spill-over onto Provisioned or secondary region endpoints.",
+      "flow": [
+        "Incoming Req",
+        "TPM Bucket",
+        "Allow 200",
+        "Spill 429",
+        "Failover Reg"
+      ],
+      "methods": [
+        "Convert allocated TPM quota into per-second token refill capacity.",
+        "Track token drain and secondary region spillover when prompt bursts spike.",
+        "Size baseline TPM headroom cleanly above p95 minute peaks."
+      ],
+      "tips": [
+        "Set max_tokens tight on short classifiers — reserved completion tokens consume TPM up front!",
+        "Deploy multi-region round-robin routing so a single regional 429 fails over cleanly.",
+        "Cache identical system prompts and embeddings to stretch effective TPM 2–5×."
+      ],
+      "paramKeys": [
+        "tpmK",
+        "reqTok",
+        "rps"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "92",
+      "seq": 92,
+      "labId": "ms-agent-framework-lab",
+      "trackId": "microsoft-foundry-azure",
+      "title": "Microsoft Agent Framework Lab",
+      "algoId": "ms-agent-turn-policy-fsm",
+      "algoTitle": "Agent Turn-Order & Termination-Policy Controller",
+      "icon": "nodes",
+      "accent": "mint",
+      "vizType": "stateDiagram",
+      "complexity": "O(T) turn loop",
+      "formula": "halt = contains_approved_keyword ∨ (turn ≥ max_turns)",
+      "plainSummary": "Steps through Planner → Worker → Reviewer round-robin turns and tests termination condition safety.",
+      "flow": [
+        "Planner",
+        "Builder",
+        "Reviewer",
+        "Stop Check",
+        "Output"
+      ],
+      "methods": [
+        "Rotate active speaker deterministically across Planner, Builder, and Reviewer roles.",
+        "Check termination keyword approval on Reviewer turns.",
+        "Enforce hard max-turn cutoff to guarantee finite loop execution."
+      ],
+      "tips": [
+        "Always combine semantic stop-words with an explicit hard max-iteration integer cap.",
+        "Only allow the dedicated Reviewer role to emit the final APPROVED sentinel.",
+        "Persist checkpoint state between turns so crashes resume without restarting."
+      ],
+      "paramKeys": [
+        "maxTurns",
+        "approveAt"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "93",
+      "seq": 93,
+      "labId": "ms-autogen-multi-agent",
+      "trackId": "microsoft-foundry-azure",
+      "title": "AutoGen Multi-Agent Patterns",
+      "algoId": "autogen-groupchat-topology",
+      "algoTitle": "Multi-Agent Message Complexity (Star vs Mesh vs Chain)",
+      "icon": "nodes",
+      "accent": "lilac",
+      "vizType": "barChart",
+      "complexity": "O(N²) mesh vs O(N) star",
+      "formula": "mesh = N·(N−1) | star = 2·(N−1) | chain = N−1",
+      "plainSummary": "Compares message fan-out explosion across Full Mesh, Hub-and-Spoke Star, and Linear Chain agent topologies.",
+      "flow": [
+        "N Agents",
+        "Topology",
+        "Msg Edges",
+        "Token Cost",
+        "Best Pattern"
+      ],
+      "methods": [
+        "Compute exact message counts per round across Chain, Star, and Full-Mesh topologies.",
+        "Highlight quadratic context growth in un-pruned Full-Mesh group chats.",
+        "Select Hub-and-Spoke Star or Chain pipelines for predictable latency."
+      ],
+      "tips": [
+        "Avoid all-to-all broadcast group chats above 4 agents — quadratic token bills explode.",
+        "Use a thin Supervisor (Star) router passing concise summaries to leaf workers.",
+        "Linear Chains are easiest to debug, cache, and unit-test."
+      ],
+      "paramKeys": [
+        "n"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "94",
+      "seq": 94,
+      "labId": "ms-semantic-kernel-lab",
+      "trackId": "microsoft-foundry-azure",
+      "title": "Semantic Kernel Orchestration",
+      "algoId": "sk-plugin-planner-cost",
+      "algoTitle": "Semantic Kernel Plugin Filter & Execution Plan Scorer",
+      "icon": "layers",
+      "accent": "peach",
+      "vizType": "timelineGantt",
+      "complexity": "O(P) pipeline steps",
+      "formula": "total = prompt_filter + plan_gen + Σ plugin_ms + output_filter",
+      "plainSummary": "Traces middleware filter hooks around Semantic Kernel plugin invocations and highlights dominant step time.",
+      "flow": [
+        "Prompt Hook",
+        "Planner",
+        "Plugin A",
+        "Plugin B",
+        "Render Hook"
+      ],
+      "methods": [
+        "Break down plugin orchestration into middleware hooks, planner overhead, and tool execution.",
+        "Spot when planner reflection exceeds actual plugin latency.",
+        "Evaluate fast deterministic chaining vs dynamic auto-function planning."
+      ],
+      "tips": [
+        "Use middleware filters for logging, token caps, and PII checks cleanly across all plugins.",
+        "Prefer static typed pipelines over dynamic planners whenever the step order is known.",
+        "Emit OpenTelemetry spans inside each filter for automatic dashboard coverage."
+      ],
+      "paramKeys": [
+        "plugins",
+        "pluginMs"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "95",
+      "seq": 95,
+      "labId": "azure-aks-cloud-native",
+      "trackId": "microsoft-foundry-azure",
+      "title": "Azure AKS Cloud-Native AI Lab",
+      "algoId": "aks-hpa-replica-controller",
+      "algoTitle": "Kubernetes HPA Horizontal Pod Autoscaler Controller",
+      "icon": "chip",
+      "accent": "sky",
+      "vizType": "barChart",
+      "complexity": "O(1) control equation",
+      "formula": "desired = ceil(current_replicas · (current_cpu / target_cpu))",
+      "plainSummary": "Computes exact Kubernetes HPA desired replica counts with min/max clamping and 10% tolerance deadband.",
+      "flow": [
+        "Pod CPU %",
+        "Ratio Calc",
+        "10% Deadband",
+        "Min/Max Cap",
+        "Scale Event"
+      ],
+      "methods": [
+        "Apply the canonical Kubernetes HPA scaling formula with exact ceiling rounding.",
+        "Respect the built-in ±10% tolerance deadband preventing replica flapping.",
+        "Clamp final replicas between minReplicas and maxReplicas guardrails."
+      ],
+      "tips": [
+        "Always set accurate CPU/Memory requests — HPA divides usage by requests, not node size.",
+        "Use KEDA to autoscale AI workers off queue depth or Kafka lag instead of CPU alone.",
+        "Configure stabilizationWindowSeconds (e.g., 300s) on scale-down to prevent thrashing."
+      ],
+      "paramKeys": [
+        "curPods",
+        "curCpu",
+        "targetCpu",
+        "maxPods"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "96",
+      "seq": 96,
+      "labId": "azure-bicep-iac-lab",
+      "trackId": "microsoft-foundry-azure",
+      "title": "Azure Bicep IaC Templates",
+      "algoId": "bicep-whatif-diff-scanner",
+      "algoTitle": "IaC What-If Change Risk & Blast-Radius Classifier",
+      "icon": "shield",
+      "accent": "mint",
+      "vizType": "barChart",
+      "complexity": "O(R) resource actions",
+      "formula": "blast = create·1 + modify·3 + replace·10 + delete·15",
+      "plainSummary": "Scores Bicep/ARM what-if plans by weighing safe additions against risky in-place replacements and deletes.",
+      "flow": [
+        "Bicep Lint",
+        "What-If Plan",
+        "Blast Score",
+        "Destructive?",
+        "Gate Signoff"
+      ],
+      "methods": [
+        "Classify planned resources into Create, Modify, Replace, and Delete operations.",
+        "Assign weighted blast-radius penalties to destructive state changes.",
+        "Require manual approval automatically whenever any resource is replaced or deleted."
+      ],
+      "tips": [
+        "Enable deletion locks (CanNotDelete) on production storage accounts and databases.",
+        "Always inspect what-if diffs when renaming symbolic keys — renames trigger Replace!",
+        "Modularize shared VNet and identity templates with versioned ACR registries."
+      ],
+      "paramKeys": [
+        "creates",
+        "modifies",
+        "replaces",
+        "deletes"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "97",
+      "seq": 97,
+      "labId": "azure-azd-developer-cli",
+      "trackId": "microsoft-foundry-azure",
+      "title": "Azure Developer CLI (azd) Flow",
+      "algoId": "azd-provision-deploy-stages",
+      "algoTitle": "End-to-End azd Up Provision & Rollout Timing Estimator",
+      "icon": "bolt",
+      "accent": "lemon",
+      "vizType": "timelineGantt",
+      "complexity": "O(S) lifecycle phases",
+      "formula": "total = package + provision_iac + build_img + deploy + smoke_test",
+      "plainSummary": "Visualizes duration breakdown for azd up workflows contrasting cold first-provision vs incremental app redeploys.",
+      "flow": [
+        "azd Package",
+        "Provision",
+        "Image Push",
+        "App Deploy",
+        "Smoke Check"
+      ],
+      "methods": [
+        "Separate slow one-time infrastructure provisioning from rapid app-only redeploys.",
+        "Estimate container layer cache impact on daily iteration cycle time.",
+        "Highlight smoke-check verification gates before promoting traffic."
+      ],
+      "tips": [
+        "Run azd deploy (skipping provision) for 5× faster inner-loop code updates.",
+        "Keep separate dev/staging/prod env files cleanly outside version control.",
+        "Tag every deployed revision with git commit SHA for instant rollback."
+      ],
+      "paramKeys": [
+        "firstRun",
+        "cachedImg"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "98",
+      "seq": 98,
+      "labId": "azure-sdk-python-identity",
+      "trackId": "microsoft-foundry-azure",
+      "title": "Azure Python SDK & Zero-Trust",
+      "algoId": "azure-zerotrust-rbac-chain",
+      "algoTitle": "DefaultAzureCredential Chain & Zero-Trust Auth Tracer",
+      "icon": "shield",
+      "accent": "blush",
+      "vizType": "stateDiagram",
+      "complexity": "O(C) credential chain",
+      "formula": "token = first_valid([Env, WorkloadID, ManagedID, CLI, Dev])",
+      "plainSummary": "Walks through the keyless Managed Identity credential fallback chain replacing static secrets safely.",
+      "flow": [
+        "Env Check",
+        "Workload ID",
+        "Managed ID",
+        "Local CLI",
+        "Scoped Token"
+      ],
+      "methods": [
+        "Traverse DefaultAzureCredential providers in exact deterministic resolution order.",
+        "Confirm production pods authenticate via Managed/Workload Identity with zero stored keys.",
+        "Show token lifetime and least-privilege role scope binding."
+      ],
+      "tips": [
+        "Disable InteractiveBrowserCredential in headless server containers to avoid hangs.",
+        "Grant Reader/User roles at narrow resource scope rather than Subscription Owner.",
+        "Zero static secrets in git eliminates accidental leak rotation emergencies."
+      ],
+      "paramKeys": [
+        "envMode"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    },
+    {
+      "number": "99",
+      "seq": 99,
+      "labId": "azure-get-started-ai-agents",
+      "trackId": "microsoft-foundry-azure",
+      "title": "Foundry Agent Starter Blueprints",
+      "algoId": "foundry-starter-readiness-score",
+      "algoTitle": "Production AI-Agent Launch Readiness Scorecard",
+      "icon": "prism",
+      "accent": "mint",
+      "vizType": "gaugeMulti",
+      "complexity": "O(G) readiness gates",
+      "formula": "score = weighted_avg(evals, security, obs, rollback, cost_cap)",
+      "plainSummary": "Computes an interactive launch-readiness index across evals, zero-trust auth, tracing, rollback, and budget caps.",
+      "flow": [
+        "Eval Gate",
+        "Zero-Trust",
+        "OTel Trace",
+        "Rollback",
+        "Go / No-Go"
+      ],
+      "methods": [
+        "Score each of the 5 core production agent pillars from 0 to 100.",
+        "Display live radial readiness rings highlighting any weak pillar.",
+        "Enforce hard Security floor (>=80%) before issuing GO status."
+      ],
+      "tips": [
+        "Never waive security or rollback gates even when average readiness looks green.",
+        "Verify a real kill-switch / budget cap alert before exposing agents to external users.",
+        "Archive launch scorecard snapshots alongside each production release tag."
+      ],
+      "paramKeys": [
+        "evals",
+        "security",
+        "obs",
+        "rollback"
+      ],
+      "presetKeys": [
+        "basic",
+        "advanced",
+        "stress"
+      ]
+    }
+  ]
+}

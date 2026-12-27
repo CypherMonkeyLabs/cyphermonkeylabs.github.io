@@ -1,6 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { labPath } from '../src/catalog-routes.js';
+import { icon3d, flowGraph } from '../src/algo/core.js';
+import { ALGO_MAP } from '../src/algo/registry.js';
 
 const ORIGIN = 'https://cyphermonkeylabs.com';
 const TODAY = '2026-12-26';
@@ -823,10 +825,12 @@ function card99(lab, index, tracks) {
     <h3><a href="/labs/${esc(lab.id)}/">${esc(lab.title)}</a></h3>
     <p class="lab-track-line">${esc(lab.ecosystem)} · ${esc(lab.sprintPhase)}</p>
     <p class="lab-tagline">${esc(lab.tagline)}</p>
+    <span class="algo-card-badge">⚡ Live Algorithmic Lab</span>
+    <p class="algo-card-name">${esc(ALGO_MAP.get(lab.id)?.algoTitle || 'Interactive Algorithm')}</p>
     <div class="lab-tags">${tags.map((tag) => `<span class="lab-tag">${esc(tag)}</span>`).join('')}</div>
     <div class="lab-card-foot">
       <span>${esc(lab.level)} · ${esc(lab.time)} · ${refCount} ${refCount === 1 ? 'ref' : 'refs'}</span>
-      <a href="/labs/${esc(lab.id)}/">${status === 'live' ? 'Open lab →' : 'View blueprint →'}</a>
+      <a href="/labs/${esc(lab.id)}/">Run algo lab →</a>
     </div>
   </article>`;
 }
@@ -990,14 +994,18 @@ function labsPage99(catalog) {
   const soonPct = Math.round((totals.comingSoon / totals.all) * 100);
   const body = `
     <link rel="stylesheet" href="/assets/css/studio-99.css">
+    <link rel="stylesheet" href="/assets/css/algo-labs.css">
     <section class="studio-hero">
       <div class="studio-hero-grid">
         <div>
-          <p class="studio-kicker"><span class="studio-dot" aria-hidden="true"></span>${esc(catalog.sprintWindow)}</p>
+          <p class="studio-kicker"><span class="studio-dot" aria-hidden="true"></span>${esc(catalog.sprintWindow)} · 99/99 Live Algorithmic Labs</p>
           <h1>99-Lab &amp; 99-Topic Global Studio</h1>
           <div class="prism-rule" aria-hidden="true"></div>
           <p class="lede">Every lab from live flagship voice &amp; CCaaS sandboxes to Anthropic DevOps, OpenAI Codex, xAI &amp; SpaceX mission telemetry, Hugging Face OSS, NVIDIA accelerated compute, IBM Quantum, AWS Bedrock, and Microsoft Foundry — grounded in 115 HTTP-verified public GitHub repos.</p>
           ${regionsHtml()}
+          <nav class="algo-track-bar" aria-label="Sorted track jump bar">
+            ${[...tracks].sort((a, b) => a.shortTitle.localeCompare(b.shortTitle)).map((t) => `<a class="algo-nav-pill" href="/labs/?domain=${encodeURIComponent(t.id)}">${esc(t.shortTitle)}</a>`).join('')}
+          </nav>
         </div>
         <div class="hero-orb-panel" aria-label="99-Lab catalog status rings">
           <div class="orb-stat"><div class="ring-meter ring-all" style="--pct:100%"><span>${totals.all}</span></div><strong>Total Catalog</strong><small>Indexed 01–99</small></div>
@@ -1086,52 +1094,127 @@ function labsPage99(catalog) {
 
 function labPage99(lab, index, catalog) {
   const { tracks, labs: all99 } = catalog;
+  const algo = ALGO_MAP.get(lab.id);
+  if (!algo) throw new Error(`Missing algo solver for lab ${lab.id}`);
   const swatch = trackSwatch(lab.trackId, tracks);
   const isLive = lab.status === 'live';
+  const prevLab = index > 0 ? all99[index - 1] : null;
+  const nextLab = index < all99.length - 1 ? all99[index + 1] : null;
   const related = all99.filter((item) => item.trackId === lab.trackId && item.id !== lab.id).slice(0, 4);
+  const sortedTracks = [...tracks].sort((a, b) => a.shortTitle.localeCompare(b.shortTitle));
+  const jumpOptions = sortedTracks.map((t) => {
+    const tLabs = all99.filter((item) => item.trackId === t.id).sort((a, b) => a.seq - b.seq);
+    return `<optgroup label="${esc(t.shortTitle)}">${tLabs.map((item) => `<option value="/labs/${esc(item.id)}/"${item.id === lab.id ? ' selected' : ''}>${esc(item.number)} · ${esc(item.title)}</option>`).join('')}</optgroup>`;
+  }).join('');
   const sources = (lab.sources || []).map((source) => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a></li>`).join('');
   const vendors = (lab.vendorsReferenced || []).join(', ');
+  const cfgJson = JSON.stringify({
+    labId: lab.id,
+    number: lab.number,
+    algoId: algo.algoId,
+    trackId: lab.trackId,
+    prev: prevLab ? `/labs/${prevLab.id}/` : null,
+    next: nextLab ? `/labs/${nextLab.id}/` : null,
+  }).replace(/</g, '\u003c');
+
   const body = `
     <link rel="stylesheet" href="/assets/css/studio-99.css">
+    <link rel="stylesheet" href="/assets/css/algo-labs.css">
+    <nav class="algo-sorted-nav" aria-label="Sorted lab navigation menu">
+      <div class="algo-nav-group">
+        <a class="algo-nav-pill" href="/labs/">← 99 Labs</a>
+        <select id="algo-track-jump" class="algo-nav-select" aria-label="Jump to any of the 99 labs sorted by track">${jumpOptions}</select>
+      </div>
+      <div class="algo-nav-group">
+        <a class="algo-nav-pill" href="#playground">Playground</a>
+        <a class="algo-nav-pill" href="#visual-flow">Flow</a>
+        <a class="algo-nav-pill" href="#methods">Methods</a>
+        <a class="algo-nav-pill" href="#tips">Tips</a>
+        <a class="algo-nav-pill" href="#sources">Sources</a>
+        ${prevLab ? `<a class="algo-nav-pill" href="/labs/${esc(prevLab.id)}/">‹ ${esc(prevLab.number)}</a>` : ''}
+        ${nextLab ? `<a class="algo-nav-pill" href="/labs/${esc(nextLab.id)}/">${esc(nextLab.number)} ›</a>` : ''}
+      </div>
+    </nav>
     <article class="prose">
       <div class="lab-detail-hero edge-${swatch}">
         <div class="lab-card-top">
           <span class="lab-num">LAB ${esc(lab.number)} OF 99</span>
-          <span class="status-badge status-${esc(lab.status)}">${esc(STATUS_LABELS[lab.status] || lab.status)} · ${esc(lab.sprintPhase)}</span>
+          <div class="algo-actions-row">
+            <span class="algo-live-pill">⚡ Live Algorithmic Lab</span>
+            <span class="status-badge status-${esc(lab.status)}">${esc(STATUS_LABELS[lab.status] || lab.status)} · ${esc(lab.sprintPhase)}</span>
+          </div>
         </div>
-        <div class="eco-mascot-row" style="margin-top:.65rem">
-          <img class="eco-mascot" src="${trackMascot(lab.trackId)}" alt="" width="44" height="44">
-          <span class="eco-idx">${esc(lab.trackTitle)}</span>
+        <div class="algo-hero-row">
+          ${icon3d(algo.icon, algo.accent, lab.id)}
+          <div>
+            <div class="eco-mascot-row" style="margin:0 0 .25rem">
+              <img class="eco-mascot" src="${trackMascot(lab.trackId)}" alt="" width="28" height="28">
+              <span class="eco-idx">${esc(lab.trackTitle)}</span>
+            </div>
+            <h1 style="margin:0">${esc(lab.title)}</h1>
+          </div>
         </div>
-        <h1>${esc(lab.title)}</h1>
         <p class="lede">${esc(lab.tagline)}</p>
-        <p class="meta"><span>Level ${esc(lab.level)}</span><span>${esc(lab.time)}</span><span>${esc(lab.ecosystem)}</span></p>
+        <p class="meta"><span>Level ${esc(lab.level)}</span><span>${esc(lab.time)}</span><span>${esc(lab.ecosystem)}</span><span>${esc(algo.complexity)}</span></p>
         <p>${esc(lab.summary)}</p>
-        <p>
+        <div class="algo-actions-row">
+          <a class="btn-primary" href="#playground">Launch algorithmic playground ↓</a>
           ${isLive
-            ? `<a class="btn-primary" href="${esc(lab.url)}">Open the live free lab</a> <a class="btn" href="${esc(lab.repo)}" target="_blank" rel="noopener noreferrer">Source repository ↗</a>`
-            : `<a class="btn-primary" href="${esc(lab.repo)}" target="_blank" rel="noopener noreferrer">Official reference repo ↗</a> <a class="btn" href="/labs/?track=${encodeURIComponent(lab.trackId)}">Back to track →</a>`
+            ? `<a class="btn" href="${esc(lab.url)}">Open live free campus</a> <a class="btn" href="${esc(lab.repo)}" target="_blank" rel="noopener noreferrer">Source repo ↗</a>`
+            : `<a class="btn" href="${esc(lab.repo)}" target="_blank" rel="noopener noreferrer">Official reference repo ↗</a>`
           }
+          <a class="btn" href="/labs/?domain=${encodeURIComponent(lab.trackId)}">Track labs →</a>
           <button type="button" class="btn" data-bookmark="${esc(lab.id)}" aria-pressed="false">Bookmark</button>
-        </p>
+        </div>
       </div>
+
+      <section id="algo-lab-root" aria-label="Interactive algorithmic simulation">
+        <noscript>
+          <div class="algo-workbench">
+            <h2>${esc(algo.algoTitle)}</h2>
+            <p>${esc(algo.plainSummary)}</p>
+            <p class="algo-formula-pill">${esc(algo.complexity)} · ${esc(algo.formula)}</p>
+            <p>Enable JavaScript to run live interactive sliders, presets, Basic/Advanced mode, and dynamic SVG visualizations.</p>
+          </div>
+        </noscript>
+      </section>
+      <script type="application/json" id="algo-lab-config">${cfgJson}</script>
+
+      <section id="visual-flow" class="algo-info-card" style="margin:1.25rem 0">
+        <h2>Visual Architecture &amp; Algorithm Flow</h2>
+        <div id="algo-flow-svg" class="algo-svg-wrap">${flowGraph({ title: `${algo.algoTitle} — Pipeline Flow`, nodes: algo.flow })}</div>
+      </section>
+
+      <div class="algo-cards-row">
+        <section id="methods" class="algo-info-card">
+          <h2>Methods &amp; Complexity</h2>
+          <ol>${algo.methods.map((m) => `<li>${esc(m)}</li>`).join('')}</ol>
+          <span class="algo-formula-pill">${esc(algo.complexity)} · ${esc(algo.formula)}</span>
+        </section>
+        <section id="tips" class="algo-info-card algo-tips">
+          <h2>Tips &amp; Tricks</h2>
+          <ul>${algo.tips.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+        </section>
+      </div>
+
       <h2>What you practice</h2>
       <div class="lab-tags">${(lab.tags || []).map((tag) => `<span class="lab-tag">${esc(tag.replaceAll('-', ' '))}</span>`).join('')}</div>
-      <h2>Verified official sources</h2>
+      <h2 id="sources">Verified official sources</h2>
       <ul>${sources}</ul>
-      ${!isLive ? `<p><strong>2027 Sprint status:</strong> This module is staged as <em>${esc(STATUS_LABELS[lab.status])}</em> for <em>${esc(lab.sprintPhase)}</em> of the 90-day 2027 sprint. Start exploring immediately with the verified official repositories linked above.</p>` : ''}
+      ${!isLive ? `<p><strong>2027 Sprint status:</strong> Live algorithmic playground runs right here today! Full companion campus assets are staged as <em>${esc(STATUS_LABELS[lab.status])}</em> for <em>${esc(lab.sprintPhase)}</em> of the 90-day 2027 sprint.</p>` : ''}
       ${vendors ? `<p>Names referenced: ${esc(vendors)}. ${esc(DISCLAIMER)}</p>` : `<p>${esc(DISCLAIMER)}</p>`}
       <p>This is independent community practice, not official vendor training. ${esc(FREE)}</p>
-      ${related.length ? `<h2>More in ${esc(lab.trackTitle)}</h2><ul>${related.map((item) => `<li><a href="/labs/${esc(item.id)}/">LAB ${esc(item.number)} · ${esc(item.title)}</a> (${esc(STATUS_LABELS[item.status])})</li>`).join('')}</ul>` : ''}
-      <p><a href="/labs/">← Back to all 99 labs</a></p>
+      ${related.length ? `<h2>More in ${esc(lab.trackTitle)}</h2><ul>${related.map((item) => `<li><a href="/labs/${esc(item.id)}/">LAB ${esc(item.number)} · ${esc(item.title)}</a> (${esc(ALGO_MAP.get(item.id)?.algoTitle || 'Live Algo Lab')})</li>`).join('')}</ul>` : ''}
+      <p><a href="/labs/">← Back to all 99 algorithmic labs</a></p>
     </article>`;
   return layout({
     title: `LAB ${lab.number} · ${lab.title} · CypherMonkey Labs`,
-    description: lab.tagline,
+    description: `${lab.tagline} — ${algo.algoTitle}`,
     canonical: `${ORIGIN}/labs/${lab.id}/`,
     body,
     current: 'labs',
     labId: lab.id,
+    scripts: '<script type="module" src="/assets/js/algo-labs.js"></script>',
     csp: CSP_PAGE,
   });
 }

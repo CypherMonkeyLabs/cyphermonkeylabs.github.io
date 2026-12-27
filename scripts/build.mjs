@@ -11,6 +11,7 @@ await esbuild.build({
     shell: 'src/shell.js',
     garden: 'src/garden.js',
     community: 'src/community.js',
+    'algo-labs': 'src/algo/index.js',
   },
   bundle: true,
   format: 'esm',

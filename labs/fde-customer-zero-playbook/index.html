@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>LAB 18 · FDE Field Discovery Playbook · CypherMonkey Labs</title>
-<meta name="description" content="Turn messy problem statements into crisp system diagrams, SLIs, and launch gates.">
+<meta name="description" content="Turn messy problem statements into crisp system diagrams, SLIs, and launch gates. — Customer-Zero Discovery Risk-Priority Matrix (Likelihood × Blast)">
 <link rel="canonical" href="https://cyphermonkeylabs.com/labs/fde-customer-zero-playbook/">
 <meta name="theme-color" id="theme-color" content="#FFFDF7">
 <meta name="color-scheme" content="light">
@@ -13,13 +13,13 @@
 <meta name="cml-contact-endpoint" content="https://contact.cyphermonkeylabs.com">
 <meta name="cml-turnstile-sitekey" content="0x4AAAAAAFX-0D95hXYzwVx-">
 <meta property="og:title" content="LAB 18 · FDE Field Discovery Playbook · CypherMonkey Labs">
-<meta property="og:description" content="Turn messy problem statements into crisp system diagrams, SLIs, and launch gates.">
+<meta property="og:description" content="Turn messy problem statements into crisp system diagrams, SLIs, and launch gates. — Customer-Zero Discovery Risk-Priority Matrix (Likelihood × Blast)">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cyphermonkeylabs.com/labs/fde-customer-zero-playbook/">
 <meta property="og:image" content="https://cyphermonkeylabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LAB 18 · FDE Field Discovery Playbook · CypherMonkey Labs">
-<meta name="twitter:description" content="Turn messy problem statements into crisp system diagrams, SLIs, and launch gates.">
+<meta name="twitter:description" content="Turn messy problem statements into crisp system diagrams, SLIs, and launch gates. — Customer-Zero Discovery Risk-Priority Matrix (Likelihood × Blast)">
 <meta name="twitter:image" content="https://cyphermonkeylabs.com/og.png">
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -45,34 +45,109 @@
 <div class="frame">
   <main id="main" class="page-main" tabindex="-1" data-pagefind-body>
     <link rel="stylesheet" href="/assets/css/studio-99.css">
+    <link rel="stylesheet" href="/assets/css/algo-labs.css">
+    <nav class="algo-sorted-nav" aria-label="Sorted lab navigation menu">
+      <div class="algo-nav-group">
+        <a class="algo-nav-pill" href="/labs/">← 99 Labs</a>
+        <select id="algo-track-jump" class="algo-nav-select" aria-label="Jump to any of the 99 labs sorted by track"><optgroup label="Anthropic &amp; DevOps"><option value="/labs/claude-code-devops-workflows/">25 · Claude Code DevOps Workflows</option><option value="/labs/mcp-server-engineering/">26 · MCP Server Engineering Studio</option><option value="/labs/anthropic-agent-skills/">27 · Agent Skills &amp; Playbook Design</option><option value="/labs/mcp-python-sdk-lab/">28 · MCP Python SDK Deep Dive</option><option value="/labs/mcp-typescript-sdk-lab/">29 · MCP TypeScript SDK Lab</option><option value="/labs/anthropic-cookbooks-lab/">30 · Anthropic Cookbooks Patterns</option><option value="/labs/anthropic-sdk-python-lab/">31 · Anthropic Python SDK Mastery</option><option value="/labs/anthropic-sdk-ts-lab/">32 · Anthropic TypeScript SDK Lab</option><option value="/labs/anthropic-evals-safety/">33 · Anthropic Evals &amp; Guardrails</option><option value="/labs/gitops-argocd-agent-delivery/">34 · GitOps Agent Delivery (Argo CD)</option></optgroup><optgroup label="AWS &amp; Bedrock"><option value="/labs/aws-bedrock-agents-studio/">82 · Amazon Bedrock Samples Studio</option><option value="/labs/aws-strands-agents-lab/">83 · AWS Strands Agents SDK Lab</option><option value="/labs/aws-labs-mcp-servers/">84 · AWS Open-Source MCP Servers</option><option value="/labs/aws-cdk-iac-blueprints/">85 · AWS CDK Infrastructure Lab</option><option value="/labs/aws-sam-serverless-lab/">86 · AWS SAM Serverless Workflows</option><option value="/labs/aws-connect-streams-js/">87 · Amazon Connect Streams JS Lab</option><option value="/labs/aws-amplify-web-apps/">88 · AWS Amplify Full-Stack Lab</option><option value="/labs/aws-otel-observability/">89 · AWS OpenTelemetry Collector</option><option value="/labs/aws-bedrock-eval-guardrails/">90 · Bedrock Guardrail Verification</option></optgroup><optgroup label="Azure &amp; Foundry"><option value="/labs/ms-foundry-samples-lab/">91 · Azure AI Foundry Samples Lab</option><option value="/labs/ms-agent-framework-lab/">92 · Microsoft Agent Framework Lab</option><option value="/labs/ms-autogen-multi-agent/">93 · AutoGen Multi-Agent Patterns</option><option value="/labs/ms-semantic-kernel-lab/">94 · Semantic Kernel Orchestration</option><option value="/labs/azure-aks-cloud-native/">95 · Azure AKS Cloud-Native AI Lab</option><option value="/labs/azure-bicep-iac-lab/">96 · Azure Bicep IaC Templates</option><option value="/labs/azure-azd-developer-cli/">97 · Azure Developer CLI (azd) Flow</option><option value="/labs/azure-sdk-python-identity/">98 · Azure Python SDK &amp; Zero-Trust</option><option value="/labs/azure-get-started-ai-agents/">99 · Foundry Agent Starter Blueprints</option></optgroup><optgroup label="FDE &amp; Applied Sci"><option value="/labs/ai-lab/">13 · AI Lab</option><option value="/labs/python-lab/">14 · Python Lab</option><option value="/labs/ba-lab/">15 · BA Lab</option><option value="/labs/gemini-gems/">16 · Gemini Gems Gallery</option><option value="/labs/sutra-nexus/">17 · Sutra Nexus</option><option value="/labs/fde-customer-zero-playbook/" selected>18 · FDE Field Discovery Playbook</option><option value="/labs/eval-harness-red-team/">19 · Eval Harness &amp; Red-Team Lab</option><option value="/labs/otel-production-cutover/">20 · OpenTelemetry Cutover Studio</option><option value="/labs/scientific-computing-workflows/">21 · Applied Scientific Computing Lab</option><option value="/labs/zero-trust-supply-chain/">22 · Supply-Chain Signing &amp; Cosign</option><option value="/labs/systems-reliability-chaos/">23 · Reliability &amp; Failure Drills</option><option value="/labs/applied-rag-verification/">24 · Grounded RAG &amp; Citation Audit</option></optgroup><optgroup label="Hugging Face OSS"><option value="/labs/hf-transformers-studio/">54 · Transformers Core Pipeline Lab</option><option value="/labs/hf-smolagents-lab/">55 · SmolAgents Code-First Agents</option><option value="/labs/hf-diffusers-visual-lab/">56 · Diffusers Visual Generation Lab</option><option value="/labs/hf-gradio-interactive-apps/">57 · Gradio Interactive AI Demos</option><option value="/labs/hf-datasets-curation/">58 · Datasets Curation &amp; Streaming</option><option value="/labs/hf-peft-lora-finetune/">59 · PEFT &amp; LoRA Fine-Tuning Lab</option><option value="/labs/hf-trl-alignment-lab/">60 · TRL Alignment &amp; DPO Lab</option><option value="/labs/vllm-high-throughput-serving/">61 · vLLM PagedAttention Serving</option><option value="/labs/hf-tgi-production-lab/">62 · Text Generation Inference Lab</option><option value="/labs/hf-open-eval-leaderboards/">63 · Open Eval Leaderboard Design</option></optgroup><optgroup label="IBM &amp; Quantum"><option value="/labs/ibm-docling-document-ai/">74 · Docling Document Parsing Lab</option><option value="/labs/ibm-granite-open-models/">75 · IBM Granite Open Models Lab</option><option value="/labs/ibm-granite-guardian/">76 · Granite Guardian Risk Checks</option><option value="/labs/ibm-granite-tsfm/">77 · Granite Time-Series Foundation</option><option value="/labs/ibm-beeai-framework/">78 · BeeAI Multi-Agent Framework</option><option value="/labs/ibm-mcp-context-forge/">79 · IBM MCP Context Forge Gateway</option><option value="/labs/ibm-qiskit-quantum-intro/">80 · Qiskit Quantum Circuits Lab</option><option value="/labs/ibm-instructlab-watsonx/">81 · InstructLab &amp; watsonx SDK Lab</option></optgroup><optgroup label="NVIDIA AI Infra"><option value="/labs/nvidia-nim-deploy-lab/">64 · NVIDIA NIM Deployment Studio</option><option value="/labs/nvidia-nemo-guardrails/">65 · NeMo Guardrails Safety Rails</option><option value="/labs/nvidia-nemo-speech-llm/">66 · NeMo Speech &amp; LLM Framework</option><option value="/labs/nvidia-tensorrt-llm/">67 · TensorRT-LLM Optimization Lab</option><option value="/labs/nvidia-cuda-samples-lab/">68 · CUDA Parallel Basics Lab</option><option value="/labs/nvidia-triton-inference/">69 · Triton Inference Server Lab</option><option value="/labs/nvidia-bionemo-applied-sci/">70 · BioNeMo Life Sciences Lab</option><option value="/labs/nvidia-isaac-physical-ai/">71 · Isaac Lab Physical AI &amp; Robotics</option><option value="/labs/nvidia-rapids-cudf-lab/">72 · RAPIDS cuDF Data Acceleration</option><option value="/labs/nvidia-megatron-lm-scale/">73 · Megatron-LM Distributed Scale</option></optgroup><optgroup label="Omnichannel &amp; CCaaS"><option value="/labs/uc/">01 · Unified Communications Lab</option><option value="/labs/sip-universe/">02 · SIP Universe</option><option value="/labs/amazon-connect/">03 · Amazon Connect Lab</option><option value="/labs/microsoft-voice-cc/">04 · Microsoft Voice &amp; Contact Center Lab</option><option value="/labs/webex/">05 · Webex Lab</option><option value="/labs/five9/">06 · Five9 Lab</option><option value="/labs/genesys-cloud/">07 · Genesys Cloud Lab</option><option value="/labs/nice-cxone/">08 · NICE CXone Lab</option><option value="/labs/zoom-talkdesk-avaya/">09 · Zoom, Talkdesk and Avaya Lab</option><option value="/labs/cpaas/">10 · CPaaS Lab</option><option value="/labs/livekit-voice-agents/">11 · LiveKit Realtime Voice Agents</option><option value="/labs/pipecat-omnichannel-qa/">12 · Pipecat Omnichannel Voice QA</option></optgroup><optgroup label="OpenAI &amp; Codex"><option value="/labs/openai-agents-sdk-lab/">35 · OpenAI Agents SDK Lab</option><option value="/labs/openai-codex-cli-workflows/">36 · OpenAI Codex CLI Studio</option><option value="/labs/openai-evals-benchmark/">37 · OpenAI Evals Framework Lab</option><option value="/labs/openai-realtime-voice/">38 · OpenAI Realtime Voice Console</option><option value="/labs/openai-cookbook-studio/">39 · OpenAI Cookbook Engineering</option><option value="/labs/openai-python-sdk-lab/">40 · OpenAI Python SDK Patterns</option><option value="/labs/openai-swarm-ergonomics/">41 · Lightweight Handoff Patterns</option><option value="/labs/openai-whisper-asr/">42 · Whisper Speech Recognition Lab</option><option value="/labs/openai-tiktoken-budgets/">43 · Tiktoken &amp; Context Budgeting</option><option value="/labs/openai-structured-contracts/">44 · Structured JSON Contract Lab</option></optgroup><optgroup label="xAI &amp; SpaceX"><option value="/labs/xai-grok-sdk-studio/">45 · xAI Grok SDK &amp; Tooling Lab</option><option value="/labs/spacex-telemetry-dashboard/">46 · Mission-Control Telemetry UI</option><option value="/labs/xai-grok1-architecture/">47 · Grok-1 Open Weights Architecture</option><option value="/labs/nasa-fprime-flight-software/">48 · Flight Software (NASA F Prime)</option><option value="/labs/kafka-realtime-telemetry/">49 · Kafka Event Streaming Pipelines</option><option value="/labs/flink-stream-analytics/">50 · Flink Stateful Stream Analytics</option><option value="/labs/spacex-mission-checklists/">51 · Aerospace Go/No-Go Release Gates</option><option value="/labs/xai-cookbook-multimodal/">52 · xAI Cookbook Multimodal Lab</option><option value="/labs/high-throughput-data-indexing/">53 · Local-First File &amp; Media Indexing</option></optgroup></select>
+      </div>
+      <div class="algo-nav-group">
+        <a class="algo-nav-pill" href="#playground">Playground</a>
+        <a class="algo-nav-pill" href="#visual-flow">Flow</a>
+        <a class="algo-nav-pill" href="#methods">Methods</a>
+        <a class="algo-nav-pill" href="#tips">Tips</a>
+        <a class="algo-nav-pill" href="#sources">Sources</a>
+        <a class="algo-nav-pill" href="/labs/sutra-nexus/">‹ 17</a>
+        <a class="algo-nav-pill" href="/labs/eval-harness-red-team/">19 ›</a>
+      </div>
+    </nav>
     <article class="prose">
       <div class="lab-detail-hero edge-lilac">
         <div class="lab-card-top">
           <span class="lab-num">LAB 18 OF 99</span>
-          <span class="status-badge status-in-sprint">In Sprint · Days 1–30</span>
+          <div class="algo-actions-row">
+            <span class="algo-live-pill">⚡ Live Algorithmic Lab</span>
+            <span class="status-badge status-in-sprint">In Sprint · Days 1–30</span>
+          </div>
         </div>
-        <div class="eco-mascot-row" style="margin-top:.65rem">
-          <img class="eco-mascot" src="/assets/mascot/inventor.svg" alt="" width="44" height="44">
-          <span class="eco-idx">Forward Deployment &amp; Applied Sciences</span>
+        <div class="algo-hero-row">
+          <svg class="algo-icon-3d" viewBox="0 0 64 64" width="56" height="56" aria-hidden="true">
+    <defs>
+      <linearGradient id="g3d-fdecustomerzeroplaybook-a" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFD3A8"/>
+        <stop offset="55%" stop-color="#F97316"/>
+        <stop offset="100%" stop-color="#FFF1A6"/>
+      </linearGradient>
+      <linearGradient id="g3d-fdecustomerzeroplaybook-b" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFD3A8"/>
+        <stop offset="100%" stop-color="#F97316"/>
+      </linearGradient>
+    </defs>
+    <rect x="6" y="10" width="52" height="48" rx="16" fill="#F97316" fill-opacity="0.18"/>
+    <rect x="4" y="4" width="56" height="54" rx="17" fill="url(#g3d-fdecustomerzeroplaybook-a)" stroke="#FFFFFF" stroke-width="2.5"/>
+    <path d="M12 14 Q32 4 52 14" fill="none" stroke="#FFFFFF" stroke-opacity="0.65" stroke-width="3" stroke-linecap="round"/>
+    <path d="M32 14 L48 20 V33 C48 43 40 49 32 52 C24 49 16 43 16 33 V20 Z" fill="#FFFFFF" fill-opacity="0.88" stroke="#F97316" stroke-width="2"/><path d="M25 32 L30 37 L40 26" fill="none" stroke="#F97316" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+          <div>
+            <div class="eco-mascot-row" style="margin:0 0 .25rem">
+              <img class="eco-mascot" src="/assets/mascot/inventor.svg" alt="" width="28" height="28">
+              <span class="eco-idx">Forward Deployment &amp; Applied Sciences</span>
+            </div>
+            <h1 style="margin:0">FDE Field Discovery Playbook</h1>
+          </div>
         </div>
-        <h1>FDE Field Discovery Playbook</h1>
         <p class="lede">Turn messy problem statements into crisp system diagrams, SLIs, and launch gates.</p>
-        <p class="meta"><span>Level navigator</span><span>2 hours</span><span>FDE &amp; Applied Sciences</span></p>
+        <p class="meta"><span>Level navigator</span><span>2 hours</span><span>FDE &amp; Applied Sciences</span><span>O(R) risk ranking</span></p>
         <p>Walk through a structured Forward Deployment Engineer field loop: scoping constraints, drafting architecture decision records, aligning teams on measurable goals, and planning safe rollback checkpoints.</p>
-        <p>
-          <a class="btn-primary" href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">Official reference repo ↗</a> <a class="btn" href="/labs/?track=fde-applied-sciences">Back to track →</a>
+        <div class="algo-actions-row">
+          <a class="btn-primary" href="#playground">Launch algorithmic playground ↓</a>
+          <a class="btn" href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">Official reference repo ↗</a>
+          <a class="btn" href="/labs/?domain=fde-applied-sciences">Track labs →</a>
           <button type="button" class="btn" data-bookmark="fde-customer-zero-playbook" aria-pressed="false">Bookmark</button>
-        </p>
+        </div>
       </div>
+
+      <section id="algo-lab-root" aria-label="Interactive algorithmic simulation">
+        <noscript>
+          <div class="algo-workbench">
+            <h2>Customer-Zero Discovery Risk-Priority Matrix (Likelihood × Blast)</h2>
+            <p>Maps deployment risks onto a Likelihood vs Blast-Radius quadrant to prioritize mitigation before Day-1 launch.</p>
+            <p class="algo-formula-pill">O(R) risk ranking · RPN = Likelihood(1–5) × Impact(1–5) × (6 − Detectability(1–5))</p>
+            <p>Enable JavaScript to run live interactive sliders, presets, Basic/Advanced mode, and dynamic SVG visualizations.</p>
+          </div>
+        </noscript>
+      </section>
+      <script type="application/json" id="algo-lab-config">{"labId":"fde-customer-zero-playbook","number":"18","algoId":"fde-risk-priority-scatter","trackId":"fde-applied-sciences","prev":"/labs/sutra-nexus/","next":"/labs/eval-harness-red-team/"}</script>
+
+      <section id="visual-flow" class="algo-info-card" style="margin:1.25rem 0">
+        <h2>Visual Architecture &amp; Algorithm Flow</h2>
+        <div id="algo-flow-svg" class="algo-svg-wrap"><svg class="algo-svg" viewBox="0 0 680 132" role="img" aria-label="Customer-Zero Discovery Risk-Priority Matrix (Likelihood × Blast) — Pipeline Flow" xmlns="http://www.w3.org/2000/svg">
+    <rect x="0" y="0" width="680" height="132" rx="16" fill="#FFFDF7" stroke="#DCE4F2" stroke-width="1.5"/>
+    <defs><marker id="flArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#5B4BDB"/></marker></defs><text x="16" y="23" font-size="12" font-weight="700" fill="#1F2A44">Customer-Zero Discovery Risk-Priority Matrix (Likelihood × Blast) — Pipeline Flow</text><rect x="20" y="40" width="105.6" height="68" rx="12" fill="#D9C8FF" fill-opacity="0.72" stroke="#5B4BDB" stroke-width="1.8"/><text x="72.8" y="68" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1F2A44">Stakeholders</text><text x="72.8" y="88" text-anchor="middle" font-size="9.5" fill="#4A5470">Stage 1</text><line x1="127.6" y1="74" x2="151.6" y2="74" stroke="#5B4BDB" stroke-width="2" marker-end="url(#flArr)"/><rect x="153.6" y="40" width="105.6" height="68" rx="12" fill="#B5DEFF" fill-opacity="0.72" stroke="#3B82F6" stroke-width="1.8"/><text x="206.4" y="68" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1F2A44">Risk Catalog</text><text x="206.4" y="88" text-anchor="middle" font-size="9.5" fill="#4A5470">Stage 2</text><line x1="261.2" y1="74" x2="285.2" y2="74" stroke="#5B4BDB" stroke-width="2" marker-end="url(#flArr)"/><rect x="287.2" y="40" width="105.6" height="68" rx="12" fill="#B8F0D2" fill-opacity="0.72" stroke="#10B981" stroke-width="1.8"/><text x="340" y="68" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1F2A44">RPN Formula</text><text x="340" y="88" text-anchor="middle" font-size="9.5" fill="#4A5470">Stage 3</text><line x1="394.8" y1="74" x2="418.8" y2="74" stroke="#5B4BDB" stroke-width="2" marker-end="url(#flArr)"/><rect x="420.8" y="40" width="105.6" height="68" rx="12" fill="#FFD3A8" fill-opacity="0.72" stroke="#F97316" stroke-width="1.8"/><text x="473.6" y="68" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1F2A44">Quadrant Map</text><text x="473.6" y="88" text-anchor="middle" font-size="9.5" fill="#4A5470">Stage 4</text><line x1="528.4" y1="74" x2="552.4" y2="74" stroke="#5B4BDB" stroke-width="2" marker-end="url(#flArr)"/><rect x="554.4" y="40" width="105.6" height="68" rx="12" fill="#FFB3C7" fill-opacity="0.72" stroke="#EC4899" stroke-width="1.8"/><text x="607.2" y="68" text-anchor="middle" font-size="11.2" font-weight="700" fill="#1F2A44">Mitigation</text><text x="607.2" y="88" text-anchor="middle" font-size="9.5" fill="#4A5470">Stage 5</text>
+  </svg></div>
+      </section>
+
+      <div class="algo-cards-row">
+        <section id="methods" class="algo-info-card">
+          <h2>Methods &amp; Complexity</h2>
+          <ol><li>Score each production deployment risk by likelihood, blast radius, and detectability.</li><li>Project active risks onto the Likelihood × Impact matrix scaled by mitigation control.</li><li>Rank top blockers requiring pre-cutover sign-off.</li></ol>
+          <span class="algo-formula-pill">O(R) risk ranking · RPN = Likelihood(1–5) × Impact(1–5) × (6 − Detectability(1–5))</span>
+        </section>
+        <section id="tips" class="algo-info-card algo-tips">
+          <h2>Tips &amp; Tricks</h2>
+          <ul><li>Automate observability first — raising detectability from 1 to 4 slashes RPN by 60%.</li><li>Always define an explicit Day-1 rollback trigger before writing feature code.</li><li>Separate data-residency blockers from cosmetic UX backlog items.</li></ul>
+        </section>
+      </div>
+
       <h2>What you practice</h2>
       <div class="lab-tags"><span class="lab-tag">fde</span><span class="lab-tag">architecture</span><span class="lab-tag">discovery</span><span class="lab-tag">sli</span></div>
-      <h2>Verified official sources</h2>
+      <h2 id="sources">Verified official sources</h2>
       <ul><li><a href="https://github.com/github/spec-kit" target="_blank" rel="noopener noreferrer">GitHub Spec Kit (GitHub) ↗</a></li><li><a href="https://github.com/open-telemetry/opentelemetry-collector" target="_blank" rel="noopener noreferrer">OpenTelemetry Collector (GitHub) ↗</a></li></ul>
-      <p><strong>2027 Sprint status:</strong> This module is staged as <em>In Sprint</em> for <em>Days 1–30</em> of the 90-day 2027 sprint. Start exploring immediately with the verified official repositories linked above.</p>
+      <p><strong>2027 Sprint status:</strong> Live algorithmic playground runs right here today! Full companion campus assets are staged as <em>In Sprint</em> for <em>Days 1–30</em> of the 90-day 2027 sprint.</p>
       <p>CypherMonkey Labs is a free, independent learning project. It is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names belong to their owners and are used so a learner can tell the labs apart.</p>
       <p>This is independent community practice, not official vendor training. Always free. No fees, no services, no sales.</p>
-      <h2>More in Forward Deployment &amp; Applied Sciences</h2><ul><li><a href="/labs/ai-lab/">LAB 13 · AI Lab</a> (Live)</li><li><a href="/labs/python-lab/">LAB 14 · Python Lab</a> (Live)</li><li><a href="/labs/ba-lab/">LAB 15 · BA Lab</a> (Live)</li><li><a href="/labs/gemini-gems/">LAB 16 · Gemini Gems Gallery</a> (Live)</li></ul>
-      <p><a href="/labs/">← Back to all 99 labs</a></p>
+      <h2>More in Forward Deployment &amp; Applied Sciences</h2><ul><li><a href="/labs/ai-lab/">LAB 13 · AI Lab</a> (Interactive Gradient Descent &amp; Learning-Rate Optimizer)</li><li><a href="/labs/python-lab/">LAB 14 · Python Lab</a> (Sorting Algorithm Comparison Counter (Merge vs Quick vs Insertion))</li><li><a href="/labs/ba-lab/">LAB 15 · BA Lab</a> (RICE Backlog Prioritization &amp; Sprint Cutoff Scorer)</li><li><a href="/labs/gemini-gems/">LAB 16 · Gemini Gems Gallery</a> (System-Prompt Constraint &amp; Persona Drift Scorer)</li></ul>
+      <p><a href="/labs/">← Back to all 99 algorithmic labs</a></p>
     </article></main>
   <aside class="dock" id="dock" aria-label="Utility dock" data-pagefind-ignore>
     <div class="dock-tabs" role="tablist" aria-label="Dock">
@@ -174,6 +249,6 @@
 </footer>
 <script type="application/json" id="lab-index">[{"id":"uc","title":"Unified Communications Lab","href":"/labs/uc/","track":"voice"},{"id":"amazon-connect","title":"Amazon Connect Lab","href":"/labs/amazon-connect/","track":"contact-center"},{"id":"microsoft-voice-cc","title":"Microsoft Voice & Contact Center Lab","href":"/labs/microsoft-voice-cc/","track":"voice"},{"id":"webex","title":"Webex Lab","href":"/labs/webex/","track":"voice"},{"id":"five9","title":"Five9 Lab","href":"/labs/five9/","track":"contact-center"},{"id":"genesys-cloud","title":"Genesys Cloud Lab","href":"/labs/genesys-cloud/","track":"contact-center"},{"id":"nice-cxone","title":"NICE CXone Lab","href":"/labs/nice-cxone/","track":"contact-center"},{"id":"sip-universe","title":"SIP Universe","href":"/labs/sip-universe/","track":"voice"},{"id":"ai-lab","title":"AI Lab","href":"/labs/ai-lab/","track":"ai"},{"id":"ba-lab","title":"BA Lab","href":"/labs/ba-lab/","track":"analysis"},{"id":"sutra-nexus","title":"Sutra Nexus","href":"/labs/sutra-nexus/","track":"languages"},{"id":"zoom-talkdesk-avaya","title":"Zoom, Talkdesk and Avaya Lab","href":"/labs/zoom-talkdesk-avaya/","track":"contact-center"},{"id":"cpaas","title":"CPaaS Lab","href":"/labs/cpaas/","track":"voice"},{"id":"python-lab","title":"Python Lab","href":"/labs/python-lab/","track":"ai"},{"id":"gemini-gems","title":"Gemini Gems Gallery","href":"/labs/gemini-gems/","track":"ai"}]</script>
 <script type="module" src="/assets/js/shell.js"></script>
-
+<script type="module" src="/assets/js/algo-labs.js"></script>
 </body>
 </html>
