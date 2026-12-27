@@ -3,7 +3,7 @@ import path from 'node:path';
 import { labPath } from '../src/catalog-routes.js';
 
 const ORIGIN = 'https://cyphermonkeylabs.com';
-const TODAY = '2026-12-13';
+const TODAY = '2026-12-26';
 const FREE = 'Always free. No fees, no services, no sales.';
 const TAGLINE = 'Free labs and tools for the community.';
 const DISCLAIMER = 'CypherMonkey Labs is a free, independent learning project. It is not affiliated with, sponsored by, or endorsed by Amazon Web Services, Microsoft, Cisco (Webex), Five9, Genesys, NICE, Google, or any other company named on this site. Product names belong to their owners and are used so a learner can tell the labs apart.';
@@ -756,6 +756,463 @@ export function renderRecovery(html, labs) {
   return html.replace(marker, () => ['<ul role="list" data-recovery="3">', ...rows, '          </ul>'].join('\n'));
 }
 
+
+const STATUS_LABELS = {
+  live: 'Live',
+  'in-sprint': 'In Sprint',
+  'coming-soon': 'Coming Soon',
+};
+
+const TRACK_MASCOTS = {
+  'omnichannel-ccaas': '/assets/mascot/headset-helper.svg',
+  'fde-applied-sciences': '/assets/mascot/inventor.svg',
+  'anthropic-devops': '/assets/mascot/robo-buddy.svg',
+  'openai-codex': '/assets/mascot/signal-surfer.svg',
+  'xai-spacex-systems': '/assets/mascot/astronaut.svg',
+  'huggingface-oss': '/assets/mascot/gem-collector.svg',
+  'nvidia-infra': '/assets/mascot/stargazer.svg',
+  'ibm-quantum': '/assets/mascot/bookworm.svg',
+  'aws-bedrock': '/assets/mascot/dreamer.svg',
+  'microsoft-foundry-azure': '/assets/mascot/party.svg',
+};
+
+const GLOBAL_REGIONS = [
+  ['Americas', 'US · CA · LATAM cloud & voice', 'sky'],
+  ['EMEA', 'EU · UK open standards & privacy', 'lilac'],
+  ['APAC', 'IN · JP · SG edge & AI labs', 'mint'],
+  ['Local & Offline', 'Zero-cloud, laptop-ready drills', 'lemon'],
+  ['Edge & WebRTC', 'Sub-second SIP & media nodes', 'peach'],
+  ['Space & Telemetry', 'Open MCT & stream pipelines', 'blush'],
+];
+
+function phaseSlug(phase) {
+  if (phase === 'Live Now') return 'live-now';
+  if (phase === 'Days 1–30') return 'days-1-30';
+  if (phase === 'Days 31–60') return 'days-31-60';
+  if (phase === 'Days 61–90') return 'days-61-90';
+  return 'all';
+}
+
+function trackSwatch(trackId, tracks) {
+  const t = tracks.find((entry) => entry.id === trackId);
+  return t?.swatch || 'sky';
+}
+
+function trackMascot(trackId) {
+  return TRACK_MASCOTS[trackId] || '/assets/mascot/stargazer.svg';
+}
+
+function regionsHtml() {
+  return `<div class="regions-strip" aria-label="Global regions and deployment modes">
+    ${GLOBAL_REGIONS.map(([title, sub, sw]) => `<div class="region-pill edge-${sw}"><strong>${esc(title)}</strong><small>${esc(sub)}</small></div>`).join('')}
+  </div>`;
+}
+
+function card99(lab, index, tracks) {
+  const swatch = trackSwatch(lab.trackId, tracks);
+  const status = lab.status || 'coming-soon';
+  const statusLabel = STATUS_LABELS[status] || status;
+  const phaseKey = phaseSlug(lab.sprintPhase);
+  const tags = (lab.tags || []).slice(0, 4);
+  const refCount = (lab.sources || []).length;
+  return `<article class="lab-card-99 edge-${swatch}" data-seq="${lab.seq}" data-domain="${esc(lab.trackId)}" data-track="${esc(lab.trackId)}" data-legacy="${esc(lab.legacyCategory || lab.trackId)}" data-ecosystem="${esc(lab.ecosystem)}" data-status="${esc(status)}" data-phase="${esc(phaseKey)}" data-level="${esc(lab.level)}" data-time="${timeBucket(lab.time)}" data-tags="${esc((lab.tags || []).join(' '))}" data-vendors="${esc((lab.vendorsReferenced || []).join(' '))}">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB ${esc(lab.number)}</span>
+      <span class="status-badge status-${esc(status)}">${esc(statusLabel)}</span>
+    </div>
+    <h3><a href="/labs/${esc(lab.id)}/">${esc(lab.title)}</a></h3>
+    <p class="lab-track-line">${esc(lab.ecosystem)} · ${esc(lab.sprintPhase)}</p>
+    <p class="lab-tagline">${esc(lab.tagline)}</p>
+    <div class="lab-tags">${tags.map((tag) => `<span class="lab-tag">${esc(tag)}</span>`).join('')}</div>
+    <div class="lab-card-foot">
+      <span>${esc(lab.level)} · ${esc(lab.time)} · ${refCount} ${refCount === 1 ? 'ref' : 'refs'}</span>
+      <a href="/labs/${esc(lab.id)}/">${status === 'live' ? 'Open lab →' : 'View blueprint →'}</a>
+    </div>
+  </article>`;
+}
+
+function home99(liveLabs, repos, catalog) {
+  const { tracks, labs: all99, totals } = catalog;
+  const featured = liveLabs.find((lab) => lab.id === 'sip-universe') || liveLabs[0];
+  const graph = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebSite',
+        name: 'CypherMonkey Labs',
+        url: `${ORIGIN}/`,
+        description: TAGLINE,
+      },
+      {
+        '@type': 'ItemList',
+        name: 'CypherMonkey labs',
+        itemListElement: liveLabs.map((lab, position) => ({
+          '@type': 'ListItem',
+          position: position + 1,
+          item: {
+            '@type': 'LearningResource',
+            name: lab.title,
+            description: lab.summary,
+            url: lab.url,
+          },
+        })),
+      },
+    ],
+  };
+  const body = `
+    <link rel="stylesheet" href="/assets/css/studio-99.css">
+    <section class="hero">
+      <div>
+        <p class="studio-kicker"><span class="studio-dot" aria-hidden="true"></span>99-Lab · 10-Ecosystem · Global 2027 Sprint</p>
+        <h1>${esc(TAGLINE)}</h1>
+        <div class="prism-rule" aria-hidden="true"></div>
+        <p class="lede">Explore 99 distinct labs and topics across Omnichannel AI Agents, Forward Deployment, Applied Sciences, Anthropic DevOps, OpenAI Codex, xAI &amp; SpaceX Systems, Hugging Face, NVIDIA, IBM Quantum, Amazon Bedrock, and Microsoft Foundry.</p>
+        <p class="free-line">${esc(FREE)}</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="/labs/">Explore all 99 labs</a>
+          <a class="btn" href="/labs/?status=live">15 live flagships</a>
+          <a class="btn" href="/open-source/">Open-source hub</a>
+        </div>
+        <div class="mascot-parade" aria-label="Featured lab tracks">
+          <a class="mascot-chip" href="/labs/?track=omnichannel-ccaas"><img src="/assets/mascot/headset-helper.svg" alt="" width="28" height="28">CCaaS</a>
+          <a class="mascot-chip" href="/labs/?track=anthropic-devops"><img src="/assets/mascot/robo-buddy.svg" alt="" width="28" height="28">Anthropic</a>
+          <a class="mascot-chip" href="/labs/?track=xai-spacex-systems"><img src="/assets/mascot/astronaut.svg" alt="" width="28" height="28">SpaceX</a>
+          <a class="mascot-chip" href="/labs/?track=nvidia-infra"><img src="/assets/mascot/stargazer.svg" alt="" width="28" height="28">NVIDIA</a>
+          <a class="mascot-chip" href="/labs/?track=ibm-quantum"><img src="/assets/mascot/bookworm.svg" alt="" width="28" height="28">Quantum</a>
+        </div>
+      </div>
+      <div class="garden-wrap">
+        <canvas data-garden="hero" aria-hidden="true"></canvas>
+        <button type="button" class="btn" data-garden-pause hidden>Pause garden demo</button>
+        <p class="visually-hidden">A decorative canvas garden of pastel paths and geometric plants. It pauses when it is off screen or when motion is reduced.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="telemetry-title">
+      <h2 id="telemetry-title">2027 Sprint command overview</h2>
+      <div class="kpi-bento">
+        <a class="kpi-tile edge-lilac" href="/labs/"><span class="kpi-num">${totals.all}</span><span class="kpi-label">Labs &amp; topics</span><span class="kpi-sub">10 tracks · 01–99</span></a>
+        <a class="kpi-tile edge-mint" href="/labs/?status=live"><span class="kpi-num">${totals.live}</span><span class="kpi-label">Live flagships</span><span class="kpi-sub">Open &amp; interactive</span></a>
+        <a class="kpi-tile edge-sky" href="/labs/?status=in-sprint"><span class="kpi-num">${totals.inSprint}</span><span class="kpi-label">In sprint now</span><span class="kpi-sub">Days 1–30 wave</span></a>
+        <a class="kpi-tile edge-peach" href="/labs/?status=coming-soon"><span class="kpi-num">${totals.comingSoon}</span><span class="kpi-label">Coming soon</span><span class="kpi-sub">Days 31–90 queue</span></a>
+        <a class="kpi-tile edge-lemon" href="/open-source/"><span class="kpi-num">${totals.tracks}</span><span class="kpi-label">Ecosystems</span><span class="kpi-sub">115 verified URLs</span></a>
+      </div>
+      ${regionsHtml()}
+      <div class="sprint-ribbon">
+        <div class="sprint-head">
+          <h2>90-Day 2027 Sprint roadmap</h2>
+          <span>Q1 2027 · Free global community release waves</span>
+        </div>
+        <div class="sprint-grid">
+          <a class="sprint-phase edge-mint" href="/labs/?phase=live-now"><strong>Live now</strong><small>${totals.live} flagship labs ready</small><span class="sprint-bar"><span class="sprint-fill" style="width:100%"></span></span></a>
+          <a class="sprint-phase edge-sky" href="/labs/?phase=days-1-30"><strong>Days 1–30 · Foundation</strong><small>${totals.days1to30} active sprint labs</small><span class="sprint-bar"><span class="sprint-fill" style="width:72%"></span></span></a>
+          <a class="sprint-phase edge-lilac" href="/labs/?phase=days-31-60"><strong>Days 31–60 · Scale</strong><small>${totals.days31to60} cloud &amp; GPU labs</small><span class="sprint-bar"><span class="sprint-fill" style="width:38%"></span></span></a>
+          <a class="sprint-phase edge-peach" href="/labs/?phase=days-61-90"><strong>Days 61–90 · Frontier</strong><small>${totals.days61to90} applied science labs</small><span class="sprint-bar"><span class="sprint-fill" style="width:18%"></span></span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section discovery" aria-labelledby="topics-title">
+      <h2 id="topics-title" tabindex="-1">Browse 10 tracks (99 labs &amp; topics)</h2>
+      <p>Expand any track to inspect every live flagship, active sprint lab, and upcoming 2027 module.</p>
+      <div class="home-tracks-bento">
+        ${tracks.map((track) => {
+          const items = all99.filter((l) => l.trackId === track.id);
+          const liveCount = items.filter((l) => l.status === 'live').length;
+          return `<details class="home-track-summary edge-${track.swatch}">
+            <summary><img class="eco-mascot" src="${trackMascot(track.id)}" alt="" width="38" height="38"><span>${esc(track.shortTitle)}<small>${items.length} labs · ${liveCount} live · ${items.length - liveCount} sprint/queued</small></span></summary>
+            <ul>${items.map((l) => `<li><a href="/labs/${esc(l.id)}/"><span>${esc(l.number)} · ${esc(l.shortTitle)}</span><span class="status-badge status-${esc(l.status)}">${esc(STATUS_LABELS[l.status])}</span></a></li>`).join('')}</ul>
+            <a class="home-track-more" href="/labs/?track=${encodeURIComponent(track.id)}">Filter ${esc(track.shortTitle)} in Lab Hub →</a>
+          </details>`;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="trailer-title">
+      <div class="trailer-showcase">
+        <div>
+          <p class="studio-kicker"><span class="studio-dot" aria-hidden="true"></span>Studio Preview</p>
+          <h2 id="trailer-title">Inside CypherMonkey Labs</h2>
+          <p>Take a quick tour of our sunlit pastel learning worlds — built static-first, accessible, light-only, and free for learners everywhere.</p>
+          <p><a class="btn-primary" href="/labs/">Launch the 99-lab studio</a></p>
+        </div>
+        <video class="trailer-video" controls preload="metadata" poster="/assets/trailer/poster.jpg" playsinline aria-label="CypherMonkey Labs studio tour video">
+          <source src="/assets/trailer/trailer.mp4" type="video/mp4">
+        </video>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="featured-title">
+      <h2 id="featured-title">Featured flagship lab</h2>
+      <div class="card featured spotlight">
+        ${emblem(featured.icon, 4)}
+        <h3><a href="/labs/${featured.id}/">${esc(featured.title)}</a></h3>
+        <p>${esc(featured.summary)}</p>
+        <p class="meta"><span>${esc(featured.difficulty)}</span><span>${esc(featured.time)}</span><span>${esc(featured.track)}</span></p>
+        <div class="demo-wrap">
+          <canvas data-garden="sip" role="img" aria-label="SIP call setup in order: INVITE (start the call), 100 Trying, 180 Ringing, 200 OK (answered), ACK (acknowledge the answer)."></canvas>
+          <button type="button" class="btn" data-garden-pause hidden>Pause SIP demo</button>
+        </div>
+        <p><a class="btn-primary" href="${esc(featured.url)}">Open the free lab</a></p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="shelf-title">
+      <h2 id="shelf-title">Open source tool shelf</h2>
+      <p>Explore five practice projects built in the open. Check each repository license before reuse.</p>
+      <div class="shelf">
+        ${repos.map((repo) => `<article class="repo-tile"><h3><a href="${esc(repo.href)}">${esc(repo.name)}</a></h3><p>${esc(repo.summary)}</p></article>`).join('')}
+      </div>
+      <p><a href="/open-source/">See official ecosystem links &amp; license notes →</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="community-title">
+      <h2 id="community-title">Bring a lab to your community</h2>
+      <p>Schools, libraries, and neighbor groups can use these labs for free. Tell us the language you need and the content you want learners to see. ${esc(FREE)}</p>
+      <p><a class="btn" href="/community/">Write to the studio</a></p>
+    </section>`;
+  return layout({
+    title: 'CypherMonkey Labs · 99-Lab Futuristic AI & Voice Studio',
+    description: '99 free labs and topics across Omnichannel AI Agents, Forward Deployment, Applied Sciences, Anthropic DevOps, OpenAI, xAI/SpaceX, Hugging Face, NVIDIA, IBM Quantum, AWS Bedrock, and Microsoft Foundry.',
+    canonical: `${ORIGIN}/`,
+    body,
+    current: 'home',
+    csp: CSP_INDEX,
+    scripts: '<script type="module" src="/assets/js/garden.js"></script>',
+    jsonLd: `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>`,
+  });
+}
+
+function labsPage99(catalog) {
+  const { tracks, labs: all99, totals } = catalog;
+  const livePct = Math.round((totals.live / totals.all) * 100);
+  const sprintPct = Math.round((totals.inSprint / totals.all) * 100);
+  const soonPct = Math.round((totals.comingSoon / totals.all) * 100);
+  const body = `
+    <link rel="stylesheet" href="/assets/css/studio-99.css">
+    <section class="studio-hero">
+      <div class="studio-hero-grid">
+        <div>
+          <p class="studio-kicker"><span class="studio-dot" aria-hidden="true"></span>${esc(catalog.sprintWindow)}</p>
+          <h1>99-Lab &amp; 99-Topic Global Studio</h1>
+          <div class="prism-rule" aria-hidden="true"></div>
+          <p class="lede">Every lab from live flagship voice &amp; CCaaS sandboxes to Anthropic DevOps, OpenAI Codex, xAI &amp; SpaceX mission telemetry, Hugging Face OSS, NVIDIA accelerated compute, IBM Quantum, AWS Bedrock, and Microsoft Foundry — grounded in 115 HTTP-verified public GitHub repos.</p>
+          ${regionsHtml()}
+        </div>
+        <div class="hero-orb-panel" aria-label="99-Lab catalog status rings">
+          <div class="orb-stat"><div class="ring-meter ring-all" style="--pct:100%"><span>${totals.all}</span></div><strong>Total Catalog</strong><small>Indexed 01–99</small></div>
+          <div class="orb-stat"><div class="ring-meter ring-live" style="--pct:${livePct}%"><span>${totals.live}</span></div><strong>Live Now</strong><small>${livePct}% open</small></div>
+          <div class="orb-stat"><div class="ring-meter ring-sprint" style="--pct:${sprintPct}%"><span>${totals.inSprint}</span></div><strong>In Sprint</strong><small>Days 1–30</small></div>
+          <div class="orb-stat"><div class="ring-meter ring-soon" style="--pct:${soonPct}%"><span>${totals.comingSoon}</span></div><strong>Coming Soon</strong><small>Days 31–90</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sprint-ribbon" aria-label="90-Day 2027 Sprint timeline filter">
+      <div class="sprint-head">
+        <h2>90-Day 2027 Sprint timeline</h2>
+        <span>Click any wave to filter the 99-lab catalog</span>
+      </div>
+      <div class="sprint-grid">
+        <button type="button" class="sprint-phase edge-mint" data-filter-phase="live-now" aria-pressed="false"><strong>Live Now</strong><small>${totals.live} flagship labs</small><span class="sprint-bar"><span class="sprint-fill" style="width:100%"></span></span></button>
+        <button type="button" class="sprint-phase edge-sky" data-filter-phase="days-1-30" aria-pressed="false"><strong>Days 1–30 · Foundation</strong><small>${totals.days1to30} active sprint labs</small><span class="sprint-bar"><span class="sprint-fill" style="width:72%"></span></span></button>
+        <button type="button" class="sprint-phase edge-lilac" data-filter-phase="days-31-60" aria-pressed="false"><strong>Days 31–60 · Scale</strong><small>${totals.days31to60} cloud &amp; GPU labs</small><span class="sprint-bar"><span class="sprint-fill" style="width:38%"></span></span></button>
+        <button type="button" class="sprint-phase edge-peach" data-filter-phase="days-61-90" aria-pressed="false"><strong>Days 61–90 · Frontier</strong><small>${totals.days61to90} applied sci &amp; quantum</small><span class="sprint-bar"><span class="sprint-fill" style="width:18%"></span></span></button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="eco-matrix-title">
+      <h2 id="eco-matrix-title">10 Ecosystem quick-launch tracks</h2>
+      <div class="eco-matrix">
+        ${tracks.map((track) => {
+          const items = all99.filter((l) => l.trackId === track.id);
+          const ready = items.filter((l) => l.status === 'live').length;
+          const active = items.filter((l) => l.status === 'in-sprint').length;
+          const pct = Math.max(12, Math.round(((ready + active * 0.5) / items.length) * 100));
+          return `<button type="button" class="eco-card edge-${track.swatch}" data-filter-eco="${esc(track.id)}" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK ${String(track.order).padStart(2, '0')}</span><span class="eco-count">${items.length} labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="${trackMascot(track.id)}" alt="" width="38" height="38">
+              <h3>${esc(track.shortTitle)}</h3>
+            </div>
+            <p>${esc(track.tagline)}</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:${pct}%"></span></span>
+            <span class="eco-idx">${ready} live · ${active} sprint · ${items.length - ready - active} queued</span>
+          </button>`;
+        }).join('')}
+      </div>
+    </section>
+
+    <section class="section" aria-label="Filter 99 labs">
+      <div class="pill-rail" role="group" aria-label="Filter by status">
+        <button type="button" class="pill-btn" data-filter-status="" aria-pressed="true">All <span class="pill-count">${totals.all}</span></button>
+        <button type="button" class="pill-btn" data-filter-status="live" aria-pressed="false">Live <span class="pill-count">${totals.live}</span></button>
+        <button type="button" class="pill-btn" data-filter-status="in-sprint" aria-pressed="false">In Sprint <span class="pill-count">${totals.inSprint}</span></button>
+        <button type="button" class="pill-btn" data-filter-status="coming-soon" aria-pressed="false">Coming Soon <span class="pill-count">${totals.comingSoon}</span></button>
+      </div>
+      <div class="pill-rail" role="group" aria-label="Filter by track">
+        <button type="button" class="pill-btn" data-filter-track="" aria-pressed="true">All 10 tracks</button>
+        ${tracks.map((track) => `<button type="button" class="pill-btn" data-filter-track="${esc(track.id)}" aria-pressed="false">${esc(track.shortTitle)}</button>`).join('')}
+      </div>
+      <form hidden id="lab-filters" role="search" aria-label="Lab library" action="/labs/" method="get">
+        <label>Find a lab<input type="search" name="q" placeholder="Try MCP, Bedrock, Qiskit, SpaceX, or SIP" autocomplete="off"></label>
+        <label>Track<select name="domain"><option value="">All 10 tracks</option>${tracks.map((t) => `<option value="${esc(t.id)}">${esc(t.shortTitle)}</option>`).join('')}</select></label>
+        <label>Status<select name="status"><option value="">Any status</option><option value="live">Live</option><option value="in-sprint">In Sprint</option><option value="coming-soon">Coming Soon</option></select></label>
+        <label>Sprint<select name="phase"><option value="">Any wave</option><option value="live-now">Live Now</option><option value="days-1-30">Days 1–30</option><option value="days-31-60">Days 31–60</option><option value="days-61-90">Days 61–90</option></select></label>
+        <label>Level<select name="level"><option value="">Any</option><option value="starter">Starter</option><option value="explorer">Explorer</option><option value="navigator">Navigator</option><option value="pilot">Pilot</option></select></label>
+        <label>Sort<select name="sort"><option value="">Lab 01–99</option><option value="status">Live first</option><option value="title">Title A–Z</option><option value="time">Shortest first</option></select></label>
+        <button class="btn" type="reset">Clear all</button>
+      </form>
+      <div class="lab-toolbar">
+        <p id="lab-count" role="status" aria-atomic="true">Showing ${all99.length} of ${all99.length} labs &amp; topics</p>
+      </div>
+      <div id="lab-empty" hidden>
+        <h2>No matching labs</h2>
+        <p>Try fewer keywords or clear active track and sprint filters.</p>
+        <button class="btn" form="lab-filters" type="reset">Show all 99 labs</button>
+      </div>
+      <div class="lab-grid-99" id="lab-results">${all99.map((lab, index) => card99(lab, index, tracks)).join('')}</div>
+    </section>`;
+  return layout({
+    title: '99-Lab Studio · CypherMonkey Labs',
+    description: 'Explore all 99 free labs and topics across 10 ecosystems and the 90-day 2027 sprint.',
+    canonical: `${ORIGIN}/labs/`,
+    body,
+    current: 'labs',
+    scripts: '<script type="module" src="/assets/js/labs.js"></script>',
+    csp: CSP_PAGE,
+  });
+}
+
+function labPage99(lab, index, catalog) {
+  const { tracks, labs: all99 } = catalog;
+  const swatch = trackSwatch(lab.trackId, tracks);
+  const isLive = lab.status === 'live';
+  const related = all99.filter((item) => item.trackId === lab.trackId && item.id !== lab.id).slice(0, 4);
+  const sources = (lab.sources || []).map((source) => `<li><a href="${esc(source.url)}" target="_blank" rel="noopener noreferrer">${esc(source.title)} ↗</a></li>`).join('');
+  const vendors = (lab.vendorsReferenced || []).join(', ');
+  const body = `
+    <link rel="stylesheet" href="/assets/css/studio-99.css">
+    <article class="prose">
+      <div class="lab-detail-hero edge-${swatch}">
+        <div class="lab-card-top">
+          <span class="lab-num">LAB ${esc(lab.number)} OF 99</span>
+          <span class="status-badge status-${esc(lab.status)}">${esc(STATUS_LABELS[lab.status] || lab.status)} · ${esc(lab.sprintPhase)}</span>
+        </div>
+        <div class="eco-mascot-row" style="margin-top:.65rem">
+          <img class="eco-mascot" src="${trackMascot(lab.trackId)}" alt="" width="44" height="44">
+          <span class="eco-idx">${esc(lab.trackTitle)}</span>
+        </div>
+        <h1>${esc(lab.title)}</h1>
+        <p class="lede">${esc(lab.tagline)}</p>
+        <p class="meta"><span>Level ${esc(lab.level)}</span><span>${esc(lab.time)}</span><span>${esc(lab.ecosystem)}</span></p>
+        <p>${esc(lab.summary)}</p>
+        <p>
+          ${isLive
+            ? `<a class="btn-primary" href="${esc(lab.url)}">Open the live free lab</a> <a class="btn" href="${esc(lab.repo)}" target="_blank" rel="noopener noreferrer">Source repository ↗</a>`
+            : `<a class="btn-primary" href="${esc(lab.repo)}" target="_blank" rel="noopener noreferrer">Official reference repo ↗</a> <a class="btn" href="/labs/?track=${encodeURIComponent(lab.trackId)}">Back to track →</a>`
+          }
+          <button type="button" class="btn" data-bookmark="${esc(lab.id)}" aria-pressed="false">Bookmark</button>
+        </p>
+      </div>
+      <h2>What you practice</h2>
+      <div class="lab-tags">${(lab.tags || []).map((tag) => `<span class="lab-tag">${esc(tag.replaceAll('-', ' '))}</span>`).join('')}</div>
+      <h2>Verified official sources</h2>
+      <ul>${sources}</ul>
+      ${!isLive ? `<p><strong>2027 Sprint status:</strong> This module is staged as <em>${esc(STATUS_LABELS[lab.status])}</em> for <em>${esc(lab.sprintPhase)}</em> of the 90-day 2027 sprint. Start exploring immediately with the verified official repositories linked above.</p>` : ''}
+      ${vendors ? `<p>Names referenced: ${esc(vendors)}. ${esc(DISCLAIMER)}</p>` : `<p>${esc(DISCLAIMER)}</p>`}
+      <p>This is independent community practice, not official vendor training. ${esc(FREE)}</p>
+      ${related.length ? `<h2>More in ${esc(lab.trackTitle)}</h2><ul>${related.map((item) => `<li><a href="/labs/${esc(item.id)}/">LAB ${esc(item.number)} · ${esc(item.title)}</a> (${esc(STATUS_LABELS[item.status])})</li>`).join('')}</ul>` : ''}
+      <p><a href="/labs/">← Back to all 99 labs</a></p>
+    </article>`;
+  return layout({
+    title: `LAB ${lab.number} · ${lab.title} · CypherMonkey Labs`,
+    description: lab.tagline,
+    canonical: `${ORIGIN}/labs/${lab.id}/`,
+    body,
+    current: 'labs',
+    labId: lab.id,
+    csp: CSP_PAGE,
+  });
+}
+
+function openSource99(repos, catalog) {
+  const topics = {
+    'hot-seat': 'Billing practice',
+    'ivr-test-kit-mcp': 'Phone menu testing',
+    'migration-copilot': 'Migration planning',
+    'signoff': 'Release review',
+    'ucce-sandbox': 'Call routing',
+  };
+  const { tracks, labs: all99 } = catalog;
+  const body = `
+    <link rel="stylesheet" href="/assets/css/open-source.css">
+    <link rel="stylesheet" href="/assets/css/studio-99.css">
+    <div class="oss">
+      <header class="studio-hero">
+        <p class="studio-kicker"><span class="studio-dot" aria-hidden="true"></span>Open Source &amp; Verified Ecosystem Hub</p>
+        <h1>Community tools &amp; 10 official ecosystems</h1>
+        <div class="prism-rule" aria-hidden="true"></div>
+        <p class="lede">Five CypherMonkey Labs practice projects plus curated, HTTP-verified official open-source repositories spanning Anthropic, OpenAI, xAI/SpaceX, Hugging Face, NVIDIA, IBM Quantum, AWS Bedrock, and Microsoft Foundry.</p>
+        ${regionsHtml()}
+      </header>
+      <div class="repo-options" data-pagefind-ignore hidden>
+        <p id="stars-info">Loading stars sends one request per project to GitHub’s API. GitHub receives your IP address and browser information. The summaries stay unchanged.</p>
+        <button type="button" class="btn" aria-describedby="stars-info">Load GitHub stars</button>
+        <p role="status" aria-atomic="true"></p>
+      </div>
+      <div class="oss-grid project-list">
+        ${repos.map((repo) => `<article class="oss-card" data-project="${esc(repo.id)}">
+          <p class="oss-label">${esc(topics[repo.id] || 'Project')}</p>
+          <h2>${esc(repo.name)}</h2>
+          <p>${esc(repo.summary)}</p>
+          <small data-pagefind-ignore>GitHub<span data-stars></span></small>
+          <a href="${esc(repo.href)}" target="_blank" rel="noopener noreferrer" aria-label="View on GitHub — ${esc(repo.name)}">View on GitHub <span aria-hidden="true">↗</span></a>
+        </article>`).join('\n        ')}
+      </div>
+      <section class="section" aria-labelledby="eco-refs-title">
+        <h2 id="eco-refs-title">Verified official ecosystem repositories</h2>
+        <p>Every link below resolves to a live public GitHub repository used across our 99-lab curriculum.</p>
+        <div class="ref-hub-grid">
+          ${tracks.map((track) => {
+            const seen = new Map();
+            for (const lab of all99.filter((l) => l.trackId === track.id)) {
+              for (const s of lab.sources || []) {
+                if (s.url.startsWith('https://github.com/') && !seen.has(s.url)) seen.set(s.url, s.title);
+              }
+            }
+            const links = [...seen.entries()].slice(0, 6);
+            return `<article class="ref-hub-card edge-${track.swatch}">
+              <div class="eco-mascot-row">
+                <img class="eco-mascot" src="${trackMascot(track.id)}" alt="" width="36" height="36">
+                <span class="eco-idx">TRACK ${String(track.order).padStart(2, '0')} · ${track.targetCount} LABS</span>
+              </div>
+              <h3>${esc(track.title)}</h3>
+              <p>${esc(track.tagline)}</p>
+              <ul>${links.map(([url, title]) => `<li><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ↗</a></li>`).join('')}</ul>
+            </article>`;
+          }).join('')}
+        </div>
+      </section>
+      <section class="oss-notes" aria-labelledby="reuse">
+        <h2 id="reuse">Before you reuse a project</h2>
+        <p>Check the license in each GitHub repository for permission to use, modify, or share its code. If the terms are missing or unclear, ask the maintainer.</p>
+        <p>The <a href="/docs/MIT-LICENSE.md">MIT license</a> lists <code>/js/trust</code>, <code>/css/trust.css</code>, <code>/worker</code>, and <code>/.github</code>.</p>
+        <p>CypherMonkey Labs shares the wording of its disclaimer, its privacy notice, and the documents in its <code>docs/</code> folder under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Credit CypherMonkey Labs, link to the license, use the material only for noncommercial purposes, and share adaptations under the same license.</p>
+        <p>The name, logo, and mascot are excluded from this grant. All rights reserved for those brand assets.</p>
+      </section>
+    </div>`;
+  return layout({
+    title: 'Open Source · CypherMonkey Labs',
+    description: 'Community tools and verified official open-source repositories across 10 AI, voice, cloud, and quantum ecosystems.',
+    canonical: `${ORIGIN}/open-source/`,
+    body,
+    current: 'oss',
+    scripts: '<script type="module" src="/assets/js/repo-stars.js"></script>',
+    csp: CSP_OSS,
+  });
+}
+
 export async function renderSite() {
   const labsDoc = JSON.parse(await readFile('data/labs.json', 'utf8'));
   const labs = labsDoc.labs;
@@ -770,14 +1227,14 @@ export async function renderSite() {
   const repos = JSON.parse(await readFile('data/repos.json', 'utf8'));
   globalThis.__labs = labs;
   await write('404.html', renderRecovery(await readFile('404.html', 'utf8'), labs));
-  const categories = JSON.parse(await readFile('data/categories.json', 'utf8'));
-  await write('index.html', home(labs, repos, categories));
-  await write('labs/index.html', labsPage(labs));
-  for (const [index, lab] of labs.entries()) {
-    await write(`labs/${lab.id}/index.html`, labPage(lab, index, labs));
+  const catalog99 = JSON.parse(await readFile('data/catalog-99.json', 'utf8'));
+  await write('index.html', home99(labs, repos, catalog99));
+  await write('labs/index.html', labsPage99(catalog99));
+  for (const [index, lab] of catalog99.labs.entries()) {
+    await write(`labs/${lab.id}/index.html`, labPage99(lab, index, catalog99));
   }
   await write('ecosystem/index.html', ecosystem(glossary, labs));
-  await write('open-source/index.html', openSource(repos));
+  await write('open-source/index.html', openSource99(repos, catalog99));
   await write('community/index.html', community());
   await write('about/index.html', about());
   const stubs = [
@@ -792,7 +1249,7 @@ export async function renderSite() {
   const urls = [
     `${ORIGIN}/`,
     `${ORIGIN}/labs/`,
-    ...labs.map((lab) => `${ORIGIN}/labs/${lab.id}/`),
+    ...catalog99.labs.map((lab) => `${ORIGIN}/labs/${lab.id}/`),
     `${ORIGIN}/ecosystem/`,
     `${ORIGIN}/open-source/`,
     `${ORIGIN}/community/`,
@@ -801,7 +1258,7 @@ export async function renderSite() {
   ];
   await write('sitemap.xml', sitemap(urls));
   await write('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: https://cyphermonkeylabs.com/sitemap.xml\n');
-  console.log(`rendered ${urls.length} sitemap urls, ${labs.length} labs, ${glossary.length} terms`);
+  console.log(`rendered ${urls.length} sitemap urls, ${catalog99.labs.length} catalog labs (${labs.length} live), ${glossary.length} terms`);
 }
 
 if (import.meta.url === new URL(process.argv[1], 'file:').href || process.argv[1]?.endsWith('render-site.mjs')) {

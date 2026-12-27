@@ -1,0 +1,3907 @@
+{
+  "schemaVersion": 1,
+  "verifiedOn": "2026-12-26",
+  "sprintWindow": "Q1 2027 · 90-Day Sprint (Days 1–90)",
+  "totals": {
+    "all": 99,
+    "live": 15,
+    "inSprint": 21,
+    "comingSoon": 63,
+    "tracks": 10,
+    "days1to30": 21,
+    "days31to60": 32,
+    "days61to90": 31
+  },
+  "tracks": [
+    {
+      "id": "omnichannel-ccaas",
+      "order": 1,
+      "title": "Omnichannel AI Agents & CCaaS",
+      "shortTitle": "Omnichannel & CCaaS",
+      "accent": "sky",
+      "swatch": "sky",
+      "icon": "headset",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "tagline": "PSTN, SIP, WebRTC, and cloud contact centers wired to real-time AI voice agents.",
+      "targetCount": 12
+    },
+    {
+      "id": "fde-applied-sciences",
+      "order": 2,
+      "title": "Forward Deployment & Applied Sciences",
+      "shortTitle": "FDE & Applied Sci",
+      "accent": "lavender",
+      "swatch": "lilac",
+      "icon": "spark",
+      "ecosystem": "FDE & Applied Sciences",
+      "tagline": "Field engineering playbooks, eval harnesses, telemetry, and scientific computing.",
+      "targetCount": 12
+    },
+    {
+      "id": "anthropic-devops",
+      "order": 3,
+      "title": "Anthropic & DevOps Engineering",
+      "shortTitle": "Anthropic & DevOps",
+      "accent": "peach",
+      "swatch": "peach",
+      "icon": "nodes",
+      "ecosystem": "Anthropic & MCP",
+      "tagline": "Claude Code workflows, MCP servers, Agent Skills, CI/CD, and eval-driven delivery.",
+      "targetCount": 10
+    },
+    {
+      "id": "openai-codex",
+      "order": 4,
+      "title": "OpenAI Ecosystem & Codex",
+      "shortTitle": "OpenAI & Codex",
+      "accent": "mint",
+      "swatch": "mint",
+      "icon": "chat",
+      "ecosystem": "OpenAI & Codex",
+      "tagline": "Agents SDK, Codex CLI automation, Realtime voice, structured outputs, and evals.",
+      "targetCount": 10
+    },
+    {
+      "id": "xai-spacex-systems",
+      "order": 5,
+      "title": "xAI, Grok & SpaceX Systems",
+      "shortTitle": "xAI & SpaceX",
+      "accent": "butter",
+      "swatch": "lemon",
+      "icon": "route",
+      "ecosystem": "xAI & Aerospace",
+      "tagline": "Grok open tooling, mission-control telemetry, fault-tolerant streaming, and flight software.",
+      "targetCount": 9
+    },
+    {
+      "id": "huggingface-oss",
+      "order": 6,
+      "title": "Hugging Face Open-Source AI",
+      "shortTitle": "Hugging Face OSS",
+      "accent": "butter",
+      "swatch": "lemon",
+      "icon": "gem",
+      "ecosystem": "Hugging Face",
+      "tagline": "Transformers, SmolAgents, Diffusers, Gradio apps, PEFT/LoRA, and open model serving.",
+      "targetCount": 10
+    },
+    {
+      "id": "nvidia-infra",
+      "order": 7,
+      "title": "NVIDIA Accelerated Compute",
+      "shortTitle": "NVIDIA AI Infra",
+      "accent": "mint",
+      "swatch": "mint",
+      "icon": "waveform",
+      "ecosystem": "NVIDIA",
+      "tagline": "NIM, NeMo, TensorRT-LLM, CUDA, Triton serving, BioNeMo, Isaac, and RAPIDS.",
+      "targetCount": 10
+    },
+    {
+      "id": "ibm-quantum",
+      "order": 8,
+      "title": "IBM Enterprise AI & Quantum",
+      "shortTitle": "IBM & Quantum",
+      "accent": "sky",
+      "swatch": "sky",
+      "icon": "shield",
+      "ecosystem": "IBM & Qiskit",
+      "tagline": "Granite models, Docling document AI, BeeAI agents, MCP Context Forge, and Qiskit.",
+      "targetCount": 8
+    },
+    {
+      "id": "aws-bedrock",
+      "order": 9,
+      "title": "Amazon AWS, Bedrock & Serverless",
+      "shortTitle": "AWS & Bedrock",
+      "accent": "peach",
+      "swatch": "peach",
+      "icon": "cloud-phone",
+      "ecosystem": "Amazon AWS",
+      "tagline": "Bedrock samples, Strands Agents, AWS MCP, CDK, SAM serverless, and OpenTelemetry.",
+      "targetCount": 9
+    },
+    {
+      "id": "microsoft-foundry-azure",
+      "order": 10,
+      "title": "Microsoft Foundry & Azure AI",
+      "shortTitle": "Azure & Foundry",
+      "accent": "pink",
+      "swatch": "blush",
+      "icon": "book",
+      "ecosystem": "Microsoft Azure",
+      "tagline": "AI Foundry samples, Agent Framework, AutoGen, Semantic Kernel, AKS, and Bicep.",
+      "targetCount": 9
+    }
+  ],
+  "labs": [
+    {
+      "number": "01",
+      "seq": 1,
+      "id": "uc",
+      "kind": "lab",
+      "title": "Unified Communications Lab",
+      "shortTitle": "UC",
+      "tagline": "See how phones, meetings, and teams share one campus.",
+      "summary": "This free campus walks through calling, meetings, and contact-center ideas. You follow the missions at your own pace. Each big idea can be checked against a source. It is practice, not official training.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "unified-comms",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "handset",
+      "accent": "sky",
+      "tags": [
+        "calling",
+        "meetings",
+        "collaboration"
+      ],
+      "vendorsReferenced": [
+        "Cisco"
+      ],
+      "url": "https://cyphermonkeylabs.com/uc-lab-free-university-mesmerizing/campus/uc-lab-free-university.html",
+      "repo": "https://github.com/CypherMonkeyLabs/uc-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "SIP: Session Initiation Protocol (RFC 3261)",
+          "url": "https://www.rfc-editor.org/rfc/rfc3261"
+        }
+      ]
+    },
+    {
+      "number": "02",
+      "seq": 2,
+      "id": "sip-universe",
+      "kind": "lab",
+      "title": "SIP Universe",
+      "shortTitle": "SIP Universe",
+      "tagline": "Watch a phone call start its trip across the internet.",
+      "summary": "SIP Universe shows how the Session Initiation Protocol starts and steers internet calls. You read the ideas in plain language, then open RFC 3261 when you want the standard itself.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "protocols",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "starter",
+      "time": "45 min",
+      "icon": "nodes",
+      "accent": "mint",
+      "tags": [
+        "sip",
+        "calling",
+        "protocol"
+      ],
+      "vendorsReferenced": [],
+      "url": "https://cyphermonkeylabs.com/sip-universe-lab-free-university-mesmerizing/campus/",
+      "repo": "https://github.com/CypherMonkeyLabs/sip-universe-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "SIP: Session Initiation Protocol (RFC 3261)",
+          "url": "https://www.rfc-editor.org/rfc/rfc3261"
+        }
+      ]
+    },
+    {
+      "number": "03",
+      "seq": 3,
+      "id": "amazon-connect",
+      "kind": "lab",
+      "title": "Amazon Connect Lab",
+      "shortTitle": "Connect",
+      "tagline": "Build a cloud contact center, one friendly mission at a time.",
+      "summary": "Explore contact flows, queues, routing, and the agent desk in Amazon Connect. The missions use plain language. Key facts link to the official administrator guide so you can check them yourself.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "contact-center",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "cloud-phone",
+      "accent": "peach",
+      "tags": [
+        "cloud",
+        "routing",
+        "ivr",
+        "aws"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services",
+        "Amazon Connect"
+      ],
+      "url": "https://cyphermonkeylabs.com/amazon-connect-lab-free-university-mesmerizing/campus/",
+      "repo": "https://github.com/CypherMonkeyLabs/amazon-connect-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "Amazon Connect Administrator Guide",
+          "url": "https://docs.aws.amazon.com/connect/"
+        }
+      ]
+    },
+    {
+      "number": "04",
+      "seq": 4,
+      "id": "microsoft-voice-cc",
+      "kind": "lab",
+      "title": "Microsoft Voice & Contact Center Lab",
+      "shortTitle": "Microsoft Voice",
+      "tagline": "Follow voice and contact-center ideas across Microsoft tools.",
+      "summary": "Practice how Microsoft voice and contact-center pieces fit together. The campus is free and static. When a lesson names a product behavior, you can open the Microsoft Learn page and read it there.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "unified-comms",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "headset",
+      "accent": "sky",
+      "tags": [
+        "microsoft",
+        "voice",
+        "contact-center"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/microsoft-voice-cc-lab-free-university-mesmerizing/campus/",
+      "repo": "https://github.com/CypherMonkeyLabs/microsoft-voice-cc-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "Set up Microsoft Teams Phone",
+          "url": "https://learn.microsoft.com/en-us/microsoftteams/setting-up-your-phone-system"
+        }
+      ]
+    },
+    {
+      "number": "05",
+      "seq": 5,
+      "id": "webex",
+      "kind": "lab",
+      "title": "Webex Lab",
+      "shortTitle": "Webex",
+      "tagline": "Walk Control Hub, calling, and contact center in Webex.",
+      "summary": "A free study console for Webex by Cisco. You can explore Control Hub, calling, contact center, devices, and APIs. When you want the official wording, open Webex Help and read it beside the lesson.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "unified-comms",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "video",
+      "accent": "sky",
+      "tags": [
+        "webex",
+        "calling",
+        "contact-center"
+      ],
+      "vendorsReferenced": [
+        "Cisco",
+        "Webex by Cisco"
+      ],
+      "url": "https://cyphermonkeylabs.com/webex-lab-free-university-mesmerizing/",
+      "repo": "https://github.com/CypherMonkeyLabs/webex-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "Webex Help Center",
+          "url": "https://help.webex.com/"
+        }
+      ]
+    },
+    {
+      "number": "06",
+      "seq": 6,
+      "id": "five9",
+      "kind": "lab",
+      "title": "Five9 Lab",
+      "shortTitle": "Five9",
+      "tagline": "See how a Five9 contact center fits together.",
+      "summary": "Explore Five9 ideas such as admin, phone menus, skills, routing, and the agent desktop. The campus is free. Official Five9 documentation is linked so you can check a fact before you trust it.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "contact-center",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "headset",
+      "accent": "peach",
+      "tags": [
+        "five9",
+        "routing",
+        "ivr"
+      ],
+      "vendorsReferenced": [
+        "Five9"
+      ],
+      "url": "https://cyphermonkeylabs.com/five9-lab-free-university-mesmerizing/campus/",
+      "repo": "https://github.com/CypherMonkeyLabs/five9-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "Five9 documentation",
+          "url": "https://documentation.five9.com/"
+        }
+      ]
+    },
+    {
+      "number": "07",
+      "seq": 7,
+      "id": "genesys-cloud",
+      "kind": "lab",
+      "title": "Genesys Cloud Lab",
+      "shortTitle": "Genesys Cloud",
+      "tagline": "Trace flows, queues, and routing in Genesys Cloud.",
+      "summary": "A free campus for Genesys Cloud CX. You study flows, queues, and routing in plain language. The official help center is one click away when you want the source behind a lesson.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "contact-center",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "route",
+      "accent": "peach",
+      "tags": [
+        "genesys",
+        "routing",
+        "cloud"
+      ],
+      "vendorsReferenced": [
+        "Genesys"
+      ],
+      "url": "https://cyphermonkeylabs.com/genesys-cloud-lab-free-university-mesmerizing/campus/",
+      "repo": "https://github.com/CypherMonkeyLabs/genesys-cloud-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "Genesys Cloud Resource Center",
+          "url": "https://help.mypurecloud.com/"
+        }
+      ]
+    },
+    {
+      "number": "08",
+      "seq": 8,
+      "id": "nice-cxone",
+      "kind": "lab",
+      "title": "NICE CXone Lab",
+      "shortTitle": "NICE CXone",
+      "tagline": "Explore routing, phone menus, and digital paths in CXone.",
+      "summary": "This free campus introduces NICE CXone ideas such as routing, Studio, phone menus, and digital channels. It is independent study. Check the NICE help center before you use a step at work.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "contact-center",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "chat",
+      "accent": "peach",
+      "tags": [
+        "nice",
+        "cxone",
+        "routing"
+      ],
+      "vendorsReferenced": [
+        "NICE",
+        "NICE CXone"
+      ],
+      "url": "https://cyphermonkeylabs.com/nice-cxone-lab-free-university-mesmerizing/campus/",
+      "repo": "https://github.com/CypherMonkeyLabs/nice-cxone-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "NICE CXone Help",
+          "url": "https://help.nicecxone.com/"
+        }
+      ]
+    },
+    {
+      "number": "09",
+      "seq": 9,
+      "id": "zoom-talkdesk-avaya",
+      "kind": "lab",
+      "title": "Zoom, Talkdesk and Avaya Lab",
+      "shortTitle": "Zoom TD Avaya",
+      "tagline": "Twelve tracks and 36 lessons on Zoom, Talkdesk, and Avaya.",
+      "summary": "A free campus for Zoom Workplace, Zoom Contact Center, Talkdesk, and Avaya. Twelve tracks and 36 lessons cover calling, routing, and the pages that opened. It is practice, not official training.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "contact-center",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "explorer",
+      "time": "4 hours",
+      "icon": "headset",
+      "accent": "peach",
+      "tags": [
+        "zoom",
+        "talkdesk",
+        "avaya",
+        "contact-center"
+      ],
+      "vendorsReferenced": [
+        "Zoom",
+        "Talkdesk",
+        "Avaya"
+      ],
+      "url": "https://cyphermonkeylabs.com/zoom-talkdesk-avaya-lab-free-university-mesmerizing/",
+      "repo": "https://github.com/CypherMonkeyLabs/zoom-talkdesk-avaya-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "Zoom, Talkdesk and Avaya Lab repository",
+          "url": "https://github.com/CypherMonkeyLabs/zoom-talkdesk-avaya-lab-free-university-mesmerizing"
+        }
+      ]
+    },
+    {
+      "number": "10",
+      "seq": 10,
+      "id": "cpaas",
+      "kind": "lab",
+      "title": "CPaaS Lab",
+      "shortTitle": "CPaaS",
+      "tagline": "Twelve tracks and 36 lessons on communications APIs.",
+      "summary": "A free campus for communications APIs, SIP, and messaging. Twelve tracks and 36 lessons cover numbers, webhooks, and how calls get routed. It is practice, not official training.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "protocols",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "explorer",
+      "time": "3 hours",
+      "icon": "waveform",
+      "accent": "mint",
+      "tags": [
+        "cpaas",
+        "sip",
+        "messaging",
+        "api"
+      ],
+      "vendorsReferenced": [],
+      "url": "https://cyphermonkeylabs.com/cpaas-lab-free-university-mesmerizing/",
+      "repo": "https://github.com/CypherMonkeyLabs/cpaas-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "CPaaS Lab repository",
+          "url": "https://github.com/CypherMonkeyLabs/cpaas-lab-free-university-mesmerizing"
+        }
+      ]
+    },
+    {
+      "number": "11",
+      "seq": 11,
+      "id": "livekit-voice-agents",
+      "kind": "lab",
+      "title": "LiveKit Realtime Voice Agents",
+      "shortTitle": "LiveKit Voice",
+      "tagline": "Wire WebRTC rooms to streaming speech-to-text, LLM turns, and natural barge-in.",
+      "summary": "Build a low-latency voice agent pipeline over LiveKit WebRTC rooms. Trace turn detection, interruption handling, audio packet metrics, and SIP trunk bridging using open documentation and reproducible local drills.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "omnichannel-ccaas",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "waveform",
+      "accent": "sky",
+      "tags": [
+        "webrtc",
+        "voice-ai",
+        "barge-in",
+        "livekit"
+      ],
+      "vendorsReferenced": [
+        "LiveKit"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/livekit-voice-agents/",
+      "repo": "https://github.com/livekit/agents",
+      "sources": [
+        {
+          "title": "LiveKit Agents (GitHub)",
+          "url": "https://github.com/livekit/agents"
+        },
+        {
+          "title": "LiveKit Server (GitHub)",
+          "url": "https://github.com/livekit/livekit"
+        }
+      ]
+    },
+    {
+      "number": "12",
+      "seq": 12,
+      "id": "pipecat-omnichannel-qa",
+      "kind": "lab",
+      "title": "Pipecat Omnichannel Voice QA",
+      "shortTitle": "Pipecat QA",
+      "tagline": "Assemble frame-based voice and chat pipelines with automated call quality scoring.",
+      "summary": "Design modular omnichannel pipelines across voice, SMS, and web chat using Pipecat frame processors. Practice synthetic caller tests, latency budgets, and rubric-based transcript checks with open tooling.",
+      "trackId": "omnichannel-ccaas",
+      "trackTitle": "Omnichannel AI Agents & CCaaS",
+      "ecosystem": "Voice, IVR & CCaaS",
+      "legacyCategory": "omnichannel-ccaas",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "headset",
+      "accent": "sky",
+      "tags": [
+        "pipecat",
+        "omnichannel",
+        "qa",
+        "latency"
+      ],
+      "vendorsReferenced": [
+        "Pipecat"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/pipecat-omnichannel-qa/",
+      "repo": "https://github.com/pipecat-ai/pipecat",
+      "sources": [
+        {
+          "title": "Pipecat Framework (GitHub)",
+          "url": "https://github.com/pipecat-ai/pipecat"
+        },
+        {
+          "title": "Promptfoo Evals (GitHub)",
+          "url": "https://github.com/promptfoo/promptfoo"
+        }
+      ]
+    },
+    {
+      "number": "13",
+      "seq": 13,
+      "id": "ai-lab",
+      "kind": "lab",
+      "title": "AI Lab",
+      "shortTitle": "AI Lab",
+      "tagline": "Try prompts, agents, and tools with the sources in view.",
+      "summary": "A free campus about prompts, models, agents, and how AI tools behave. Lessons stay curious and careful. When a lesson names a standard, such as the Model Context Protocol, the source is linked.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "ai",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "spark",
+      "accent": "lavender",
+      "tags": [
+        "ai",
+        "prompts",
+        "agents"
+      ],
+      "vendorsReferenced": [],
+      "url": "https://cyphermonkeylabs.com/ai-lab-free-university-mesmerizing/campus/ai-lab-university.html",
+      "repo": "https://github.com/CypherMonkeyLabs/ai-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "Model Context Protocol introduction",
+          "url": "https://modelcontextprotocol.io/docs/getting-started/intro"
+        }
+      ]
+    },
+    {
+      "number": "14",
+      "seq": 14,
+      "id": "python-lab",
+      "kind": "lab",
+      "title": "Python Lab",
+      "shortTitle": "Python",
+      "tagline": "Learn Python in the browser, from print to projects.",
+      "summary": "A free study studio for Python. Lessons run real Python in your browser, with NumPy and pandas included, plus quizzes, three small games, and cheat sheets. Sources are linked. It is practice, not official training.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "ai",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "starter",
+      "time": "3 hours",
+      "icon": "spark",
+      "accent": "lavender",
+      "tags": [
+        "python",
+        "numpy",
+        "pandas"
+      ],
+      "vendorsReferenced": [],
+      "url": "https://cyphermonkeylabs.com/python-lab-free-university-mesmerizing/",
+      "repo": "https://github.com/CypherMonkeyLabs/python-lab-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "Python Lab repository",
+          "url": "https://github.com/CypherMonkeyLabs/python-lab-free-university-mesmerizing"
+        }
+      ]
+    },
+    {
+      "number": "15",
+      "seq": 15,
+      "id": "ba-lab",
+      "kind": "lab",
+      "title": "BA Lab",
+      "shortTitle": "BA",
+      "tagline": "Practice business analysis: requirements, stories, and process maps.",
+      "summary": "A free business analyst learning lab. Work through requirements, user stories, and process maps at your own pace. It is independent study, not official training.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "tools",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "starter",
+      "time": "90 min",
+      "icon": "route",
+      "accent": "butter",
+      "tags": [
+        "business-analysis",
+        "requirements",
+        "process"
+      ],
+      "vendorsReferenced": [],
+      "url": "https://cyphermonkeylabs.com/ba-lab-grok-free-university-mesmerizing/",
+      "repo": "https://github.com/CypherMonkeyLabs/ba-lab-grok-free-university-mesmerizing",
+      "sources": [
+        {
+          "title": "BABOK Guide",
+          "url": "https://www.iiba.org/career-resources/a-business-analysis-professionals-foundation-for-success/babok/"
+        }
+      ]
+    },
+    {
+      "number": "16",
+      "seq": 16,
+      "id": "gemini-gems",
+      "kind": "gallery",
+      "title": "Gemini Gems Gallery",
+      "shortTitle": "Gems",
+      "tagline": "Read and copy free Gemini Gem desks, with sources left in view.",
+      "summary": "A free gallery of Gemini Gem desks. Each desk is a set of instructions you can read and copy into Gemini. It is practice material for the community, not an official Google product.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "ai",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "starter",
+      "time": "45 min",
+      "icon": "gem",
+      "accent": "lavender",
+      "tags": [
+        "gemini",
+        "gems",
+        "prompts"
+      ],
+      "vendorsReferenced": [
+        "Google"
+      ],
+      "url": "https://cyphermonkeylabs.com/gemini-gems-free-gallery/",
+      "repo": "https://github.com/CypherMonkeyLabs/gemini-gems-free-gallery",
+      "sources": [
+        {
+          "title": "Gemini Gems gallery",
+          "url": "https://cyphermonkeylabs.com/gemini-gems-free-gallery/"
+        }
+      ]
+    },
+    {
+      "number": "17",
+      "seq": 17,
+      "id": "sutra-nexus",
+      "kind": "lab",
+      "title": "Sutra Nexus",
+      "shortTitle": "Sutras",
+      "tagline": "Ancient sutras as files, cards, PDFs, and HTML.",
+      "summary": "Sutra Nexus opens ancient sutras as files, cards, PDFs, and HTML. Read the Ashtadhyayi lines, the Maheshvara sutras, and the Kashmir Shiva Sutras at your own pace. It is free, independent study.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "texts",
+      "status": "live",
+      "sprintPhase": "Live Now",
+      "level": "starter",
+      "time": "45 min",
+      "icon": "book",
+      "accent": "pink",
+      "tags": [
+        "sutras",
+        "files",
+        "cards",
+        "pdf",
+        "html"
+      ],
+      "vendorsReferenced": [],
+      "url": "https://cyphermonkeylabs.com/sutra-nexus/",
+      "repo": "https://github.com/CypherMonkeyLabs/sutra-nexus",
+      "sources": [
+        {
+          "title": "Shivasutra with Varttika (GRETIL)",
+          "url": "https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_zivasUtra-with-vArttika.htm"
+        }
+      ]
+    },
+    {
+      "number": "18",
+      "seq": 18,
+      "id": "fde-customer-zero-playbook",
+      "kind": "lab",
+      "title": "FDE Field Discovery Playbook",
+      "shortTitle": "FDE Playbook",
+      "tagline": "Turn messy problem statements into crisp system diagrams, SLIs, and launch gates.",
+      "summary": "Walk through a structured Forward Deployment Engineer field loop: scoping constraints, drafting architecture decision records, aligning teams on measurable goals, and planning safe rollback checkpoints.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "fde-applied-sciences",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "route",
+      "accent": "lavender",
+      "tags": [
+        "fde",
+        "architecture",
+        "discovery",
+        "sli"
+      ],
+      "vendorsReferenced": [],
+      "url": "https://cyphermonkeylabs.com/labs/fde-customer-zero-playbook/",
+      "repo": "https://github.com/github/spec-kit",
+      "sources": [
+        {
+          "title": "GitHub Spec Kit (GitHub)",
+          "url": "https://github.com/github/spec-kit"
+        },
+        {
+          "title": "OpenTelemetry Collector (GitHub)",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector"
+        }
+      ]
+    },
+    {
+      "number": "19",
+      "seq": 19,
+      "id": "eval-harness-red-team",
+      "kind": "lab",
+      "title": "Eval Harness & Red-Team Lab",
+      "shortTitle": "Eval Harness",
+      "tagline": "Build repeatable LLM evaluation suites and adversarial checks before any rollout.",
+      "summary": "Compare deterministic checks, LLM-as-judge rubrics, and adversarial prompt suites side by side. Measure regression drift across model upgrades and log reproducible scorecards using open-source harnesses.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "fde-applied-sciences",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "shield",
+      "accent": "lavender",
+      "tags": [
+        "evals",
+        "red-team",
+        "safety",
+        "regression"
+      ],
+      "vendorsReferenced": [
+        "Promptfoo"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/eval-harness-red-team/",
+      "repo": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "sources": [
+        {
+          "title": "UK AISI Inspect AI (GitHub)",
+          "url": "https://github.com/UKGovernmentBEIS/inspect_ai"
+        },
+        {
+          "title": "Promptfoo (GitHub)",
+          "url": "https://github.com/promptfoo/promptfoo"
+        }
+      ]
+    },
+    {
+      "number": "20",
+      "seq": 20,
+      "id": "otel-production-cutover",
+      "kind": "lab",
+      "title": "OpenTelemetry Cutover Studio",
+      "shortTitle": "OTel Cutover",
+      "tagline": "Instrument traces, metrics, and logs for zero-surprise staging-to-live cutovers.",
+      "summary": "Wire OpenTelemetry collectors, Prometheus scrapers, and Grafana dashboards around a sample agent API. Practice canary comparisons, burn-rate alerts, and post-change verification checklists.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "fde-applied-sciences",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "waveform",
+      "accent": "lavender",
+      "tags": [
+        "opentelemetry",
+        "prometheus",
+        "grafana",
+        "sre"
+      ],
+      "vendorsReferenced": [
+        "OpenTelemetry",
+        "Grafana"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/otel-production-cutover/",
+      "repo": "https://github.com/open-telemetry/opentelemetry-collector",
+      "sources": [
+        {
+          "title": "OpenTelemetry Collector (GitHub)",
+          "url": "https://github.com/open-telemetry/opentelemetry-collector"
+        },
+        {
+          "title": "Prometheus (GitHub)",
+          "url": "https://github.com/prometheus/prometheus"
+        },
+        {
+          "title": "Grafana (GitHub)",
+          "url": "https://github.com/grafana/grafana"
+        }
+      ]
+    },
+    {
+      "number": "21",
+      "seq": 21,
+      "id": "scientific-computing-workflows",
+      "kind": "lab",
+      "title": "Applied Scientific Computing Lab",
+      "shortTitle": "Sci Computing",
+      "tagline": "Structure reproducible notebooks, numerical pipelines, and automated experiment logs.",
+      "summary": "Explore reproducible scientific workflows combining Python environments, versioned datasets, and automated figure generation. Check numerical stability and document assumptions clearly for peer review.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "fde-applied-sciences",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "3 hours",
+      "icon": "spark",
+      "accent": "lavender",
+      "tags": [
+        "science",
+        "reproducibility",
+        "python",
+        "data"
+      ],
+      "vendorsReferenced": [
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/scientific-computing-workflows/",
+      "repo": "https://github.com/huggingface/datasets",
+      "sources": [
+        {
+          "title": "Hugging Face Datasets (GitHub)",
+          "url": "https://github.com/huggingface/datasets"
+        },
+        {
+          "title": "RAPIDS cuDF (GitHub)",
+          "url": "https://github.com/rapidsai/cudf"
+        }
+      ]
+    },
+    {
+      "number": "22",
+      "seq": 22,
+      "id": "zero-trust-supply-chain",
+      "kind": "lab",
+      "title": "Supply-Chain Signing & Cosign",
+      "shortTitle": "Sigstore",
+      "tagline": "Sign artifacts, verify container provenance, and enforce policy gates in CI.",
+      "summary": "Practice cryptographic signing and policy verification using Sigstore Cosign and Open Policy Agent. Trace how immutable provenance records prevent tampered releases from reaching learners or operators.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "fde-applied-sciences",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "shield",
+      "accent": "lavender",
+      "tags": [
+        "security",
+        "sigstore",
+        "cosign",
+        "opa"
+      ],
+      "vendorsReferenced": [
+        "Sigstore",
+        "OPA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/zero-trust-supply-chain/",
+      "repo": "https://github.com/sigstore/cosign",
+      "sources": [
+        {
+          "title": "Sigstore Cosign (GitHub)",
+          "url": "https://github.com/sigstore/cosign"
+        },
+        {
+          "title": "Open Policy Agent (GitHub)",
+          "url": "https://github.com/open-policy-agent/opa"
+        }
+      ]
+    },
+    {
+      "number": "23",
+      "seq": 23,
+      "id": "systems-reliability-chaos",
+      "kind": "lab",
+      "title": "Reliability & Failure Drills",
+      "shortTitle": "SRE Drills",
+      "tagline": "Model timeouts, circuit breakers, and retry storms inside a safe sandbox.",
+      "summary": "Study failure modes in distributed AI workflows: upstream throttling, slow tool calls, and partial outages. Practice designing graceful fallbacks, dead-letter queues, and clear incident runbooks.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "fde-applied-sciences",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "pilot",
+      "time": "3 hours",
+      "icon": "nodes",
+      "accent": "lavender",
+      "tags": [
+        "reliability",
+        "chaos",
+        "resilience",
+        "runbooks"
+      ],
+      "vendorsReferenced": [
+        "OpenTelemetry"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/systems-reliability-chaos/",
+      "repo": "https://github.com/kubernetes/kubernetes",
+      "sources": [
+        {
+          "title": "Kubernetes (GitHub)",
+          "url": "https://github.com/kubernetes/kubernetes"
+        },
+        {
+          "title": "Prometheus (GitHub)",
+          "url": "https://github.com/prometheus/prometheus"
+        }
+      ]
+    },
+    {
+      "number": "24",
+      "seq": 24,
+      "id": "applied-rag-verification",
+      "kind": "lab",
+      "title": "Grounded RAG & Citation Audit",
+      "shortTitle": "RAG Audit",
+      "tagline": "Score retrieval recall, citation faithfulness, and abstention on hard queries.",
+      "summary": "Build a side-by-side retrieval evaluation lab that checks chunking strategies, hybrid ranking, and strict source citations. Catch unsupported claims automatically before answers reach a reader.",
+      "trackId": "fde-applied-sciences",
+      "trackTitle": "Forward Deployment & Applied Sciences",
+      "ecosystem": "FDE & Applied Sciences",
+      "legacyCategory": "fde-applied-sciences",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "book",
+      "accent": "lavender",
+      "tags": [
+        "rag",
+        "citations",
+        "evals",
+        "grounding"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA",
+        "Docling"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/applied-rag-verification/",
+      "repo": "https://github.com/NVIDIA-AI-Blueprints/rag",
+      "sources": [
+        {
+          "title": "NVIDIA RAG Blueprint (GitHub)",
+          "url": "https://github.com/NVIDIA-AI-Blueprints/rag"
+        },
+        {
+          "title": "Docling (GitHub)",
+          "url": "https://github.com/docling-project/docling"
+        }
+      ]
+    },
+    {
+      "number": "25",
+      "seq": 25,
+      "id": "claude-code-devops-workflows",
+      "kind": "lab",
+      "title": "Claude Code DevOps Workflows",
+      "shortTitle": "Claude Code",
+      "tagline": "Run disciplined plan-edit-verify loops with hooks, permissions, and CI gates.",
+      "summary": "Study Claude Code architecture patterns for repository triage, automated test loops, and clean diff reviews. Focus on least-privilege permissions, deterministic scripts, and clear handoff docs.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "spark",
+      "accent": "peach",
+      "tags": [
+        "anthropic",
+        "claude-code",
+        "devops",
+        "ci"
+      ],
+      "vendorsReferenced": [
+        "Anthropic"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/claude-code-devops-workflows/",
+      "repo": "https://github.com/anthropics/claude-code",
+      "sources": [
+        {
+          "title": "Anthropic Claude Code (GitHub)",
+          "url": "https://github.com/anthropics/claude-code"
+        },
+        {
+          "title": "Anthropic GitHub Org",
+          "url": "https://github.com/anthropics"
+        }
+      ]
+    },
+    {
+      "number": "26",
+      "seq": 26,
+      "id": "mcp-server-engineering",
+      "kind": "lab",
+      "title": "MCP Server Engineering Studio",
+      "shortTitle": "MCP Servers",
+      "tagline": "Design typed Model Context Protocol servers with safe tools, schemas, and auth.",
+      "summary": "Inspect the Model Context Protocol specification and build clean read-first tools with strict input validation. Practice testing transports, pagination, and error envelopes in Python and TypeScript.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "nodes",
+      "accent": "peach",
+      "tags": [
+        "mcp",
+        "protocol",
+        "tools",
+        "schemas"
+      ],
+      "vendorsReferenced": [
+        "Anthropic",
+        "MCP"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/mcp-server-engineering/",
+      "repo": "https://github.com/modelcontextprotocol/servers",
+      "sources": [
+        {
+          "title": "MCP Reference Servers (GitHub)",
+          "url": "https://github.com/modelcontextprotocol/servers"
+        },
+        {
+          "title": "MCP Specification (GitHub)",
+          "url": "https://github.com/modelcontextprotocol/specification"
+        }
+      ]
+    },
+    {
+      "number": "27",
+      "seq": 27,
+      "id": "anthropic-agent-skills",
+      "kind": "lab",
+      "title": "Agent Skills & Playbook Design",
+      "shortTitle": "Agent Skills",
+      "tagline": "Package reusable instructions, templates, and verifiers as modular agent skills.",
+      "summary": "Explore how structured Agent Skills keep complex engineering workflows crisp, testable, and reusable across teams. Review folder conventions, progressive context loading, and regression checks.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "book",
+      "accent": "peach",
+      "tags": [
+        "anthropic",
+        "skills",
+        "workflows",
+        "agents"
+      ],
+      "vendorsReferenced": [
+        "Anthropic"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/anthropic-agent-skills/",
+      "repo": "https://github.com/anthropics/skills",
+      "sources": [
+        {
+          "title": "Anthropic Skills (GitHub)",
+          "url": "https://github.com/anthropics/skills"
+        },
+        {
+          "title": "Anthropic Courses (GitHub)",
+          "url": "https://github.com/anthropics/courses"
+        }
+      ]
+    },
+    {
+      "number": "28",
+      "seq": 28,
+      "id": "mcp-python-sdk-lab",
+      "kind": "lab",
+      "title": "MCP Python SDK Deep Dive",
+      "shortTitle": "MCP Python",
+      "tagline": "Build async Python MCP servers with structured outputs, resources, and prompts.",
+      "summary": "Hands-on patterns with the official MCP Python SDK: declaring validated schemas, streaming progress notifications, wrapping external APIs safely, and writing automated contract tests.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "nodes",
+      "accent": "peach",
+      "tags": [
+        "mcp",
+        "python",
+        "sdk",
+        "async"
+      ],
+      "vendorsReferenced": [
+        "MCP"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/mcp-python-sdk-lab/",
+      "repo": "https://github.com/modelcontextprotocol/python-sdk",
+      "sources": [
+        {
+          "title": "MCP Python SDK (GitHub)",
+          "url": "https://github.com/modelcontextprotocol/python-sdk"
+        }
+      ]
+    },
+    {
+      "number": "29",
+      "seq": 29,
+      "id": "mcp-typescript-sdk-lab",
+      "kind": "lab",
+      "title": "MCP TypeScript SDK Lab",
+      "shortTitle": "MCP TS SDK",
+      "tagline": "Ship type-safe TypeScript MCP connectors with strict runtime input checks.",
+      "summary": "Explore the official MCP TypeScript SDK for edge and Node runtimes. Build strict parameter validators, clear tool descriptions, and integration harnesses that catch malformed payloads early.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "nodes",
+      "accent": "peach",
+      "tags": [
+        "mcp",
+        "typescript",
+        "sdk",
+        "validation"
+      ],
+      "vendorsReferenced": [
+        "MCP"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/mcp-typescript-sdk-lab/",
+      "repo": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "sources": [
+        {
+          "title": "MCP TypeScript SDK (GitHub)",
+          "url": "https://github.com/modelcontextprotocol/typescript-sdk"
+        }
+      ]
+    },
+    {
+      "number": "30",
+      "seq": 30,
+      "id": "anthropic-cookbooks-lab",
+      "kind": "lab",
+      "title": "Anthropic Cookbooks Patterns",
+      "shortTitle": "Cookbooks",
+      "tagline": "Practice prompt caching, tool orchestration, citations, and structured extraction.",
+      "summary": "Work through curated recipes from the official Anthropic Cookbooks: document parsing, multi-step routing, citation checks, and batch workflows with transparent latency and token budgets.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "starter",
+      "time": "2 hours",
+      "icon": "book",
+      "accent": "peach",
+      "tags": [
+        "anthropic",
+        "cookbook",
+        "patterns",
+        "citations"
+      ],
+      "vendorsReferenced": [
+        "Anthropic"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/anthropic-cookbooks-lab/",
+      "repo": "https://github.com/anthropics/claude-cookbooks",
+      "sources": [
+        {
+          "title": "Anthropic Claude Cookbooks (GitHub)",
+          "url": "https://github.com/anthropics/claude-cookbooks"
+        },
+        {
+          "title": "Anthropic Cookbook (GitHub)",
+          "url": "https://github.com/anthropics/anthropic-cookbook"
+        }
+      ]
+    },
+    {
+      "number": "31",
+      "seq": 31,
+      "id": "anthropic-sdk-python-lab",
+      "kind": "lab",
+      "title": "Anthropic Python SDK Mastery",
+      "shortTitle": "Claude Py SDK",
+      "tagline": "Stream responses, handle retries cleanly, and orchestrate typed tool calls.",
+      "summary": "Build resilient Python libraries around Claude models with typed message loops, exponential backoff, token accounting, and clean separation between model reasoning and deterministic tools.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "spark",
+      "accent": "peach",
+      "tags": [
+        "anthropic",
+        "python",
+        "streaming",
+        "tools"
+      ],
+      "vendorsReferenced": [
+        "Anthropic"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/anthropic-sdk-python-lab/",
+      "repo": "https://github.com/anthropics/anthropic-sdk-python",
+      "sources": [
+        {
+          "title": "Anthropic SDK Python (GitHub)",
+          "url": "https://github.com/anthropics/anthropic-sdk-python"
+        }
+      ]
+    },
+    {
+      "number": "32",
+      "seq": 32,
+      "id": "anthropic-sdk-ts-lab",
+      "kind": "lab",
+      "title": "Anthropic TypeScript SDK Lab",
+      "shortTitle": "Claude TS SDK",
+      "tagline": "Create web-ready TypeScript agent loops with strict typing and safe timeouts.",
+      "summary": "Learn idiomatic TypeScript patterns using the official Anthropic SDK: streaming SSE events, abort controllers, schema-guarded outputs, and clean unit tests with recorded fixtures.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "spark",
+      "accent": "peach",
+      "tags": [
+        "anthropic",
+        "typescript",
+        "streaming",
+        "sse"
+      ],
+      "vendorsReferenced": [
+        "Anthropic"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/anthropic-sdk-ts-lab/",
+      "repo": "https://github.com/anthropics/anthropic-sdk-typescript",
+      "sources": [
+        {
+          "title": "Anthropic SDK TypeScript (GitHub)",
+          "url": "https://github.com/anthropics/anthropic-sdk-typescript"
+        }
+      ]
+    },
+    {
+      "number": "33",
+      "seq": 33,
+      "id": "anthropic-evals-safety",
+      "kind": "lab",
+      "title": "Anthropic Evals & Guardrails",
+      "shortTitle": "Claude Evals",
+      "tagline": "Study refusal calibration, prompt-injection defense, and automated eval suites.",
+      "summary": "Analyze open evaluation datasets and design regression tests for safety boundaries, instruction hierarchy, and untrusted input isolation across agentic DevOps pipelines.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "shield",
+      "accent": "peach",
+      "tags": [
+        "anthropic",
+        "evals",
+        "safety",
+        "guardrails"
+      ],
+      "vendorsReferenced": [
+        "Anthropic"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/anthropic-evals-safety/",
+      "repo": "https://github.com/anthropics/evals",
+      "sources": [
+        {
+          "title": "Anthropic Evals (GitHub)",
+          "url": "https://github.com/anthropics/evals"
+        }
+      ]
+    },
+    {
+      "number": "34",
+      "seq": 34,
+      "id": "gitops-argocd-agent-delivery",
+      "kind": "lab",
+      "title": "GitOps Agent Delivery (Argo CD)",
+      "shortTitle": "GitOps Argo",
+      "tagline": "Automate declarative rollouts, drift detection, and instant rollbacks on Git merges.",
+      "summary": "Pair declarative GitOps reconciliation in Argo CD with automated eval gates and policy checks. Trace every deployment directly back to a signed commit and verified test summary.",
+      "trackId": "anthropic-devops",
+      "trackTitle": "Anthropic & DevOps Engineering",
+      "ecosystem": "Anthropic & MCP",
+      "legacyCategory": "anthropic-devops",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "pilot",
+      "time": "3 hours",
+      "icon": "route",
+      "accent": "peach",
+      "tags": [
+        "gitops",
+        "argocd",
+        "kubernetes",
+        "ci-cd"
+      ],
+      "vendorsReferenced": [
+        "Argo CD",
+        "Kubernetes"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/gitops-argocd-agent-delivery/",
+      "repo": "https://github.com/argoproj/argo-cd",
+      "sources": [
+        {
+          "title": "Argo CD (GitHub)",
+          "url": "https://github.com/argoproj/argo-cd"
+        },
+        {
+          "title": "Kubernetes (GitHub)",
+          "url": "https://github.com/kubernetes/kubernetes"
+        }
+      ]
+    },
+    {
+      "number": "35",
+      "seq": 35,
+      "id": "openai-agents-sdk-lab",
+      "kind": "lab",
+      "title": "OpenAI Agents SDK Lab",
+      "shortTitle": "Agents SDK",
+      "tagline": "Compose multi-agent handoffs, guardrails, sessions, and traces in Python.",
+      "summary": "Explore the official OpenAI Agents SDK: define typed tool functions, handoff graphs, input/output guardrails, and trace spans to debug multi-step workflows transparently.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "nodes",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "agents",
+        "handoffs",
+        "tracing"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-agents-sdk-lab/",
+      "repo": "https://github.com/openai/openai-agents-python",
+      "sources": [
+        {
+          "title": "OpenAI Agents Python (GitHub)",
+          "url": "https://github.com/openai/openai-agents-python"
+        },
+        {
+          "title": "OpenAI GitHub Org",
+          "url": "https://github.com/openai"
+        }
+      ]
+    },
+    {
+      "number": "36",
+      "seq": 36,
+      "id": "openai-codex-cli-workflows",
+      "kind": "lab",
+      "title": "OpenAI Codex CLI Studio",
+      "shortTitle": "Codex CLI",
+      "tagline": "Run sandboxed coding loops with strict diff checks, approvals, and tests.",
+      "summary": "Practice repository engineering patterns inspired by the open-source Codex CLI: isolating execution environments, writing concise task specs, reviewing diffs critically, and verifying every test run.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "spark",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "codex",
+        "cli",
+        "sandbox"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-codex-cli-workflows/",
+      "repo": "https://github.com/openai/codex",
+      "sources": [
+        {
+          "title": "OpenAI Codex (GitHub)",
+          "url": "https://github.com/openai/codex"
+        }
+      ]
+    },
+    {
+      "number": "37",
+      "seq": 37,
+      "id": "openai-evals-benchmark",
+      "kind": "lab",
+      "title": "OpenAI Evals Framework Lab",
+      "shortTitle": "OpenAI Evals",
+      "tagline": "Write reproducible benchmark specs and track model accuracy over time.",
+      "summary": "Use the OpenAI Evals registry architecture to design custom task datasets, exact-match and model-graded metrics, and clean summary reports for objective model comparisons.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "shield",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "evals",
+        "benchmarks",
+        "metrics"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-evals-benchmark/",
+      "repo": "https://github.com/openai/evals",
+      "sources": [
+        {
+          "title": "OpenAI Evals (GitHub)",
+          "url": "https://github.com/openai/evals"
+        }
+      ]
+    },
+    {
+      "number": "38",
+      "seq": 38,
+      "id": "openai-realtime-voice",
+      "kind": "lab",
+      "title": "OpenAI Realtime Voice Console",
+      "shortTitle": "Realtime Voice",
+      "tagline": "Stream bi-directional speech over WebRTC with tool calls and turn control.",
+      "summary": "Inspect the official Realtime console patterns for sub-second voice interactions. Trace session events, VAD thresholds, audio buffering, and function call recovery without losing conversation state.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "waveform",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "realtime",
+        "voice",
+        "webrtc"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-realtime-voice/",
+      "repo": "https://github.com/openai/openai-realtime-console",
+      "sources": [
+        {
+          "title": "OpenAI Realtime Console (GitHub)",
+          "url": "https://github.com/openai/openai-realtime-console"
+        }
+      ]
+    },
+    {
+      "number": "39",
+      "seq": 39,
+      "id": "openai-cookbook-studio",
+      "kind": "lab",
+      "title": "OpenAI Cookbook Engineering",
+      "shortTitle": "OAI Cookbook",
+      "tagline": "Apply verified recipes for structured outputs, embeddings, and multimodal parsing.",
+      "summary": "Follow high-signal notebooks from the OpenAI Cookbook covering JSON schema enforcement, retrieval reranking, vision extraction, and latency optimization across everyday engineering tasks.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "starter",
+      "time": "2 hours",
+      "icon": "book",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "cookbook",
+        "structured",
+        "embeddings"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-cookbook-studio/",
+      "repo": "https://github.com/openai/openai-cookbook",
+      "sources": [
+        {
+          "title": "OpenAI Cookbook (GitHub)",
+          "url": "https://github.com/openai/openai-cookbook"
+        }
+      ]
+    },
+    {
+      "number": "40",
+      "seq": 40,
+      "id": "openai-python-sdk-lab",
+      "kind": "lab",
+      "title": "OpenAI Python SDK Patterns",
+      "shortTitle": "OAI Python",
+      "tagline": "Master typed Responses calls, async concurrency, and robust retry limits.",
+      "summary": "Structure clean Python modules around the official OpenAI SDK: Pydantic schema parsing, bounded concurrency, structured error handling, and mockable interfaces for deterministic tests.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "chat",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "python",
+        "sdk",
+        "pydantic"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-python-sdk-lab/",
+      "repo": "https://github.com/openai/openai-python",
+      "sources": [
+        {
+          "title": "OpenAI Python SDK (GitHub)",
+          "url": "https://github.com/openai/openai-python"
+        }
+      ]
+    },
+    {
+      "number": "41",
+      "seq": 41,
+      "id": "openai-swarm-ergonomics",
+      "kind": "lab",
+      "title": "Lightweight Handoff Patterns",
+      "shortTitle": "Swarm Lab",
+      "tagline": "Compare minimal educational multi-agent handoffs with full production runtimes.",
+      "summary": "Inspect the educational Swarm pattern to understand how simple routine-and-handoff loops work under the hood, then map where typed schemas, persistence, and guardrails become essential.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "starter",
+      "time": "90 minutes",
+      "icon": "route",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "swarm",
+        "handoffs",
+        "patterns"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-swarm-ergonomics/",
+      "repo": "https://github.com/openai/swarm",
+      "sources": [
+        {
+          "title": "OpenAI Swarm (GitHub)",
+          "url": "https://github.com/openai/swarm"
+        }
+      ]
+    },
+    {
+      "number": "42",
+      "seq": 42,
+      "id": "openai-whisper-asr",
+      "kind": "lab",
+      "title": "Whisper Speech Recognition Lab",
+      "shortTitle": "Whisper ASR",
+      "tagline": "Run local multilingual transcription and measure word-error-rate on noisy audio.",
+      "summary": "Deploy Whisper locally for offline speech-to-text across accents and domain jargon. Build a tiny WER test suite to compare model sizes, latency, and punctuation fidelity.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "waveform",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "whisper",
+        "asr",
+        "multilingual"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-whisper-asr/",
+      "repo": "https://github.com/openai/whisper",
+      "sources": [
+        {
+          "title": "OpenAI Whisper (GitHub)",
+          "url": "https://github.com/openai/whisper"
+        }
+      ]
+    },
+    {
+      "number": "43",
+      "seq": 43,
+      "id": "openai-tiktoken-budgets",
+      "kind": "lab",
+      "title": "Tiktoken & Context Budgeting",
+      "shortTitle": "Tiktoken",
+      "tagline": "Profile token counts, chunk boundaries, and prompt budgets accurately.",
+      "summary": "Inspect BPE tokenization with tiktoken to see how code, multilingual scripts, and JSON expand token counts. Design deterministic chunking and context-window guardrails before model calls.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "starter",
+      "time": "90 minutes",
+      "icon": "gem",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "tiktoken",
+        "tokens",
+        "context"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-tiktoken-budgets/",
+      "repo": "https://github.com/openai/tiktoken",
+      "sources": [
+        {
+          "title": "OpenAI Tiktoken (GitHub)",
+          "url": "https://github.com/openai/tiktoken"
+        }
+      ]
+    },
+    {
+      "number": "44",
+      "seq": 44,
+      "id": "openai-structured-contracts",
+      "kind": "lab",
+      "title": "Structured JSON Contract Lab",
+      "shortTitle": "JSON Contracts",
+      "tagline": "Enforce strict JSON schemas between model outputs and downstream APIs.",
+      "summary": "Design zero-guesswork output contracts with strict JSON Schema validation, enum locking, and refusal-safe fallbacks so downstream workflows never crash on unexpected model text.",
+      "trackId": "openai-codex",
+      "trackTitle": "OpenAI Ecosystem & Codex",
+      "ecosystem": "OpenAI & Codex",
+      "legacyCategory": "openai-codex",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "shield",
+      "accent": "mint",
+      "tags": [
+        "openai",
+        "json-schema",
+        "contracts",
+        "validation"
+      ],
+      "vendorsReferenced": [
+        "OpenAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/openai-structured-contracts/",
+      "repo": "https://github.com/openai/openai-cookbook",
+      "sources": [
+        {
+          "title": "OpenAI Cookbook (GitHub)",
+          "url": "https://github.com/openai/openai-cookbook"
+        }
+      ]
+    },
+    {
+      "number": "45",
+      "seq": 45,
+      "id": "xai-grok-sdk-studio",
+      "kind": "lab",
+      "title": "xAI Grok SDK & Tooling Lab",
+      "shortTitle": "Grok SDK",
+      "tagline": "Build typed Grok workflows with streaming, search grounding, and structured calls.",
+      "summary": "Explore the official xAI Python SDK and cookbook recipes. Practice clean prompt design, streaming responses, tool schemas, and reproducible evaluation logs across real engineering questions.",
+      "trackId": "xai-spacex-systems",
+      "trackTitle": "xAI, Grok & SpaceX Systems",
+      "ecosystem": "xAI & Aerospace",
+      "legacyCategory": "xai-spacex-systems",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "spark",
+      "accent": "butter",
+      "tags": [
+        "xai",
+        "grok",
+        "python",
+        "sdk"
+      ],
+      "vendorsReferenced": [
+        "xAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/xai-grok-sdk-studio/",
+      "repo": "https://github.com/xai-org/xai-sdk-python",
+      "sources": [
+        {
+          "title": "xAI Python SDK (GitHub)",
+          "url": "https://github.com/xai-org/xai-sdk-python"
+        },
+        {
+          "title": "xAI Cookbook (GitHub)",
+          "url": "https://github.com/xai-org/xai-cookbook"
+        }
+      ]
+    },
+    {
+      "number": "46",
+      "seq": 46,
+      "id": "spacex-telemetry-dashboard",
+      "kind": "lab",
+      "title": "Mission-Control Telemetry UI",
+      "shortTitle": "Mission UI",
+      "tagline": "Build high-clarity launch telemetry consoles inspired by aerospace mission rooms.",
+      "summary": "Design an accessible, light-theme telemetry dashboard displaying live-shaped launch streams, anomaly badges, and time-series plots using NASA Open MCT concepts and public SpaceX community API schemas.",
+      "trackId": "xai-spacex-systems",
+      "trackTitle": "xAI, Grok & SpaceX Systems",
+      "ecosystem": "xAI & Aerospace",
+      "legacyCategory": "xai-spacex-systems",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "route",
+      "accent": "butter",
+      "tags": [
+        "aerospace",
+        "telemetry",
+        "openmct",
+        "dashboards"
+      ],
+      "vendorsReferenced": [
+        "SpaceX",
+        "NASA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/spacex-telemetry-dashboard/",
+      "repo": "https://github.com/nasa/openmct",
+      "sources": [
+        {
+          "title": "NASA Open MCT (GitHub)",
+          "url": "https://github.com/nasa/openmct"
+        },
+        {
+          "title": "SpaceX Community API (GitHub)",
+          "url": "https://github.com/r-spacex/SpaceX-API"
+        }
+      ]
+    },
+    {
+      "number": "47",
+      "seq": 47,
+      "id": "xai-grok1-architecture",
+      "kind": "lab",
+      "title": "Grok-1 Open Weights Architecture",
+      "shortTitle": "Grok-1 MoE",
+      "tagline": "Walk through Mixture-of-Experts routing, sharding, and JAX tensor layouts.",
+      "summary": "Study the open-release Grok-1 repository to understand sparse Mixture-of-Experts transformer blocks, router load balancing, and checkpoint sharding across multi-device topologies.",
+      "trackId": "xai-spacex-systems",
+      "trackTitle": "xAI, Grok & SpaceX Systems",
+      "ecosystem": "xAI & Aerospace",
+      "legacyCategory": "xai-spacex-systems",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "pilot",
+      "time": "4 hours",
+      "icon": "nodes",
+      "accent": "butter",
+      "tags": [
+        "xai",
+        "grok-1",
+        "moe",
+        "transformers"
+      ],
+      "vendorsReferenced": [
+        "xAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/xai-grok1-architecture/",
+      "repo": "https://github.com/xai-org/grok-1",
+      "sources": [
+        {
+          "title": "xAI Grok-1 (GitHub)",
+          "url": "https://github.com/xai-org/grok-1"
+        },
+        {
+          "title": "xAI GitHub Org",
+          "url": "https://github.com/xai-org"
+        }
+      ]
+    },
+    {
+      "number": "48",
+      "seq": 48,
+      "id": "nasa-fprime-flight-software",
+      "kind": "lab",
+      "title": "Flight Software (NASA F Prime)",
+      "shortTitle": "F Prime",
+      "tagline": "Model component-based embedded flight software with deterministic message ports.",
+      "summary": "Explore NASA F Prime component architecture to learn how aerospace teams isolate hardware drivers, enforce static memory budgets, and test telemetry commands before flight.",
+      "trackId": "xai-spacex-systems",
+      "trackTitle": "xAI, Grok & SpaceX Systems",
+      "ecosystem": "xAI & Aerospace",
+      "legacyCategory": "xai-spacex-systems",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "pilot",
+      "time": "4 hours",
+      "icon": "shield",
+      "accent": "butter",
+      "tags": [
+        "aerospace",
+        "fprime",
+        "embedded",
+        "safety"
+      ],
+      "vendorsReferenced": [
+        "NASA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nasa-fprime-flight-software/",
+      "repo": "https://github.com/nasa/fprime",
+      "sources": [
+        {
+          "title": "NASA F Prime (GitHub)",
+          "url": "https://github.com/nasa/fprime"
+        }
+      ]
+    },
+    {
+      "number": "49",
+      "seq": 49,
+      "id": "kafka-realtime-telemetry",
+      "kind": "lab",
+      "title": "Kafka Event Streaming Pipelines",
+      "shortTitle": "Apache Kafka",
+      "tagline": "Partition high-throughput telemetry events with backpressure and replay drills.",
+      "summary": "Build durable event streams modeled on aerospace ground stations. Practice topic partitioning, consumer group lag tracking, schema evolution, and deterministic replay from offsets.",
+      "trackId": "xai-spacex-systems",
+      "trackTitle": "xAI, Grok & SpaceX Systems",
+      "ecosystem": "xAI & Aerospace",
+      "legacyCategory": "xai-spacex-systems",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "waveform",
+      "accent": "butter",
+      "tags": [
+        "kafka",
+        "streaming",
+        "telemetry",
+        "events"
+      ],
+      "vendorsReferenced": [
+        "Apache"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/kafka-realtime-telemetry/",
+      "repo": "https://github.com/apache/kafka",
+      "sources": [
+        {
+          "title": "Apache Kafka (GitHub)",
+          "url": "https://github.com/apache/kafka"
+        }
+      ]
+    },
+    {
+      "number": "50",
+      "seq": 50,
+      "id": "flink-stream-analytics",
+      "kind": "lab",
+      "title": "Flink Stateful Stream Analytics",
+      "shortTitle": "Apache Flink",
+      "tagline": "Compute windowed aggregations and real-time anomaly alerts over live event streams.",
+      "summary": "Apply event-time watermarks, sliding windows, and checkpointed state in Apache Flink to detect sensor drift and route anomalies reliably under bursty telemetry loads.",
+      "trackId": "xai-spacex-systems",
+      "trackTitle": "xAI, Grok & SpaceX Systems",
+      "ecosystem": "xAI & Aerospace",
+      "legacyCategory": "xai-spacex-systems",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "pilot",
+      "time": "3 hours",
+      "icon": "waveform",
+      "accent": "butter",
+      "tags": [
+        "flink",
+        "streaming",
+        "windowing",
+        "analytics"
+      ],
+      "vendorsReferenced": [
+        "Apache"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/flink-stream-analytics/",
+      "repo": "https://github.com/apache/flink",
+      "sources": [
+        {
+          "title": "Apache Flink (GitHub)",
+          "url": "https://github.com/apache/flink"
+        }
+      ]
+    },
+    {
+      "number": "51",
+      "seq": 51,
+      "id": "spacex-mission-checklists",
+      "kind": "lab",
+      "title": "Aerospace Go/No-Go Release Gates",
+      "shortTitle": "Go/No-Go",
+      "tagline": "Adapt flight-readiness checklists to zero-defect software launch approvals.",
+      "summary": "Translate aerospace readiness reviews into crisp software launch matrices covering telemetry health, abort criteria, rollback drills, and owner sign-off without bureaucracy.",
+      "trackId": "xai-spacex-systems",
+      "trackTitle": "xAI, Grok & SpaceX Systems",
+      "ecosystem": "xAI & Aerospace",
+      "legacyCategory": "xai-spacex-systems",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "shield",
+      "accent": "butter",
+      "tags": [
+        "spacex",
+        "checklists",
+        "reliability",
+        "launch"
+      ],
+      "vendorsReferenced": [
+        "SpaceX"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/spacex-mission-checklists/",
+      "repo": "https://github.com/spacex",
+      "sources": [
+        {
+          "title": "SpaceX GitHub Org",
+          "url": "https://github.com/spacex"
+        }
+      ]
+    },
+    {
+      "number": "52",
+      "seq": 52,
+      "id": "xai-cookbook-multimodal",
+      "kind": "lab",
+      "title": "xAI Cookbook Multimodal Lab",
+      "shortTitle": "xAI Cookbook",
+      "tagline": "Combine text, images, and structured extraction in concise Grok workflows.",
+      "summary": "Test multimodal prompting and verification recipes from the official xAI Cookbook. Practice visual diagram inspection, strict output validation, and concise error reporting.",
+      "trackId": "xai-spacex-systems",
+      "trackTitle": "xAI, Grok & SpaceX Systems",
+      "ecosystem": "xAI & Aerospace",
+      "legacyCategory": "xai-spacex-systems",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "gem",
+      "accent": "butter",
+      "tags": [
+        "xai",
+        "cookbook",
+        "multimodal",
+        "vision"
+      ],
+      "vendorsReferenced": [
+        "xAI"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/xai-cookbook-multimodal/",
+      "repo": "https://github.com/xai-org/xai-cookbook",
+      "sources": [
+        {
+          "title": "xAI Cookbook (GitHub)",
+          "url": "https://github.com/xai-org/xai-cookbook"
+        }
+      ]
+    },
+    {
+      "number": "53",
+      "seq": 53,
+      "id": "high-throughput-data-indexing",
+      "kind": "lab",
+      "title": "Local-First File & Media Indexing",
+      "shortTitle": "Virtual FS",
+      "tagline": "Explore Rust-powered content-addressed indexing across multi-device archives.",
+      "summary": "Study modern virtual distributed file system patterns for organizing massive research corpora, logs, and lab artifacts across local workstations with strong content hashing.",
+      "trackId": "xai-spacex-systems",
+      "trackTitle": "xAI, Grok & SpaceX Systems",
+      "ecosystem": "xAI & Aerospace",
+      "legacyCategory": "xai-spacex-systems",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "nodes",
+      "accent": "butter",
+      "tags": [
+        "rust",
+        "indexing",
+        "local-first",
+        "storage"
+      ],
+      "vendorsReferenced": [
+        "Spacedrive"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/high-throughput-data-indexing/",
+      "repo": "https://github.com/spacedriveapp/spacedrive",
+      "sources": [
+        {
+          "title": "Spacedrive (GitHub)",
+          "url": "https://github.com/spacedriveapp/spacedrive"
+        }
+      ]
+    },
+    {
+      "number": "54",
+      "seq": 54,
+      "id": "hf-transformers-studio",
+      "kind": "lab",
+      "title": "Transformers Core Pipeline Lab",
+      "shortTitle": "Transformers",
+      "tagline": "Load open-weight models, tokenizers, and pipelines cleanly on CPU or GPU.",
+      "summary": "Practice model cards, tokenization inspection, quantization flags, and reproducible inference scripts with Hugging Face Transformers. Compare open models transparently against task benchmarks.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "starter",
+      "time": "2 hours",
+      "icon": "gem",
+      "accent": "butter",
+      "tags": [
+        "huggingface",
+        "transformers",
+        "oss",
+        "inference"
+      ],
+      "vendorsReferenced": [
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/hf-transformers-studio/",
+      "repo": "https://github.com/huggingface/transformers",
+      "sources": [
+        {
+          "title": "Hugging Face Transformers (GitHub)",
+          "url": "https://github.com/huggingface/transformers"
+        },
+        {
+          "title": "Hugging Face GitHub Org",
+          "url": "https://github.com/huggingface"
+        }
+      ]
+    },
+    {
+      "number": "55",
+      "seq": 55,
+      "id": "hf-smolagents-lab",
+      "kind": "lab",
+      "title": "SmolAgents Code-First Agents",
+      "shortTitle": "SmolAgents",
+      "tagline": "Build minimal, inspectable Python agents that reason and compose tools cleanly.",
+      "summary": "Inspect the lightweight SmolAgents architecture to see how concise code-acting agents reduce boilerplate, expose clear execution traces, and integrate with open-weight endpoints.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "spark",
+      "accent": "butter",
+      "tags": [
+        "huggingface",
+        "smolagents",
+        "agents",
+        "python"
+      ],
+      "vendorsReferenced": [
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/hf-smolagents-lab/",
+      "repo": "https://github.com/huggingface/smolagents",
+      "sources": [
+        {
+          "title": "Hugging Face SmolAgents (GitHub)",
+          "url": "https://github.com/huggingface/smolagents"
+        }
+      ]
+    },
+    {
+      "number": "56",
+      "seq": 56,
+      "id": "hf-diffusers-visual-lab",
+      "kind": "lab",
+      "title": "Diffusers Visual Generation Lab",
+      "shortTitle": "Diffusers",
+      "tagline": "Understand denoising schedulers, pipelines, and deterministic seed control.",
+      "summary": "Explore open image and media synthesis pipelines with Hugging Face Diffusers. Trace scheduler steps, guidance scale trade-offs, and memory-saving attention optimizations.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "3 hours",
+      "icon": "video",
+      "accent": "butter",
+      "tags": [
+        "huggingface",
+        "diffusers",
+        "image",
+        "pipelines"
+      ],
+      "vendorsReferenced": [
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/hf-diffusers-visual-lab/",
+      "repo": "https://github.com/huggingface/diffusers",
+      "sources": [
+        {
+          "title": "Hugging Face Diffusers (GitHub)",
+          "url": "https://github.com/huggingface/diffusers"
+        }
+      ]
+    },
+    {
+      "number": "57",
+      "seq": 57,
+      "id": "hf-gradio-interactive-apps",
+      "kind": "lab",
+      "title": "Gradio Interactive AI Demos",
+      "shortTitle": "Gradio Apps",
+      "tagline": "Turn Python pipelines into clean, shareable interactive web interfaces fast.",
+      "summary": "Build accessible Gradio demos with streaming outputs, clear input validation, state management, and clean layout presets so learners can test models right from a browser tab.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "starter",
+      "time": "90 minutes",
+      "icon": "gem",
+      "accent": "butter",
+      "tags": [
+        "gradio",
+        "ui",
+        "demos",
+        "python"
+      ],
+      "vendorsReferenced": [
+        "Gradio",
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/hf-gradio-interactive-apps/",
+      "repo": "https://github.com/gradio-app/gradio",
+      "sources": [
+        {
+          "title": "Gradio (GitHub)",
+          "url": "https://github.com/gradio-app/gradio"
+        }
+      ]
+    },
+    {
+      "number": "58",
+      "seq": 58,
+      "id": "hf-datasets-curation",
+      "kind": "lab",
+      "title": "Datasets Curation & Streaming",
+      "shortTitle": "HF Datasets",
+      "tagline": "Stream Apache Arrow datasets, deduplicate records, and version clean splits.",
+      "summary": "Learn fast dataset loading, mapping, deduplication, and quality filtering with Hugging Face Datasets. Keep training and evaluation splits strictly isolated to prevent leakage.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "book",
+      "accent": "butter",
+      "tags": [
+        "huggingface",
+        "datasets",
+        "arrow",
+        "curation"
+      ],
+      "vendorsReferenced": [
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/hf-datasets-curation/",
+      "repo": "https://github.com/huggingface/datasets",
+      "sources": [
+        {
+          "title": "Hugging Face Datasets (GitHub)",
+          "url": "https://github.com/huggingface/datasets"
+        }
+      ]
+    },
+    {
+      "number": "59",
+      "seq": 59,
+      "id": "hf-peft-lora-finetune",
+      "kind": "lab",
+      "title": "PEFT & LoRA Fine-Tuning Lab",
+      "shortTitle": "PEFT / LoRA",
+      "tagline": "Adapt open models efficiently with low-rank adapters and quantized checkpoints.",
+      "summary": "Walk through parameter-efficient fine-tuning concepts: rank selection, target modules, learning-ratio schedules, adapter merging, and objective before/after evaluation comparisons.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "nodes",
+      "accent": "butter",
+      "tags": [
+        "huggingface",
+        "peft",
+        "lora",
+        "finetune"
+      ],
+      "vendorsReferenced": [
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/hf-peft-lora-finetune/",
+      "repo": "https://github.com/huggingface/peft",
+      "sources": [
+        {
+          "title": "Hugging Face PEFT (GitHub)",
+          "url": "https://github.com/huggingface/peft"
+        }
+      ]
+    },
+    {
+      "number": "60",
+      "seq": 60,
+      "id": "hf-trl-alignment-lab",
+      "kind": "lab",
+      "title": "TRL Alignment & DPO Lab",
+      "shortTitle": "TRL / DPO",
+      "tagline": "Explore supervised fine-tuning and preference optimization on small open models.",
+      "summary": "Study Transformer Reinforcement Learning recipes for SFT, DPO, and reward modeling using compact reproducible configs and clear over-optimization diagnostics.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "pilot",
+      "time": "4 hours",
+      "icon": "shield",
+      "accent": "butter",
+      "tags": [
+        "huggingface",
+        "trl",
+        "dpo",
+        "alignment"
+      ],
+      "vendorsReferenced": [
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/hf-trl-alignment-lab/",
+      "repo": "https://github.com/huggingface/trl",
+      "sources": [
+        {
+          "title": "Hugging Face TRL (GitHub)",
+          "url": "https://github.com/huggingface/trl"
+        }
+      ]
+    },
+    {
+      "number": "61",
+      "seq": 61,
+      "id": "vllm-high-throughput-serving",
+      "kind": "lab",
+      "title": "vLLM PagedAttention Serving",
+      "shortTitle": "vLLM Serving",
+      "tagline": "Serve open models with continuous batching and KV-cache throughput profiling.",
+      "summary": "Examine how PagedAttention maximizes GPU memory utilization under concurrent requests. Measure time-to-first-token, inter-token latency, and batch saturation with load tests.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "waveform",
+      "accent": "butter",
+      "tags": [
+        "vllm",
+        "serving",
+        "paged-attention",
+        "latency"
+      ],
+      "vendorsReferenced": [
+        "vLLM"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/vllm-high-throughput-serving/",
+      "repo": "https://github.com/vllm-project/vllm",
+      "sources": [
+        {
+          "title": "vLLM Project (GitHub)",
+          "url": "https://github.com/vllm-project/vllm"
+        }
+      ]
+    },
+    {
+      "number": "62",
+      "seq": 62,
+      "id": "hf-tgi-production-lab",
+      "kind": "lab",
+      "title": "Text Generation Inference Lab",
+      "shortTitle": "HF TGI",
+      "tagline": "Deploy containerized open-weight endpoints with health probes and token limits.",
+      "summary": "Inspect Hugging Face TGI serving ergonomics: streaming endpoints, grammar-constrained outputs, Prometheus telemetry hooks, and safe concurrency caps for predictable latency.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "cloud-phone",
+      "accent": "butter",
+      "tags": [
+        "huggingface",
+        "tgi",
+        "containers",
+        "metrics"
+      ],
+      "vendorsReferenced": [
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/hf-tgi-production-lab/",
+      "repo": "https://github.com/huggingface/text-generation-inference",
+      "sources": [
+        {
+          "title": "Hugging Face TGI (GitHub)",
+          "url": "https://github.com/huggingface/text-generation-inference"
+        }
+      ]
+    },
+    {
+      "number": "63",
+      "seq": 63,
+      "id": "hf-open-eval-leaderboards",
+      "kind": "lab",
+      "title": "Open Eval Leaderboard Design",
+      "shortTitle": "Open Evals",
+      "tagline": "Audit benchmark contamination, prompt formatting, and confidence intervals.",
+      "summary": "Learn how to read open leaderboards critically, reproduce public model scores locally, and build task-specific evaluation cards tailored to real workflows rather than hype.",
+      "trackId": "huggingface-oss",
+      "trackTitle": "Hugging Face Open-Source AI",
+      "ecosystem": "Hugging Face",
+      "legacyCategory": "huggingface-oss",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "gem",
+      "accent": "butter",
+      "tags": [
+        "huggingface",
+        "leaderboards",
+        "evals",
+        "benchmarks"
+      ],
+      "vendorsReferenced": [
+        "Hugging Face"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/hf-open-eval-leaderboards/",
+      "repo": "https://github.com/huggingface/datasets",
+      "sources": [
+        {
+          "title": "Hugging Face Datasets (GitHub)",
+          "url": "https://github.com/huggingface/datasets"
+        },
+        {
+          "title": "UK AISI Inspect AI (GitHub)",
+          "url": "https://github.com/UKGovernmentBEIS/inspect_ai"
+        }
+      ]
+    },
+    {
+      "number": "64",
+      "seq": 64,
+      "id": "nvidia-nim-deploy-lab",
+      "kind": "lab",
+      "title": "NVIDIA NIM Deployment Studio",
+      "shortTitle": "NVIDIA NIM",
+      "tagline": "Package and serve optimized inference containers with OpenAI-compatible APIs.",
+      "summary": "Explore NIM container architecture, hardware profiles, health probes, and standardized API schemas for deploying accelerated models across workstations and clusters.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "cloud-phone",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "nim",
+        "containers",
+        "inference"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-nim-deploy-lab/",
+      "repo": "https://github.com/NVIDIA/nim-deploy",
+      "sources": [
+        {
+          "title": "NVIDIA NIM Deploy (GitHub)",
+          "url": "https://github.com/NVIDIA/nim-deploy"
+        },
+        {
+          "title": "NVIDIA GitHub Org",
+          "url": "https://github.com/NVIDIA"
+        }
+      ]
+    },
+    {
+      "number": "65",
+      "seq": 65,
+      "id": "nvidia-nemo-guardrails",
+      "kind": "lab",
+      "title": "NeMo Guardrails Safety Rails",
+      "shortTitle": "NeMo Rails",
+      "tagline": "Add programmable input, dialog, retrieval, and output rails to agent apps.",
+      "summary": "Author declarative Colang guardrails to verify topic boundaries, screen unsafe outputs, check grounded facts, and log policy decisions consistently across chat and voice agents.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "shield",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "nemo",
+        "guardrails",
+        "safety"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-nemo-guardrails/",
+      "repo": "https://github.com/NVIDIA/NeMo-Guardrails",
+      "sources": [
+        {
+          "title": "NVIDIA NeMo Guardrails (GitHub)",
+          "url": "https://github.com/NVIDIA/NeMo-Guardrails"
+        }
+      ]
+    },
+    {
+      "number": "66",
+      "seq": 66,
+      "id": "nvidia-nemo-speech-llm",
+      "kind": "lab",
+      "title": "NeMo Speech & LLM Framework",
+      "shortTitle": "NVIDIA NeMo",
+      "tagline": "Train and customize ASR, TTS, and language pipelines inside one modular toolkit.",
+      "summary": "Walk through NVIDIA NeMo modules for speech recognition, speaker diarization, and language adaptation. Connect clean data manifests directly to reproducible evaluation runs.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "waveform",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "nemo",
+        "asr",
+        "tts"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-nemo-speech-llm/",
+      "repo": "https://github.com/NVIDIA/NeMo",
+      "sources": [
+        {
+          "title": "NVIDIA NeMo (GitHub)",
+          "url": "https://github.com/NVIDIA/NeMo"
+        }
+      ]
+    },
+    {
+      "number": "67",
+      "seq": 67,
+      "id": "nvidia-tensorrt-llm",
+      "kind": "lab",
+      "title": "TensorRT-LLM Optimization Lab",
+      "shortTitle": "TensorRT-LLM",
+      "tagline": "Benchmark FP8/INT4 quantization, in-flight batching, and kernel fusion.",
+      "summary": "Study how TensorRT-LLM compiles transformer graphs into tuned GPU engines. Measure memory footprint, throughput curves, and accuracy retention across quantization settings.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "pilot",
+      "time": "4 hours",
+      "icon": "waveform",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "tensorrt",
+        "fp8",
+        "optimization"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-tensorrt-llm/",
+      "repo": "https://github.com/NVIDIA/TensorRT-LLM",
+      "sources": [
+        {
+          "title": "NVIDIA TensorRT-LLM (GitHub)",
+          "url": "https://github.com/NVIDIA/TensorRT-LLM"
+        }
+      ]
+    },
+    {
+      "number": "68",
+      "seq": 68,
+      "id": "nvidia-cuda-samples-lab",
+      "kind": "lab",
+      "title": "CUDA Parallel Basics Lab",
+      "shortTitle": "CUDA Basics",
+      "tagline": "Trace threads, blocks, shared memory, and coalesced reads in real GPU kernels.",
+      "summary": "Work through foundational CUDA sample kernels to build intuition for GPU execution, memory hierarchies, occupancy trade-offs, and practical profiling workflows.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "4 hours",
+      "icon": "nodes",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "cuda",
+        "gpu",
+        "kernels"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-cuda-samples-lab/",
+      "repo": "https://github.com/NVIDIA/cuda-samples",
+      "sources": [
+        {
+          "title": "NVIDIA CUDA Samples (GitHub)",
+          "url": "https://github.com/NVIDIA/cuda-samples"
+        }
+      ]
+    },
+    {
+      "number": "69",
+      "seq": 69,
+      "id": "nvidia-triton-inference",
+      "kind": "lab",
+      "title": "Triton Inference Server Lab",
+      "shortTitle": "Triton Server",
+      "tagline": "Serve multi-framework model ensembles with dynamic batching and GPU metrics.",
+      "summary": "Configure Triton model repositories combining preprocessing, ONNX/TensorRT engines, and postprocessing into single low-latency ensemble pipelines.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "cloud-phone",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "triton",
+        "serving",
+        "ensembles"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-triton-inference/",
+      "repo": "https://github.com/triton-inference-server/server",
+      "sources": [
+        {
+          "title": "Triton Inference Server (GitHub)",
+          "url": "https://github.com/triton-inference-server/server"
+        }
+      ]
+    },
+    {
+      "number": "70",
+      "seq": 70,
+      "id": "nvidia-bionemo-applied-sci",
+      "kind": "lab",
+      "title": "BioNeMo Life Sciences Lab",
+      "shortTitle": "BioNeMo",
+      "tagline": "Explore open biomolecular modeling workflows for protein and sequence research.",
+      "summary": "Review BioNeMo Framework architecture for applied life sciences: reproducible molecular datasets, embedding extraction, and evaluation checks grounded in published science.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "pilot",
+      "time": "4 hours",
+      "icon": "spark",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "bionemo",
+        "biology",
+        "science"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-bionemo-applied-sci/",
+      "repo": "https://github.com/NVIDIA/bionemo-framework",
+      "sources": [
+        {
+          "title": "NVIDIA BioNeMo Framework (GitHub)",
+          "url": "https://github.com/NVIDIA/bionemo-framework"
+        }
+      ]
+    },
+    {
+      "number": "71",
+      "seq": 71,
+      "id": "nvidia-isaac-physical-ai",
+      "kind": "lab",
+      "title": "Isaac Lab Physical AI & Robotics",
+      "shortTitle": "Isaac Lab",
+      "tagline": "Study GPU-accelerated robot learning, sim-to-real transfer, and sensor loops.",
+      "summary": "Inspect the open Isaac Lab robotics simulation framework to understand parallel physics rollouts, policy observations, reward shaping, and reproducible experiment configs.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "pilot",
+      "time": "4 hours",
+      "icon": "route",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "isaac",
+        "robotics",
+        "simulation"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-isaac-physical-ai/",
+      "repo": "https://github.com/isaac-sim/IsaacLab",
+      "sources": [
+        {
+          "title": "Isaac Lab (GitHub)",
+          "url": "https://github.com/isaac-sim/IsaacLab"
+        }
+      ]
+    },
+    {
+      "number": "72",
+      "seq": 72,
+      "id": "nvidia-rapids-cudf-lab",
+      "kind": "lab",
+      "title": "RAPIDS cuDF Data Acceleration",
+      "shortTitle": "RAPIDS cuDF",
+      "tagline": "Accelerate dataframe joins, filters, and Spark pipelines directly on GPUs.",
+      "summary": "Compare CPU pandas transforms with GPU-accelerated cuDF and Spark RAPIDS workloads to pinpoint when memory transfer overhead pays off on real tabular datasets.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "gem",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "rapids",
+        "cudf",
+        "dataframes"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-rapids-cudf-lab/",
+      "repo": "https://github.com/rapidsai/cudf",
+      "sources": [
+        {
+          "title": "RAPIDS cuDF (GitHub)",
+          "url": "https://github.com/rapidsai/cudf"
+        },
+        {
+          "title": "NVIDIA Spark RAPIDS (GitHub)",
+          "url": "https://github.com/NVIDIA/spark-rapids"
+        }
+      ]
+    },
+    {
+      "number": "73",
+      "seq": 73,
+      "id": "nvidia-megatron-lm-scale",
+      "kind": "lab",
+      "title": "Megatron-LM Distributed Scale",
+      "shortTitle": "Megatron-LM",
+      "tagline": "Map tensor, pipeline, and data parallelism across multi-node GPU training runs.",
+      "summary": "Study Megatron-LM parallelism blueprints to visualize activation memory, all-reduce communication, and checkpoint recovery at large transformer training scales.",
+      "trackId": "nvidia-infra",
+      "trackTitle": "NVIDIA Accelerated Compute",
+      "ecosystem": "NVIDIA",
+      "legacyCategory": "nvidia-infra",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "pilot",
+      "time": "4 hours",
+      "icon": "nodes",
+      "accent": "mint",
+      "tags": [
+        "nvidia",
+        "megatron",
+        "distributed",
+        "training"
+      ],
+      "vendorsReferenced": [
+        "NVIDIA"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/nvidia-megatron-lm-scale/",
+      "repo": "https://github.com/NVIDIA/Megatron-LM",
+      "sources": [
+        {
+          "title": "NVIDIA Megatron-LM (GitHub)",
+          "url": "https://github.com/NVIDIA/Megatron-LM"
+        }
+      ]
+    },
+    {
+      "number": "74",
+      "seq": 74,
+      "id": "ibm-docling-document-ai",
+      "kind": "lab",
+      "title": "Docling Document Parsing Lab",
+      "shortTitle": "Docling AI",
+      "tagline": "Convert complex PDFs, tables, and slides into clean, grounded Markdown and JSON.",
+      "summary": "Practice layout-aware parsing with the open-source Docling toolkit. Preserve reading order, table cells, and page provenance so retrieval pipelines cite exact evidence cleanly.",
+      "trackId": "ibm-quantum",
+      "trackTitle": "IBM Enterprise AI & Quantum",
+      "ecosystem": "IBM & Qiskit",
+      "legacyCategory": "ibm-quantum",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "starter",
+      "time": "2 hours",
+      "icon": "book",
+      "accent": "sky",
+      "tags": [
+        "ibm",
+        "docling",
+        "pdf",
+        "parsing"
+      ],
+      "vendorsReferenced": [
+        "IBM",
+        "Docling"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ibm-docling-document-ai/",
+      "repo": "https://github.com/docling-project/docling",
+      "sources": [
+        {
+          "title": "Docling (GitHub)",
+          "url": "https://github.com/docling-project/docling"
+        },
+        {
+          "title": "IBM GitHub Org",
+          "url": "https://github.com/IBM"
+        }
+      ]
+    },
+    {
+      "number": "75",
+      "seq": 75,
+      "id": "ibm-granite-open-models",
+      "kind": "lab",
+      "title": "IBM Granite Open Models Lab",
+      "shortTitle": "Granite LLM",
+      "tagline": "Evaluate transparent open Granite language models for code, RAG, and tool use.",
+      "summary": "Inspect IBM Granite model families, Apache-2.0 licensing, and evaluation cards. Run reproducible comparisons for summarization, structured extraction, and grounded question answering.",
+      "trackId": "ibm-quantum",
+      "trackTitle": "IBM Enterprise AI & Quantum",
+      "ecosystem": "IBM & Qiskit",
+      "legacyCategory": "ibm-quantum",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "gem",
+      "accent": "sky",
+      "tags": [
+        "ibm",
+        "granite",
+        "open-weights",
+        "rag"
+      ],
+      "vendorsReferenced": [
+        "IBM"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ibm-granite-open-models/",
+      "repo": "https://github.com/ibm-granite/granite-3.0-language-models",
+      "sources": [
+        {
+          "title": "IBM Granite 3.0 Language Models (GitHub)",
+          "url": "https://github.com/ibm-granite/granite-3.0-language-models"
+        }
+      ]
+    },
+    {
+      "number": "76",
+      "seq": 76,
+      "id": "ibm-granite-guardian",
+      "kind": "lab",
+      "title": "Granite Guardian Risk Checks",
+      "shortTitle": "Guardian",
+      "tagline": "Score groundedness, prompt safety, and policy risks with small guard models.",
+      "summary": "Explore dedicated lightweight risk-detection models that audit RAG answers for unsupported claims and unsafe phrasing before content is surfaced to end learners.",
+      "trackId": "ibm-quantum",
+      "trackTitle": "IBM Enterprise AI & Quantum",
+      "ecosystem": "IBM & Qiskit",
+      "legacyCategory": "ibm-quantum",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "shield",
+      "accent": "sky",
+      "tags": [
+        "ibm",
+        "granite",
+        "safety",
+        "guardrails"
+      ],
+      "vendorsReferenced": [
+        "IBM"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ibm-granite-guardian/",
+      "repo": "https://github.com/ibm-granite/granite-guardian",
+      "sources": [
+        {
+          "title": "IBM Granite Guardian (GitHub)",
+          "url": "https://github.com/ibm-granite/granite-guardian"
+        }
+      ]
+    },
+    {
+      "number": "77",
+      "seq": 77,
+      "id": "ibm-granite-tsfm",
+      "kind": "lab",
+      "title": "Granite Time-Series Foundation",
+      "shortTitle": "Granite TSFM",
+      "tagline": "Forecast telemetry, load curves, and seasonal metrics with open time-series models.",
+      "summary": "Test zero-shot and fine-tuned forecasting using IBM Granite Time Series Foundation Models on public sensor and traffic datasets with clear MAE/RMSE baseline comparisons.",
+      "trackId": "ibm-quantum",
+      "trackTitle": "IBM Enterprise AI & Quantum",
+      "ecosystem": "IBM & Qiskit",
+      "legacyCategory": "ibm-quantum",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "waveform",
+      "accent": "sky",
+      "tags": [
+        "ibm",
+        "time-series",
+        "forecasting",
+        "tsfm"
+      ],
+      "vendorsReferenced": [
+        "IBM"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ibm-granite-tsfm/",
+      "repo": "https://github.com/ibm-granite/granite-tsfm",
+      "sources": [
+        {
+          "title": "IBM Granite TSFM (GitHub)",
+          "url": "https://github.com/ibm-granite/granite-tsfm"
+        }
+      ]
+    },
+    {
+      "number": "78",
+      "seq": 78,
+      "id": "ibm-beeai-framework",
+      "kind": "lab",
+      "title": "BeeAI Multi-Agent Framework",
+      "shortTitle": "BeeAI Agents",
+      "tagline": "Build composable agent workflows with typed tools, memory, and observability.",
+      "summary": "Explore IBM BeeAI architecture for orchestrating local and cloud models with strict execution policies, clean tool registries, and step-by-step trace inspection.",
+      "trackId": "ibm-quantum",
+      "trackTitle": "IBM Enterprise AI & Quantum",
+      "ecosystem": "IBM & Qiskit",
+      "legacyCategory": "ibm-quantum",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "nodes",
+      "accent": "sky",
+      "tags": [
+        "ibm",
+        "beeai",
+        "agents",
+        "orchestration"
+      ],
+      "vendorsReferenced": [
+        "IBM"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ibm-beeai-framework/",
+      "repo": "https://github.com/i-am-bee/beeai-framework",
+      "sources": [
+        {
+          "title": "BeeAI Framework (GitHub)",
+          "url": "https://github.com/i-am-bee/beeai-framework"
+        }
+      ]
+    },
+    {
+      "number": "79",
+      "seq": 79,
+      "id": "ibm-mcp-context-forge",
+      "kind": "lab",
+      "title": "IBM MCP Context Forge Gateway",
+      "shortTitle": "Context Forge",
+      "tagline": "Federate, govern, and observe multiple MCP tool servers behind one gateway.",
+      "summary": "Study gateway patterns for centralizing auth, schema validation, quota limits, and audit trails across distributed MCP tool servers and REST APIs.",
+      "trackId": "ibm-quantum",
+      "trackTitle": "IBM Enterprise AI & Quantum",
+      "ecosystem": "IBM & Qiskit",
+      "legacyCategory": "ibm-quantum",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "shield",
+      "accent": "sky",
+      "tags": [
+        "ibm",
+        "mcp",
+        "gateway",
+        "governance"
+      ],
+      "vendorsReferenced": [
+        "IBM",
+        "MCP"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ibm-mcp-context-forge/",
+      "repo": "https://github.com/IBM/mcp-context-forge",
+      "sources": [
+        {
+          "title": "IBM MCP Context Forge (GitHub)",
+          "url": "https://github.com/IBM/mcp-context-forge"
+        }
+      ]
+    },
+    {
+      "number": "80",
+      "seq": 80,
+      "id": "ibm-qiskit-quantum-intro",
+      "kind": "lab",
+      "title": "Qiskit Quantum Circuits Lab",
+      "shortTitle": "Qiskit Lab",
+      "tagline": "Build, simulate, and visualize qubits, entanglement, and Bell states locally.",
+      "summary": "Start quantum computing from first principles with Qiskit simulators: single-qubit gates, Bloch spheres, entanglement checks, transpilation passes, and noise model experiments.",
+      "trackId": "ibm-quantum",
+      "trackTitle": "IBM Enterprise AI & Quantum",
+      "ecosystem": "IBM & Qiskit",
+      "legacyCategory": "ibm-quantum",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "starter",
+      "time": "3 hours",
+      "icon": "spark",
+      "accent": "sky",
+      "tags": [
+        "ibm",
+        "qiskit",
+        "quantum",
+        "circuits"
+      ],
+      "vendorsReferenced": [
+        "IBM",
+        "Qiskit"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ibm-qiskit-quantum-intro/",
+      "repo": "https://github.com/Qiskit/qiskit",
+      "sources": [
+        {
+          "title": "Qiskit (GitHub)",
+          "url": "https://github.com/Qiskit/qiskit"
+        }
+      ]
+    },
+    {
+      "number": "81",
+      "seq": 81,
+      "id": "ibm-instructlab-watsonx",
+      "kind": "lab",
+      "title": "InstructLab & watsonx SDK Lab",
+      "shortTitle": "InstructLab",
+      "tagline": "Organize taxonomy-driven synthetic data and clean model-adaptation scripts.",
+      "summary": "Explore taxonomy-based knowledge alignment in InstructLab alongside typed Python patterns from the open watsonx AI SDK for reproducible experiment tracking.",
+      "trackId": "ibm-quantum",
+      "trackTitle": "IBM Enterprise AI & Quantum",
+      "ecosystem": "IBM & Qiskit",
+      "legacyCategory": "ibm-quantum",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "book",
+      "accent": "sky",
+      "tags": [
+        "ibm",
+        "instructlab",
+        "watsonx",
+        "taxonomy"
+      ],
+      "vendorsReferenced": [
+        "IBM"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ibm-instructlab-watsonx/",
+      "repo": "https://github.com/instructlab/instructlab",
+      "sources": [
+        {
+          "title": "InstructLab (GitHub)",
+          "url": "https://github.com/instructlab/instructlab"
+        },
+        {
+          "title": "IBM watsonx AI Python SDK (GitHub)",
+          "url": "https://github.com/IBM/watsonx-ai-python-sdk"
+        }
+      ]
+    },
+    {
+      "number": "82",
+      "seq": 82,
+      "id": "aws-bedrock-agents-studio",
+      "kind": "lab",
+      "title": "Amazon Bedrock Samples Studio",
+      "shortTitle": "Bedrock Lab",
+      "tagline": "Explore foundation model invocation, knowledge bases, and safety guardrails on AWS.",
+      "summary": "Study reference architectures from the official Amazon Bedrock Samples repo: grounded retrieval, prompt routing, content filtering, and clean IAM least-privilege policies.",
+      "trackId": "aws-bedrock",
+      "trackTitle": "Amazon AWS, Bedrock & Serverless",
+      "ecosystem": "Amazon AWS",
+      "legacyCategory": "aws-bedrock",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "explorer",
+      "time": "3 hours",
+      "icon": "cloud-phone",
+      "accent": "peach",
+      "tags": [
+        "aws",
+        "bedrock",
+        "rag",
+        "guardrails"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/aws-bedrock-agents-studio/",
+      "repo": "https://github.com/aws-samples/amazon-bedrock-samples",
+      "sources": [
+        {
+          "title": "Amazon Bedrock Samples (GitHub)",
+          "url": "https://github.com/aws-samples/amazon-bedrock-samples"
+        },
+        {
+          "title": "AWS GitHub Org",
+          "url": "https://github.com/aws"
+        }
+      ]
+    },
+    {
+      "number": "83",
+      "seq": 83,
+      "id": "aws-strands-agents-lab",
+      "kind": "lab",
+      "title": "AWS Strands Agents SDK Lab",
+      "shortTitle": "Strands SDK",
+      "tagline": "Build model-driven Python agents with native tool orchestration and MCP support.",
+      "summary": "Work through Strands Agents SDK patterns: modular tool decorators, session memory, streaming callbacks, and connecting Bedrock or local open models with clean trace hooks.",
+      "trackId": "aws-bedrock",
+      "trackTitle": "Amazon AWS, Bedrock & Serverless",
+      "ecosystem": "Amazon AWS",
+      "legacyCategory": "aws-bedrock",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "nodes",
+      "accent": "peach",
+      "tags": [
+        "aws",
+        "strands",
+        "agents",
+        "python"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/aws-strands-agents-lab/",
+      "repo": "https://github.com/strands-agents/sdk-python",
+      "sources": [
+        {
+          "title": "Strands Agents Python SDK (GitHub)",
+          "url": "https://github.com/strands-agents/sdk-python"
+        }
+      ]
+    },
+    {
+      "number": "84",
+      "seq": 84,
+      "id": "aws-labs-mcp-servers",
+      "kind": "lab",
+      "title": "AWS Open-Source MCP Servers",
+      "shortTitle": "AWS MCP",
+      "tagline": "Inspect official AWS MCP servers for docs search, IaC validation, and read-only ops.",
+      "summary": "Review how awslabs packages focused, least-privilege MCP servers for architecture lookups, CDK checks, and serverless templates without granting broad write access.",
+      "trackId": "aws-bedrock",
+      "trackTitle": "Amazon AWS, Bedrock & Serverless",
+      "ecosystem": "Amazon AWS",
+      "legacyCategory": "aws-bedrock",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "nodes",
+      "accent": "peach",
+      "tags": [
+        "aws",
+        "mcp",
+        "iac",
+        "docs"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services",
+        "MCP"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/aws-labs-mcp-servers/",
+      "repo": "https://github.com/awslabs/mcp",
+      "sources": [
+        {
+          "title": "awslabs MCP (GitHub)",
+          "url": "https://github.com/awslabs/mcp"
+        }
+      ]
+    },
+    {
+      "number": "85",
+      "seq": 85,
+      "id": "aws-cdk-iac-blueprints",
+      "kind": "lab",
+      "title": "AWS CDK Infrastructure Lab",
+      "shortTitle": "AWS CDK",
+      "tagline": "Define repeatable serverless and AI stacks in TypeScript with snapshot tests.",
+      "summary": "Author strongly typed CDK constructs for queues, API gateways, and isolated worker functions. Validate templates locally with cdk synth and automated assertions before any deploy.",
+      "trackId": "aws-bedrock",
+      "trackTitle": "Amazon AWS, Bedrock & Serverless",
+      "ecosystem": "Amazon AWS",
+      "legacyCategory": "aws-bedrock",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "route",
+      "accent": "peach",
+      "tags": [
+        "aws",
+        "cdk",
+        "iac",
+        "typescript"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/aws-cdk-iac-blueprints/",
+      "repo": "https://github.com/aws/aws-cdk",
+      "sources": [
+        {
+          "title": "AWS CDK (GitHub)",
+          "url": "https://github.com/aws/aws-cdk"
+        }
+      ]
+    },
+    {
+      "number": "86",
+      "seq": 86,
+      "id": "aws-sam-serverless-lab",
+      "kind": "lab",
+      "title": "AWS SAM Serverless Workflows",
+      "shortTitle": "AWS SAM",
+      "tagline": "Test Lambda handlers, event payloads, and API routes locally before packaging.",
+      "summary": "Practice lightweight serverless development using AWS SAM CLI: local invocation fixtures, environment isolation, cold-start profiling, and strict least-privilege IAM templates.",
+      "trackId": "aws-bedrock",
+      "trackTitle": "Amazon AWS, Bedrock & Serverless",
+      "ecosystem": "Amazon AWS",
+      "legacyCategory": "aws-bedrock",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "cloud-phone",
+      "accent": "peach",
+      "tags": [
+        "aws",
+        "sam",
+        "lambda",
+        "serverless"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/aws-sam-serverless-lab/",
+      "repo": "https://github.com/aws/aws-sam-cli",
+      "sources": [
+        {
+          "title": "AWS SAM CLI (GitHub)",
+          "url": "https://github.com/aws/aws-sam-cli"
+        }
+      ]
+    },
+    {
+      "number": "87",
+      "seq": 87,
+      "id": "aws-connect-streams-js",
+      "kind": "lab",
+      "title": "Amazon Connect Streams JS Lab",
+      "shortTitle": "Connect Streams",
+      "tagline": "Embed custom agent contact control panels and handle real-time voice state events.",
+      "summary": "Explore the open-source Amazon Connect Streams library to trace agent state transitions, contact attributes, screen-pop events, and resilient browser WebRTC reconnection.",
+      "trackId": "aws-bedrock",
+      "trackTitle": "Amazon AWS, Bedrock & Serverless",
+      "ecosystem": "Amazon AWS",
+      "legacyCategory": "aws-bedrock",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "headset",
+      "accent": "peach",
+      "tags": [
+        "aws",
+        "amazon-connect",
+        "ccp",
+        "webrtc"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/aws-connect-streams-js/",
+      "repo": "https://github.com/amazon-connect/amazon-connect-streams",
+      "sources": [
+        {
+          "title": "Amazon Connect Streams (GitHub)",
+          "url": "https://github.com/amazon-connect/amazon-connect-streams"
+        }
+      ]
+    },
+    {
+      "number": "88",
+      "seq": 88,
+      "id": "aws-amplify-web-apps",
+      "kind": "lab",
+      "title": "AWS Amplify Full-Stack Lab",
+      "shortTitle": "AWS Amplify",
+      "tagline": "Wire clean TypeScript frontends to cloud auth, APIs, and preview branches.",
+      "summary": "Study Amplify JS modular architecture for client state, typed schema generation, and lightweight browser bundles suitable for interactive learning studios.",
+      "trackId": "aws-bedrock",
+      "trackTitle": "Amazon AWS, Bedrock & Serverless",
+      "ecosystem": "Amazon AWS",
+      "legacyCategory": "aws-bedrock",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "starter",
+      "time": "2 hours",
+      "icon": "gem",
+      "accent": "peach",
+      "tags": [
+        "aws",
+        "amplify",
+        "frontend",
+        "typescript"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/aws-amplify-web-apps/",
+      "repo": "https://github.com/aws-amplify/amplify-js",
+      "sources": [
+        {
+          "title": "AWS Amplify JS (GitHub)",
+          "url": "https://github.com/aws-amplify/amplify-js"
+        }
+      ]
+    },
+    {
+      "number": "89",
+      "seq": 89,
+      "id": "aws-otel-observability",
+      "kind": "lab",
+      "title": "AWS OpenTelemetry Collector",
+      "shortTitle": "ADOT OTel",
+      "tagline": "Export unified vendor-neutral traces and metrics from serverless and container apps.",
+      "summary": "Configure the AWS Distro for OpenTelemetry Collector with sampling rules, tail-based trace filters, and clean dashboards that stay portable across cloud providers.",
+      "trackId": "aws-bedrock",
+      "trackTitle": "Amazon AWS, Bedrock & Serverless",
+      "ecosystem": "Amazon AWS",
+      "legacyCategory": "aws-bedrock",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "waveform",
+      "accent": "peach",
+      "tags": [
+        "aws",
+        "opentelemetry",
+        "tracing",
+        "metrics"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services",
+        "OpenTelemetry"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/aws-otel-observability/",
+      "repo": "https://github.com/aws-observability/aws-otel-collector",
+      "sources": [
+        {
+          "title": "AWS OTel Collector (GitHub)",
+          "url": "https://github.com/aws-observability/aws-otel-collector"
+        }
+      ]
+    },
+    {
+      "number": "90",
+      "seq": 90,
+      "id": "aws-bedrock-eval-guardrails",
+      "kind": "lab",
+      "title": "Bedrock Guardrail Verification",
+      "shortTitle": "Bedrock Safety",
+      "tagline": "Test topic filters, PII redaction, and grounding checks with repeatable fixtures.",
+      "summary": "Design automated test fixtures that verify content filtering, sensitive-field masking, and fallback responses across simulated contact-center and developer prompts.",
+      "trackId": "aws-bedrock",
+      "trackTitle": "Amazon AWS, Bedrock & Serverless",
+      "ecosystem": "Amazon AWS",
+      "legacyCategory": "aws-bedrock",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "shield",
+      "accent": "peach",
+      "tags": [
+        "aws",
+        "bedrock",
+        "safety",
+        "redaction"
+      ],
+      "vendorsReferenced": [
+        "Amazon Web Services"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/aws-bedrock-eval-guardrails/",
+      "repo": "https://github.com/aws-samples/amazon-bedrock-samples",
+      "sources": [
+        {
+          "title": "Amazon Bedrock Samples (GitHub)",
+          "url": "https://github.com/aws-samples/amazon-bedrock-samples"
+        }
+      ]
+    },
+    {
+      "number": "91",
+      "seq": 91,
+      "id": "ms-foundry-samples-lab",
+      "kind": "lab",
+      "title": "Azure AI Foundry Samples Lab",
+      "shortTitle": "AI Foundry",
+      "tagline": "Explore model catalogs, evaluation flows, and agent blueprints on Azure AI Foundry.",
+      "summary": "Walk through official Foundry sample projects covering project setup, prompt evaluation templates, grounded retrieval, and safe identity-based API access without static keys.",
+      "trackId": "microsoft-foundry-azure",
+      "trackTitle": "Microsoft Foundry & Azure AI",
+      "ecosystem": "Microsoft Azure",
+      "legacyCategory": "microsoft-foundry-azure",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "explorer",
+      "time": "3 hours",
+      "icon": "spark",
+      "accent": "pink",
+      "tags": [
+        "azure",
+        "foundry",
+        "agents",
+        "evals"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ms-foundry-samples-lab/",
+      "repo": "https://github.com/azure-ai-foundry/foundry-samples",
+      "sources": [
+        {
+          "title": "Azure AI Foundry Samples (GitHub)",
+          "url": "https://github.com/azure-ai-foundry/foundry-samples"
+        },
+        {
+          "title": "Microsoft GitHub Org",
+          "url": "https://github.com/microsoft"
+        }
+      ]
+    },
+    {
+      "number": "92",
+      "seq": 92,
+      "id": "ms-agent-framework-lab",
+      "kind": "lab",
+      "title": "Microsoft Agent Framework Lab",
+      "shortTitle": "MS Agents",
+      "tagline": "Design multi-agent workflows uniting typed tools, telemetry, and human checkpoints.",
+      "summary": "Explore the unified Microsoft Agent Framework alongside the beginner curriculum. Practice clear tool contracts, thread state hygiene, and human-approval stops for high-impact steps.",
+      "trackId": "microsoft-foundry-azure",
+      "trackTitle": "Microsoft Foundry & Azure AI",
+      "ecosystem": "Microsoft Azure",
+      "legacyCategory": "microsoft-foundry-azure",
+      "status": "in-sprint",
+      "sprintPhase": "Days 1–30",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "nodes",
+      "accent": "pink",
+      "tags": [
+        "microsoft",
+        "agent-framework",
+        "workflows",
+        "mcp"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ms-agent-framework-lab/",
+      "repo": "https://github.com/microsoft/agent-framework",
+      "sources": [
+        {
+          "title": "Microsoft Agent Framework (GitHub)",
+          "url": "https://github.com/microsoft/agent-framework"
+        },
+        {
+          "title": "AI Agents for Beginners (GitHub)",
+          "url": "https://github.com/microsoft/ai-agents-for-beginners"
+        }
+      ]
+    },
+    {
+      "number": "93",
+      "seq": 93,
+      "id": "ms-autogen-multi-agent",
+      "kind": "lab",
+      "title": "AutoGen Multi-Agent Patterns",
+      "shortTitle": "AutoGen",
+      "tagline": "Prototype collaborative critic-planner-executor loops with explicit stop rules.",
+      "summary": "Study AutoGen conversational architectures, message routing, and termination guards so multi-agent loops converge cleanly without runaway token usage.",
+      "trackId": "microsoft-foundry-azure",
+      "trackTitle": "Microsoft Foundry & Azure AI",
+      "ecosystem": "Microsoft Azure",
+      "legacyCategory": "microsoft-foundry-azure",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "3 hours",
+      "icon": "chat",
+      "accent": "pink",
+      "tags": [
+        "microsoft",
+        "autogen",
+        "multi-agent",
+        "routing"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ms-autogen-multi-agent/",
+      "repo": "https://github.com/microsoft/autogen",
+      "sources": [
+        {
+          "title": "Microsoft AutoGen (GitHub)",
+          "url": "https://github.com/microsoft/autogen"
+        }
+      ]
+    },
+    {
+      "number": "94",
+      "seq": 94,
+      "id": "ms-semantic-kernel-lab",
+      "kind": "lab",
+      "title": "Semantic Kernel Orchestration",
+      "shortTitle": "Semantic Kernel",
+      "tagline": "Compose plugins, filters, and memory connectors in Python and .NET.",
+      "summary": "Examine Semantic Kernel plugin registration, pre/post invocation filters, and clean dependency injection patterns that keep AI orchestration easy to unit test.",
+      "trackId": "microsoft-foundry-azure",
+      "trackTitle": "Microsoft Foundry & Azure AI",
+      "ecosystem": "Microsoft Azure",
+      "legacyCategory": "microsoft-foundry-azure",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "navigator",
+      "time": "2 hours",
+      "icon": "nodes",
+      "accent": "pink",
+      "tags": [
+        "microsoft",
+        "semantic-kernel",
+        "plugins",
+        "dotnet"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/ms-semantic-kernel-lab/",
+      "repo": "https://github.com/microsoft/semantic-kernel",
+      "sources": [
+        {
+          "title": "Microsoft Semantic Kernel (GitHub)",
+          "url": "https://github.com/microsoft/semantic-kernel"
+        }
+      ]
+    },
+    {
+      "number": "95",
+      "seq": 95,
+      "id": "azure-aks-cloud-native",
+      "kind": "lab",
+      "title": "Azure AKS Cloud-Native AI Lab",
+      "shortTitle": "Azure AKS",
+      "tagline": "Run containerized inference APIs on Kubernetes with autoscaling and health probes.",
+      "summary": "Study AKS architecture patterns for workload identity, pod disruption budgets, network policies, and rolling updates for reliable cloud-native AI workloads.",
+      "trackId": "microsoft-foundry-azure",
+      "trackTitle": "Microsoft Foundry & Azure AI",
+      "ecosystem": "Microsoft Azure",
+      "legacyCategory": "microsoft-foundry-azure",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "pilot",
+      "time": "3 hours",
+      "icon": "cloud-phone",
+      "accent": "pink",
+      "tags": [
+        "azure",
+        "aks",
+        "kubernetes",
+        "containers"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/azure-aks-cloud-native/",
+      "repo": "https://github.com/Azure/AKS",
+      "sources": [
+        {
+          "title": "Azure AKS (GitHub)",
+          "url": "https://github.com/Azure/AKS"
+        }
+      ]
+    },
+    {
+      "number": "96",
+      "seq": 96,
+      "id": "azure-bicep-iac-lab",
+      "kind": "lab",
+      "title": "Azure Bicep IaC Templates",
+      "shortTitle": "Azure Bicep",
+      "tagline": "Author modular, linted Azure infrastructure with zero drift across environments.",
+      "summary": "Practice declarative resource definitions in Bicep with parameter files, what-if diff previews, and automated linter rules embedded straight into pull request checks.",
+      "trackId": "microsoft-foundry-azure",
+      "trackTitle": "Microsoft Foundry & Azure AI",
+      "ecosystem": "Microsoft Azure",
+      "legacyCategory": "microsoft-foundry-azure",
+      "status": "coming-soon",
+      "sprintPhase": "Days 31–60",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "route",
+      "accent": "pink",
+      "tags": [
+        "azure",
+        "bicep",
+        "iac",
+        "templates"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/azure-bicep-iac-lab/",
+      "repo": "https://github.com/Azure/bicep",
+      "sources": [
+        {
+          "title": "Azure Bicep (GitHub)",
+          "url": "https://github.com/Azure/bicep"
+        }
+      ]
+    },
+    {
+      "number": "97",
+      "seq": 97,
+      "id": "azure-azd-developer-cli",
+      "kind": "lab",
+      "title": "Azure Developer CLI (azd) Flow",
+      "shortTitle": "Azure azd",
+      "tagline": "Standardize project scaffolding, env variables, and reproducible teardown hooks.",
+      "summary": "Explore how azd bundles app code, Bicep templates, and CI workflows into a single repeatable developer experience with clean environment isolation.",
+      "trackId": "microsoft-foundry-azure",
+      "trackTitle": "Microsoft Foundry & Azure AI",
+      "ecosystem": "Microsoft Azure",
+      "legacyCategory": "microsoft-foundry-azure",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "starter",
+      "time": "90 minutes",
+      "icon": "spark",
+      "accent": "pink",
+      "tags": [
+        "azure",
+        "azd",
+        "cli",
+        "devops"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/azure-azd-developer-cli/",
+      "repo": "https://github.com/Azure/azure-dev",
+      "sources": [
+        {
+          "title": "Azure Developer CLI (GitHub)",
+          "url": "https://github.com/Azure/azure-dev"
+        }
+      ]
+    },
+    {
+      "number": "98",
+      "seq": 98,
+      "id": "azure-sdk-python-identity",
+      "kind": "lab",
+      "title": "Azure Python SDK & Zero-Trust",
+      "shortTitle": "Azure Identity",
+      "tagline": "Replace static API keys with managed identities and scoped RBAC tokens.",
+      "summary": "Follow Azure SDK for Python best practices for token-based auth, retry policies, async SDK wrappers, and structured diagnostic logging without ever embedding secrets in code.",
+      "trackId": "microsoft-foundry-azure",
+      "trackTitle": "Microsoft Foundry & Azure AI",
+      "ecosystem": "Microsoft Azure",
+      "legacyCategory": "microsoft-foundry-azure",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "explorer",
+      "time": "2 hours",
+      "icon": "shield",
+      "accent": "pink",
+      "tags": [
+        "azure",
+        "python",
+        "identity",
+        "zero-trust"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/azure-sdk-python-identity/",
+      "repo": "https://github.com/Azure/azure-sdk-for-python",
+      "sources": [
+        {
+          "title": "Azure SDK for Python (GitHub)",
+          "url": "https://github.com/Azure/azure-sdk-for-python"
+        }
+      ]
+    },
+    {
+      "number": "99",
+      "seq": 99,
+      "id": "azure-get-started-ai-agents",
+      "kind": "lab",
+      "title": "Foundry Agent Starter Blueprints",
+      "shortTitle": "Agent Starters",
+      "tagline": "Clone clean starter templates for grounded Q&A, tool use, and trace inspection.",
+      "summary": "Walk through Azure-Samples starter projects to compare RAG, function calling, and multi-step planning blueprints before adapting them for open community labs.",
+      "trackId": "microsoft-foundry-azure",
+      "trackTitle": "Microsoft Foundry & Azure AI",
+      "ecosystem": "Microsoft Azure",
+      "legacyCategory": "microsoft-foundry-azure",
+      "status": "coming-soon",
+      "sprintPhase": "Days 61–90",
+      "level": "starter",
+      "time": "90 minutes",
+      "icon": "book",
+      "accent": "pink",
+      "tags": [
+        "azure",
+        "samples",
+        "starters",
+        "agents"
+      ],
+      "vendorsReferenced": [
+        "Microsoft"
+      ],
+      "url": "https://cyphermonkeylabs.com/labs/azure-get-started-ai-agents/",
+      "repo": "https://github.com/Azure-Samples/get-started-with-ai-agents",
+      "sources": [
+        {
+          "title": "Get Started with AI Agents (GitHub)",
+          "url": "https://github.com/Azure-Samples/get-started-with-ai-agents"
+        }
+      ]
+    }
+  ]
+}

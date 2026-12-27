@@ -368,3 +368,50 @@ html:is([data-calm="on"], :not([data-motion-source][data-motion="full"])) *::aft
 }
 
 [hidden] { display: none !important; }
+
+/* 10x Futuristic Light/Rainbow-Pastel Prism Tokens (WCAG-checked light surfaces only) */
+:root {
+  --prism-1: #FFB3C7;
+  --prism-2: #FFD3A8;
+  --prism-3: #FFF1A6;
+  --prism-4: #B8F0D2;
+  --prism-5: #B5DEFF;
+  --prism-6: #D9C8FF;
+  --prism-border: linear-gradient(120deg, var(--prism-1), var(--prism-2), var(--prism-3), var(--prism-4), var(--prism-5), var(--prism-6));
+  --prism-aura: linear-gradient(135deg, #FFF7FB 0%, #F4FBFF 48%, #F4FCF7 100%);
+  --prism-card-bg: #FFFFFF;
+  --prism-glass: #FFFEFC;
+  --status-live-bg: #DDF7E8;
+  --status-live-fg: #0F5132;
+  --status-live-dot: #1E824C;
+  --status-sprint-bg: #E6EEFF;
+  --status-sprint-fg: #223A8C;
+  --status-sprint-dot: #3B5BDB;
+  --status-soon-bg: #FFF3D6;
+  --status-soon-fg: #704200;
+  --status-soon-dot: #C27803;
+  --track-edge-sky: #74C0FC;
+  --track-edge-lilac: #B197FC;
+  --track-edge-peach: #FFC078;
+  --track-edge-mint: #63E6BE;
+  --track-edge-lemon: #FFD43B;
+  --track-edge-blush: #FAA2C1;
+}
+/* 50x Sunlit Rainbow-Pastel Aurora & Glass Tokens */
+:root {
+  --aurora-1: #FFD6E5;
+  --aurora-2: #FFE3C2;
+  --aurora-3: #FFF6BF;
+  --aurora-4: #C9F5DF;
+  --aurora-5: #CBE7FF;
+  --aurora-6: #E5DAFF;
+  --glass-bg: rgba(255, 255, 255, 0.84);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --glass-border: rgba(91, 75, 219, 0.16);
+  --glass-shadow: 0 2px 4px rgba(31, 42, 68, 0.04), 0 18px 44px rgba(91, 75, 219, 0.09);
+  --glass-shadow-hover: 0 4px 10px rgba(31, 42, 68, 0.06), 0 24px 54px rgba(91, 75, 219, 0.15);
+  --ring-track: #E8ECF5;
+  --ring-live: #1E824C;
+  --ring-sprint: #3B5BDB;
+  --ring-soon: #D97706;
+}

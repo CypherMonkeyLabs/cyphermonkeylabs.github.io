@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Labs · CypherMonkey Labs</title>
-<meta name="description" content="Filter free community labs by domain, level, and time.">
+<title>99-Lab Studio · CypherMonkey Labs</title>
+<meta name="description" content="Explore all 99 free labs and topics across 10 ecosystems and the 90-day 2027 sprint.">
 <link rel="canonical" href="https://cyphermonkeylabs.com/labs/">
 <meta name="theme-color" id="theme-color" content="#FFFDF7">
 <meta name="color-scheme" content="light">
@@ -12,14 +12,14 @@
 <meta name="cml-contact-mode" content="worker">
 <meta name="cml-contact-endpoint" content="https://contact.cyphermonkeylabs.com">
 <meta name="cml-turnstile-sitekey" content="0x4AAAAAAFX-0D95hXYzwVx-">
-<meta property="og:title" content="Labs · CypherMonkey Labs">
-<meta property="og:description" content="Filter free community labs by domain, level, and time.">
+<meta property="og:title" content="99-Lab Studio · CypherMonkey Labs">
+<meta property="og:description" content="Explore all 99 free labs and topics across 10 ecosystems and the 90-day 2027 sprint.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://cyphermonkeylabs.com/labs/">
 <meta property="og:image" content="https://cyphermonkeylabs.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Labs · CypherMonkey Labs">
-<meta name="twitter:description" content="Filter free community labs by domain, level, and time.">
+<meta name="twitter:title" content="99-Lab Studio · CypherMonkey Labs">
+<meta name="twitter:description" content="Explore all 99 free labs and topics across 10 ecosystems and the 90-day 2027 sprint.">
 <meta name="twitter:image" content="https://cyphermonkeylabs.com/og.png">
 
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; frame-src https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -44,101 +44,1454 @@
 </header>
 <div class="frame">
   <main id="main" class="page-main" tabindex="-1" data-pagefind-body>
-    <header class="hub-intro">
-      <p class="eyebrow">Free learning library</p>
-      <h1>Lab hub</h1>
-      <p>Explore hands-on labs and the gallery. Share a filtered view by copying the address.</p>
-    </header>
-    <form hidden id="lab-filters" role="search" aria-label="Lab library" action="/labs/" method="get">
-      <label>Find a lab<input type="search" name="q" placeholder="Try SIP or Python" autocomplete="off"></label>
-      <label>Domain<select name="domain"><option value="">Any</option><option value="unified-comms">Unified comms</option><option value="contact-center">Contact center</option><option value="protocols">Protocols</option><option value="ai">AI</option><option value="tools">Tools</option><option value="texts">Texts</option></select></label>
-      <label>Level<select name="level"><option value="">Any</option><option value="starter">Starter</option><option value="explorer">Explorer</option><option value="navigator">Navigator</option></select></label>
-      <label>Time<select name="time"><option value="">Any</option><option value="short">Short</option><option value="medium">Medium</option><option value="long">Long</option></select></label>
-      <label>Sort by<select name="sort"><option value="">Default</option><option value="title">Title A–Z</option><option value="time">Shortest first</option></select></label>
-      <button class="btn" type="reset">Clear all</button>
-    </form>
-    <p id="lab-count" role="status" aria-atomic="true">15 results</p>
-    <div id="lab-empty" hidden>
-      <h2>No matches</h2>
-      <p>Try fewer words or select Any for a filter.</p>
-      <button class="btn" form="lab-filters" type="reset">Show everything</button>
+    <link rel="stylesheet" href="/assets/css/studio-99.css">
+    <section class="studio-hero">
+      <div class="studio-hero-grid">
+        <div>
+          <p class="studio-kicker"><span class="studio-dot" aria-hidden="true"></span>Q1 2027 · 90-Day Sprint (Days 1–90)</p>
+          <h1>99-Lab &amp; 99-Topic Global Studio</h1>
+          <div class="prism-rule" aria-hidden="true"></div>
+          <p class="lede">Every lab from live flagship voice &amp; CCaaS sandboxes to Anthropic DevOps, OpenAI Codex, xAI &amp; SpaceX mission telemetry, Hugging Face OSS, NVIDIA accelerated compute, IBM Quantum, AWS Bedrock, and Microsoft Foundry — grounded in 115 HTTP-verified public GitHub repos.</p>
+          <div class="regions-strip" aria-label="Global regions and deployment modes">
+    <div class="region-pill edge-sky"><strong>Americas</strong><small>US · CA · LATAM cloud &amp; voice</small></div><div class="region-pill edge-lilac"><strong>EMEA</strong><small>EU · UK open standards &amp; privacy</small></div><div class="region-pill edge-mint"><strong>APAC</strong><small>IN · JP · SG edge &amp; AI labs</small></div><div class="region-pill edge-lemon"><strong>Local &amp; Offline</strong><small>Zero-cloud, laptop-ready drills</small></div><div class="region-pill edge-peach"><strong>Edge &amp; WebRTC</strong><small>Sub-second SIP &amp; media nodes</small></div><div class="region-pill edge-blush"><strong>Space &amp; Telemetry</strong><small>Open MCT &amp; stream pipelines</small></div>
+  </div>
+        </div>
+        <div class="hero-orb-panel" aria-label="99-Lab catalog status rings">
+          <div class="orb-stat"><div class="ring-meter ring-all" style="--pct:100%"><span>99</span></div><strong>Total Catalog</strong><small>Indexed 01–99</small></div>
+          <div class="orb-stat"><div class="ring-meter ring-live" style="--pct:15%"><span>15</span></div><strong>Live Now</strong><small>15% open</small></div>
+          <div class="orb-stat"><div class="ring-meter ring-sprint" style="--pct:21%"><span>21</span></div><strong>In Sprint</strong><small>Days 1–30</small></div>
+          <div class="orb-stat"><div class="ring-meter ring-soon" style="--pct:64%"><span>63</span></div><strong>Coming Soon</strong><small>Days 31–90</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sprint-ribbon" aria-label="90-Day 2027 Sprint timeline filter">
+      <div class="sprint-head">
+        <h2>90-Day 2027 Sprint timeline</h2>
+        <span>Click any wave to filter the 99-lab catalog</span>
+      </div>
+      <div class="sprint-grid">
+        <button type="button" class="sprint-phase edge-mint" data-filter-phase="live-now" aria-pressed="false"><strong>Live Now</strong><small>15 flagship labs</small><span class="sprint-bar"><span class="sprint-fill" style="width:100%"></span></span></button>
+        <button type="button" class="sprint-phase edge-sky" data-filter-phase="days-1-30" aria-pressed="false"><strong>Days 1–30 · Foundation</strong><small>21 active sprint labs</small><span class="sprint-bar"><span class="sprint-fill" style="width:72%"></span></span></button>
+        <button type="button" class="sprint-phase edge-lilac" data-filter-phase="days-31-60" aria-pressed="false"><strong>Days 31–60 · Scale</strong><small>32 cloud &amp; GPU labs</small><span class="sprint-bar"><span class="sprint-fill" style="width:38%"></span></span></button>
+        <button type="button" class="sprint-phase edge-peach" data-filter-phase="days-61-90" aria-pressed="false"><strong>Days 61–90 · Frontier</strong><small>31 applied sci &amp; quantum</small><span class="sprint-bar"><span class="sprint-fill" style="width:18%"></span></span></button>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="eco-matrix-title">
+      <h2 id="eco-matrix-title">10 Ecosystem quick-launch tracks</h2>
+      <div class="eco-matrix">
+        <button type="button" class="eco-card edge-sky" data-filter-eco="omnichannel-ccaas" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 01</span><span class="eco-count">12 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/headset-helper.svg" alt="" width="38" height="38">
+              <h3>Omnichannel &amp; CCaaS</h3>
+            </div>
+            <p>PSTN, SIP, WebRTC, and cloud contact centers wired to real-time AI voice agents.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:92%"></span></span>
+            <span class="eco-idx">10 live · 2 sprint · 0 queued</span>
+          </button><button type="button" class="eco-card edge-lilac" data-filter-eco="fde-applied-sciences" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 02</span><span class="eco-count">12 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/inventor.svg" alt="" width="38" height="38">
+              <h3>FDE &amp; Applied Sci</h3>
+            </div>
+            <p>Field engineering playbooks, eval harnesses, telemetry, and scientific computing.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:54%"></span></span>
+            <span class="eco-idx">5 live · 3 sprint · 4 queued</span>
+          </button><button type="button" class="eco-card edge-peach" data-filter-eco="anthropic-devops" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 03</span><span class="eco-count">10 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/robo-buddy.svg" alt="" width="38" height="38">
+              <h3>Anthropic &amp; DevOps</h3>
+            </div>
+            <p>Claude Code workflows, MCP servers, Agent Skills, CI/CD, and eval-driven delivery.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:15%"></span></span>
+            <span class="eco-idx">0 live · 3 sprint · 7 queued</span>
+          </button><button type="button" class="eco-card edge-mint" data-filter-eco="openai-codex" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 04</span><span class="eco-count">10 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/signal-surfer.svg" alt="" width="38" height="38">
+              <h3>OpenAI &amp; Codex</h3>
+            </div>
+            <p>Agents SDK, Codex CLI automation, Realtime voice, structured outputs, and evals.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:12%"></span></span>
+            <span class="eco-idx">0 live · 2 sprint · 8 queued</span>
+          </button><button type="button" class="eco-card edge-lemon" data-filter-eco="xai-spacex-systems" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 05</span><span class="eco-count">9 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/astronaut.svg" alt="" width="38" height="38">
+              <h3>xAI &amp; SpaceX</h3>
+            </div>
+            <p>Grok open tooling, mission-control telemetry, fault-tolerant streaming, and flight software.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:12%"></span></span>
+            <span class="eco-idx">0 live · 2 sprint · 7 queued</span>
+          </button><button type="button" class="eco-card edge-lemon" data-filter-eco="huggingface-oss" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 06</span><span class="eco-count">10 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/gem-collector.svg" alt="" width="38" height="38">
+              <h3>Hugging Face OSS</h3>
+            </div>
+            <p>Transformers, SmolAgents, Diffusers, Gradio apps, PEFT/LoRA, and open model serving.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:12%"></span></span>
+            <span class="eco-idx">0 live · 2 sprint · 8 queued</span>
+          </button><button type="button" class="eco-card edge-mint" data-filter-eco="nvidia-infra" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 07</span><span class="eco-count">10 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/stargazer.svg" alt="" width="38" height="38">
+              <h3>NVIDIA AI Infra</h3>
+            </div>
+            <p>NIM, NeMo, TensorRT-LLM, CUDA, Triton serving, BioNeMo, Isaac, and RAPIDS.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:12%"></span></span>
+            <span class="eco-idx">0 live · 2 sprint · 8 queued</span>
+          </button><button type="button" class="eco-card edge-sky" data-filter-eco="ibm-quantum" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 08</span><span class="eco-count">8 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/bookworm.svg" alt="" width="38" height="38">
+              <h3>IBM &amp; Quantum</h3>
+            </div>
+            <p>Granite models, Docling document AI, BeeAI agents, MCP Context Forge, and Qiskit.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:12%"></span></span>
+            <span class="eco-idx">0 live · 1 sprint · 7 queued</span>
+          </button><button type="button" class="eco-card edge-peach" data-filter-eco="aws-bedrock" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 09</span><span class="eco-count">9 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/dreamer.svg" alt="" width="38" height="38">
+              <h3>AWS &amp; Bedrock</h3>
+            </div>
+            <p>Bedrock samples, Strands Agents, AWS MCP, CDK, SAM serverless, and OpenTelemetry.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:12%"></span></span>
+            <span class="eco-idx">0 live · 2 sprint · 7 queued</span>
+          </button><button type="button" class="eco-card edge-blush" data-filter-eco="microsoft-foundry-azure" aria-pressed="false">
+            <div class="eco-top"><span class="eco-idx">TRACK 10</span><span class="eco-count">9 labs</span></div>
+            <div class="eco-mascot-row">
+              <img class="eco-mascot" src="/assets/mascot/party.svg" alt="" width="38" height="38">
+              <h3>Azure &amp; Foundry</h3>
+            </div>
+            <p>AI Foundry samples, Agent Framework, AutoGen, Semantic Kernel, AKS, and Bicep.</p>
+            <span class="sprint-bar"><span class="sprint-fill" style="width:12%"></span></span>
+            <span class="eco-idx">0 live · 2 sprint · 7 queued</span>
+          </button>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Filter 99 labs">
+      <div class="pill-rail" role="group" aria-label="Filter by status">
+        <button type="button" class="pill-btn" data-filter-status="" aria-pressed="true">All <span class="pill-count">99</span></button>
+        <button type="button" class="pill-btn" data-filter-status="live" aria-pressed="false">Live <span class="pill-count">15</span></button>
+        <button type="button" class="pill-btn" data-filter-status="in-sprint" aria-pressed="false">In Sprint <span class="pill-count">21</span></button>
+        <button type="button" class="pill-btn" data-filter-status="coming-soon" aria-pressed="false">Coming Soon <span class="pill-count">63</span></button>
+      </div>
+      <div class="pill-rail" role="group" aria-label="Filter by track">
+        <button type="button" class="pill-btn" data-filter-track="" aria-pressed="true">All 10 tracks</button>
+        <button type="button" class="pill-btn" data-filter-track="omnichannel-ccaas" aria-pressed="false">Omnichannel &amp; CCaaS</button><button type="button" class="pill-btn" data-filter-track="fde-applied-sciences" aria-pressed="false">FDE &amp; Applied Sci</button><button type="button" class="pill-btn" data-filter-track="anthropic-devops" aria-pressed="false">Anthropic &amp; DevOps</button><button type="button" class="pill-btn" data-filter-track="openai-codex" aria-pressed="false">OpenAI &amp; Codex</button><button type="button" class="pill-btn" data-filter-track="xai-spacex-systems" aria-pressed="false">xAI &amp; SpaceX</button><button type="button" class="pill-btn" data-filter-track="huggingface-oss" aria-pressed="false">Hugging Face OSS</button><button type="button" class="pill-btn" data-filter-track="nvidia-infra" aria-pressed="false">NVIDIA AI Infra</button><button type="button" class="pill-btn" data-filter-track="ibm-quantum" aria-pressed="false">IBM &amp; Quantum</button><button type="button" class="pill-btn" data-filter-track="aws-bedrock" aria-pressed="false">AWS &amp; Bedrock</button><button type="button" class="pill-btn" data-filter-track="microsoft-foundry-azure" aria-pressed="false">Azure &amp; Foundry</button>
+      </div>
+      <form hidden id="lab-filters" role="search" aria-label="Lab library" action="/labs/" method="get">
+        <label>Find a lab<input type="search" name="q" placeholder="Try MCP, Bedrock, Qiskit, SpaceX, or SIP" autocomplete="off"></label>
+        <label>Track<select name="domain"><option value="">All 10 tracks</option><option value="omnichannel-ccaas">Omnichannel &amp; CCaaS</option><option value="fde-applied-sciences">FDE &amp; Applied Sci</option><option value="anthropic-devops">Anthropic &amp; DevOps</option><option value="openai-codex">OpenAI &amp; Codex</option><option value="xai-spacex-systems">xAI &amp; SpaceX</option><option value="huggingface-oss">Hugging Face OSS</option><option value="nvidia-infra">NVIDIA AI Infra</option><option value="ibm-quantum">IBM &amp; Quantum</option><option value="aws-bedrock">AWS &amp; Bedrock</option><option value="microsoft-foundry-azure">Azure &amp; Foundry</option></select></label>
+        <label>Status<select name="status"><option value="">Any status</option><option value="live">Live</option><option value="in-sprint">In Sprint</option><option value="coming-soon">Coming Soon</option></select></label>
+        <label>Sprint<select name="phase"><option value="">Any wave</option><option value="live-now">Live Now</option><option value="days-1-30">Days 1–30</option><option value="days-31-60">Days 31–60</option><option value="days-61-90">Days 61–90</option></select></label>
+        <label>Level<select name="level"><option value="">Any</option><option value="starter">Starter</option><option value="explorer">Explorer</option><option value="navigator">Navigator</option><option value="pilot">Pilot</option></select></label>
+        <label>Sort<select name="sort"><option value="">Lab 01–99</option><option value="status">Live first</option><option value="title">Title A–Z</option><option value="time">Shortest first</option></select></label>
+        <button class="btn" type="reset">Clear all</button>
+      </form>
+      <div class="lab-toolbar">
+        <p id="lab-count" role="status" aria-atomic="true">Showing 99 of 99 labs &amp; topics</p>
+      </div>
+      <div id="lab-empty" hidden>
+        <h2>No matching labs</h2>
+        <p>Try fewer keywords or clear active track and sprint filters.</p>
+        <button class="btn" form="lab-filters" type="reset">Show all 99 labs</button>
+      </div>
+      <div class="lab-grid-99" id="lab-results"><article class="lab-card-99 edge-sky" data-seq="1" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="unified-comms" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="navigator" data-time="medium" data-tags="calling meetings collaboration" data-vendors="Cisco">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 01</span>
+      <span class="status-badge status-live">Live</span>
     </div>
-    <div class="bento" id="lab-results"><article class="card" data-tags="calling meetings collaboration" data-minutes="180" data-domain="unified-comms" data-level="navigator" data-time="medium" data-track="voice">
-    <svg class="emblem swatch-blush" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M8 4h2.2c.4 0 .7.3.8.7l.6 2.4a1 1 0 0 1-.5 1.1L9.6 9.8a10 10 0 0 0 4.6 4.6l1.6-1.5a1 1 0 0 1 1.1-.2l2.4.8c.4.1.7.5.7.9V17a2 2 0 0 1-2 2A13 13 0 0 1 5 8a2 2 0 0 1 2-2z"/></svg>
-    <h2><a href="/labs/uc/">Unified Communications Lab</a></h2>
-    <p>See how phones, meetings, and teams share one campus.</p>
-    <p class="meta"><span>navigator</span><span>3 hours</span><span>voice</span></p>
-  </article><article class="card" data-tags="cloud routing ivr aws" data-minutes="120" data-domain="contact-center" data-level="explorer" data-time="medium" data-track="contact-center">
-    <svg class="emblem swatch-peach" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M7 17h10a4 4 0 0 0 .4-8 5 5 0 0 0-9.6-1.5A3.5 3.5 0 0 0 7 17z"/><path d="M12 13v3M10.5 14.5h3"/></svg>
-    <h2><a href="/labs/amazon-connect/">Amazon Connect Lab</a></h2>
-    <p>Build a cloud contact center, one friendly mission at a time.</p>
-    <p class="meta"><span>explorer</span><span>2 hours</span><span>contact-center</span></p>
-  </article><article class="card" data-tags="microsoft voice contact-center" data-minutes="120" data-domain="unified-comms" data-level="explorer" data-time="medium" data-track="voice">
-    <svg class="emblem swatch-lemon" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v3.5A1.5 1.5 0 0 0 5.5 18H7v-5"/><path d="M20 13v3.5A1.5 1.5 0 0 1 18.5 18H17v-5"/></svg>
-    <h2><a href="/labs/microsoft-voice-cc/">Microsoft Voice &amp; Contact Center Lab</a></h2>
-    <p>Follow voice and contact-center ideas across Microsoft tools.</p>
-    <p class="meta"><span>explorer</span><span>2 hours</span><span>voice</span></p>
-  </article><article class="card" data-tags="webex calling contact-center" data-minutes="180" data-domain="unified-comms" data-level="navigator" data-time="medium" data-track="voice">
-    <svg class="emblem swatch-mint" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><rect x="3" y="7" width="12" height="10" rx="2"/><path d="M15 11l6-3v8l-6-3z"/></svg>
-    <h2><a href="/labs/webex/">Webex Lab</a></h2>
-    <p>Walk Control Hub, calling, and contact center in Webex.</p>
-    <p class="meta"><span>navigator</span><span>3 hours</span><span>voice</span></p>
-  </article><article class="card" data-tags="five9 routing ivr" data-minutes="120" data-domain="contact-center" data-level="explorer" data-time="medium" data-track="contact-center">
-    <svg class="emblem swatch-sky" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v3.5A1.5 1.5 0 0 0 5.5 18H7v-5"/><path d="M20 13v3.5A1.5 1.5 0 0 1 18.5 18H17v-5"/></svg>
-    <h2><a href="/labs/five9/">Five9 Lab</a></h2>
-    <p>See how a Five9 contact center fits together.</p>
-    <p class="meta"><span>explorer</span><span>2 hours</span><span>contact-center</span></p>
-  </article><article class="card" data-tags="genesys routing cloud" data-minutes="120" data-domain="contact-center" data-level="explorer" data-time="medium" data-track="contact-center">
-    <svg class="emblem swatch-lilac" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 7c6 0 4 10 8 10"/></svg>
-    <h2><a href="/labs/genesys-cloud/">Genesys Cloud Lab</a></h2>
-    <p>Trace flows, queues, and routing in Genesys Cloud.</p>
-    <p class="meta"><span>explorer</span><span>2 hours</span><span>contact-center</span></p>
-  </article><article class="card" data-tags="nice cxone routing" data-minutes="120" data-domain="contact-center" data-level="explorer" data-time="medium" data-track="contact-center">
-    <svg class="emblem swatch-blush" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M5 6h14v9H8l-3 3z"/></svg>
-    <h2><a href="/labs/nice-cxone/">NICE CXone Lab</a></h2>
-    <p>Explore routing, phone menus, and digital paths in CXone.</p>
-    <p class="meta"><span>explorer</span><span>2 hours</span><span>contact-center</span></p>
-  </article><article class="card featured" data-tags="sip calling protocol" data-minutes="45" data-domain="protocols" data-level="starter" data-time="short" data-track="voice">
-    <svg class="emblem swatch-peach" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><circle cx="6" cy="12" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="18" cy="17" r="2"/><path d="M8 12h8M16.2 8.2 8.6 11M16.2 15.8 8.6 13"/></svg>
-    <h2><a href="/labs/sip-universe/">SIP Universe</a></h2>
-    <p>Watch a phone call start its trip across the internet.</p>
-    <p class="meta"><span>starter</span><span>45 min</span><span>voice</span></p>
-  </article><article class="card" data-tags="ai prompts agents" data-minutes="120" data-domain="ai" data-level="explorer" data-time="medium" data-track="ai">
-    <svg class="emblem swatch-lemon" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M12 3.2 13.2 8.4 18.5 9.6 13.2 10.8 12 16l-1.2-5.2L5.5 9.6l5.3-1.2z"/></svg>
-    <h2><a href="/labs/ai-lab/">AI Lab</a></h2>
-    <p>Try prompts, agents, and tools with the sources in view.</p>
-    <p class="meta"><span>explorer</span><span>2 hours</span><span>ai</span></p>
-  </article><article class="card" data-tags="business-analysis requirements process" data-minutes="90" data-domain="tools" data-level="starter" data-time="short" data-track="analysis">
-    <svg class="emblem swatch-mint" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><circle cx="6" cy="6" r="2"/><circle cx="18" cy="18" r="2"/><path d="M8 7c6 0 4 10 8 10"/></svg>
-    <h2><a href="/labs/ba-lab/">BA Lab</a></h2>
-    <p>Practice business analysis: requirements, stories, and process maps.</p>
-    <p class="meta"><span>starter</span><span>90 min</span><span>analysis</span></p>
-  </article><article class="card" data-tags="sutras files cards pdf html" data-minutes="45" data-domain="texts" data-level="starter" data-time="short" data-track="languages">
-    <svg class="emblem swatch-sky" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 5.5V21"/></svg>
-    <h2><a href="/labs/sutra-nexus/">Sutra Nexus</a></h2>
-    <p>Ancient sutras as files, cards, PDFs, and HTML.</p>
-    <p class="meta"><span>starter</span><span>45 min</span><span>languages</span></p>
-  </article><article class="card" data-tags="zoom talkdesk avaya contact-center" data-minutes="240" data-domain="contact-center" data-level="explorer" data-time="long" data-track="contact-center">
-    <svg class="emblem swatch-lilac" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M4 13a8 8 0 0 1 16 0"/><path d="M4 13v3.5A1.5 1.5 0 0 0 5.5 18H7v-5"/><path d="M20 13v3.5A1.5 1.5 0 0 1 18.5 18H17v-5"/></svg>
-    <h2><a href="/labs/zoom-talkdesk-avaya/">Zoom, Talkdesk and Avaya Lab</a></h2>
-    <p>Twelve tracks and 36 lessons on Zoom, Talkdesk, and Avaya.</p>
-    <p class="meta"><span>explorer</span><span>4 hours</span><span>contact-center</span></p>
-  </article><article class="card" data-tags="cpaas sip messaging api" data-minutes="180" data-domain="protocols" data-level="explorer" data-time="medium" data-track="voice">
-    <svg class="emblem swatch-blush" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M4 12h2M8 8v8M12 5v14M16 8v8M20 12h2"/></svg>
-    <h2><a href="/labs/cpaas/">CPaaS Lab</a></h2>
-    <p>Twelve tracks and 36 lessons on communications APIs.</p>
-    <p class="meta"><span>explorer</span><span>3 hours</span><span>voice</span></p>
-  </article><article class="card" data-tags="python numpy pandas" data-minutes="180" data-domain="ai" data-level="starter" data-time="medium" data-track="ai">
-    <svg class="emblem swatch-peach" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M12 3.2 13.2 8.4 18.5 9.6 13.2 10.8 12 16l-1.2-5.2L5.5 9.6l5.3-1.2z"/></svg>
-    <h2><a href="/labs/python-lab/">Python Lab</a></h2>
-    <p>Learn Python in the browser, from print to projects.</p>
-    <p class="meta"><span>starter</span><span>3 hours</span><span>ai</span></p>
-  </article><article class="card" data-tags="gemini gems prompts" data-minutes="45" data-domain="ai" data-level="starter" data-time="short" data-track="ai">
-    <svg class="emblem swatch-lemon" viewBox="0 0 24 24" aria-hidden="true"><circle class="swatch" cx="12" cy="12" r="11"></circle><path d="M7 4h10l3 5-8 11L4 9z"/><path d="M4 9h16M9 4l3 5 3-5"/></svg>
-    <h2><a href="/labs/gemini-gems/">Gemini Gems Gallery</a></h2>
-    <p>Read and copy free Gemini Gem desks, with sources left in view.</p>
-    <p class="meta"><span>starter</span><span>45 min</span><span>ai</span></p>
-  </article></div></main>
+    <h3><a href="/labs/uc/">Unified Communications Lab</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">See how phones, meetings, and teams share one campus.</p>
+    <div class="lab-tags"><span class="lab-tag">calling</span><span class="lab-tag">meetings</span><span class="lab-tag">collaboration</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/uc/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="2" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="protocols" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="starter" data-time="short" data-tags="sip calling protocol" data-vendors="">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 02</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/sip-universe/">SIP Universe</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">Watch a phone call start its trip across the internet.</p>
+    <div class="lab-tags"><span class="lab-tag">sip</span><span class="lab-tag">calling</span><span class="lab-tag">protocol</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 45 min · 1 ref</span>
+      <a href="/labs/sip-universe/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="3" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="contact-center" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="explorer" data-time="medium" data-tags="cloud routing ivr aws" data-vendors="Amazon Web Services Amazon Connect">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 03</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/amazon-connect/">Amazon Connect Lab</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">Build a cloud contact center, one friendly mission at a time.</p>
+    <div class="lab-tags"><span class="lab-tag">cloud</span><span class="lab-tag">routing</span><span class="lab-tag">ivr</span><span class="lab-tag">aws</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/amazon-connect/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="4" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="unified-comms" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="explorer" data-time="medium" data-tags="microsoft voice contact-center" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 04</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/microsoft-voice-cc/">Microsoft Voice &amp; Contact Center Lab</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">Follow voice and contact-center ideas across Microsoft tools.</p>
+    <div class="lab-tags"><span class="lab-tag">microsoft</span><span class="lab-tag">voice</span><span class="lab-tag">contact-center</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/microsoft-voice-cc/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="5" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="unified-comms" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="navigator" data-time="medium" data-tags="webex calling contact-center" data-vendors="Cisco Webex by Cisco">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 05</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/webex/">Webex Lab</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">Walk Control Hub, calling, and contact center in Webex.</p>
+    <div class="lab-tags"><span class="lab-tag">webex</span><span class="lab-tag">calling</span><span class="lab-tag">contact-center</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/webex/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="6" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="contact-center" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="explorer" data-time="medium" data-tags="five9 routing ivr" data-vendors="Five9">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 06</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/five9/">Five9 Lab</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">See how a Five9 contact center fits together.</p>
+    <div class="lab-tags"><span class="lab-tag">five9</span><span class="lab-tag">routing</span><span class="lab-tag">ivr</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/five9/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="7" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="contact-center" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="explorer" data-time="medium" data-tags="genesys routing cloud" data-vendors="Genesys">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 07</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/genesys-cloud/">Genesys Cloud Lab</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">Trace flows, queues, and routing in Genesys Cloud.</p>
+    <div class="lab-tags"><span class="lab-tag">genesys</span><span class="lab-tag">routing</span><span class="lab-tag">cloud</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/genesys-cloud/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="8" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="contact-center" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="explorer" data-time="medium" data-tags="nice cxone routing" data-vendors="NICE NICE CXone">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 08</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/nice-cxone/">NICE CXone Lab</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">Explore routing, phone menus, and digital paths in CXone.</p>
+    <div class="lab-tags"><span class="lab-tag">nice</span><span class="lab-tag">cxone</span><span class="lab-tag">routing</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/nice-cxone/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="9" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="contact-center" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="explorer" data-time="long" data-tags="zoom talkdesk avaya contact-center" data-vendors="Zoom Talkdesk Avaya">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 09</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/zoom-talkdesk-avaya/">Zoom, Talkdesk and Avaya Lab</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">Twelve tracks and 36 lessons on Zoom, Talkdesk, and Avaya.</p>
+    <div class="lab-tags"><span class="lab-tag">zoom</span><span class="lab-tag">talkdesk</span><span class="lab-tag">avaya</span><span class="lab-tag">contact-center</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 4 hours · 1 ref</span>
+      <a href="/labs/zoom-talkdesk-avaya/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="10" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="protocols" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="live" data-phase="live-now" data-level="explorer" data-time="medium" data-tags="cpaas sip messaging api" data-vendors="">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 10</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/cpaas/">CPaaS Lab</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Live Now</p>
+    <p class="lab-tagline">Twelve tracks and 36 lessons on communications APIs.</p>
+    <div class="lab-tags"><span class="lab-tag">cpaas</span><span class="lab-tag">sip</span><span class="lab-tag">messaging</span><span class="lab-tag">api</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 3 hours · 1 ref</span>
+      <a href="/labs/cpaas/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="11" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="omnichannel-ccaas" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="webrtc voice-ai barge-in livekit" data-vendors="LiveKit">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 11</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/livekit-voice-agents/">LiveKit Realtime Voice Agents</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Days 1–30</p>
+    <p class="lab-tagline">Wire WebRTC rooms to streaming speech-to-text, LLM turns, and natural barge-in.</p>
+    <div class="lab-tags"><span class="lab-tag">webrtc</span><span class="lab-tag">voice-ai</span><span class="lab-tag">barge-in</span><span class="lab-tag">livekit</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 2 refs</span>
+      <a href="/labs/livekit-voice-agents/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="12" data-domain="omnichannel-ccaas" data-track="omnichannel-ccaas" data-legacy="omnichannel-ccaas" data-ecosystem="Voice, IVR &amp; CCaaS" data-status="in-sprint" data-phase="days-1-30" data-level="explorer" data-time="medium" data-tags="pipecat omnichannel qa latency" data-vendors="Pipecat">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 12</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/pipecat-omnichannel-qa/">Pipecat Omnichannel Voice QA</a></h3>
+    <p class="lab-track-line">Voice, IVR &amp; CCaaS · Days 1–30</p>
+    <p class="lab-tagline">Assemble frame-based voice and chat pipelines with automated call quality scoring.</p>
+    <div class="lab-tags"><span class="lab-tag">pipecat</span><span class="lab-tag">omnichannel</span><span class="lab-tag">qa</span><span class="lab-tag">latency</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 2 refs</span>
+      <a href="/labs/pipecat-omnichannel-qa/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="13" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="ai" data-ecosystem="FDE &amp; Applied Sciences" data-status="live" data-phase="live-now" data-level="explorer" data-time="medium" data-tags="ai prompts agents" data-vendors="">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 13</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/ai-lab/">AI Lab</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Live Now</p>
+    <p class="lab-tagline">Try prompts, agents, and tools with the sources in view.</p>
+    <div class="lab-tags"><span class="lab-tag">ai</span><span class="lab-tag">prompts</span><span class="lab-tag">agents</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/ai-lab/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="14" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="ai" data-ecosystem="FDE &amp; Applied Sciences" data-status="live" data-phase="live-now" data-level="starter" data-time="medium" data-tags="python numpy pandas" data-vendors="">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 14</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/python-lab/">Python Lab</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Live Now</p>
+    <p class="lab-tagline">Learn Python in the browser, from print to projects.</p>
+    <div class="lab-tags"><span class="lab-tag">python</span><span class="lab-tag">numpy</span><span class="lab-tag">pandas</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 3 hours · 1 ref</span>
+      <a href="/labs/python-lab/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="15" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="tools" data-ecosystem="FDE &amp; Applied Sciences" data-status="live" data-phase="live-now" data-level="starter" data-time="short" data-tags="business-analysis requirements process" data-vendors="">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 15</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/ba-lab/">BA Lab</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Live Now</p>
+    <p class="lab-tagline">Practice business analysis: requirements, stories, and process maps.</p>
+    <div class="lab-tags"><span class="lab-tag">business-analysis</span><span class="lab-tag">requirements</span><span class="lab-tag">process</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 90 min · 1 ref</span>
+      <a href="/labs/ba-lab/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="16" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="ai" data-ecosystem="FDE &amp; Applied Sciences" data-status="live" data-phase="live-now" data-level="starter" data-time="short" data-tags="gemini gems prompts" data-vendors="Google">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 16</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/gemini-gems/">Gemini Gems Gallery</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Live Now</p>
+    <p class="lab-tagline">Read and copy free Gemini Gem desks, with sources left in view.</p>
+    <div class="lab-tags"><span class="lab-tag">gemini</span><span class="lab-tag">gems</span><span class="lab-tag">prompts</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 45 min · 1 ref</span>
+      <a href="/labs/gemini-gems/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="17" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="texts" data-ecosystem="FDE &amp; Applied Sciences" data-status="live" data-phase="live-now" data-level="starter" data-time="short" data-tags="sutras files cards pdf html" data-vendors="">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 17</span>
+      <span class="status-badge status-live">Live</span>
+    </div>
+    <h3><a href="/labs/sutra-nexus/">Sutra Nexus</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Live Now</p>
+    <p class="lab-tagline">Ancient sutras as files, cards, PDFs, and HTML.</p>
+    <div class="lab-tags"><span class="lab-tag">sutras</span><span class="lab-tag">files</span><span class="lab-tag">cards</span><span class="lab-tag">pdf</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 45 min · 1 ref</span>
+      <a href="/labs/sutra-nexus/">Open lab →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="18" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="fde-applied-sciences" data-ecosystem="FDE &amp; Applied Sciences" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="fde architecture discovery sli" data-vendors="">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 18</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/fde-customer-zero-playbook/">FDE Field Discovery Playbook</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Days 1–30</p>
+    <p class="lab-tagline">Turn messy problem statements into crisp system diagrams, SLIs, and launch gates.</p>
+    <div class="lab-tags"><span class="lab-tag">fde</span><span class="lab-tag">architecture</span><span class="lab-tag">discovery</span><span class="lab-tag">sli</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 2 refs</span>
+      <a href="/labs/fde-customer-zero-playbook/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="19" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="fde-applied-sciences" data-ecosystem="FDE &amp; Applied Sciences" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="evals red-team safety regression" data-vendors="Promptfoo">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 19</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/eval-harness-red-team/">Eval Harness &amp; Red-Team Lab</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Days 1–30</p>
+    <p class="lab-tagline">Build repeatable LLM evaluation suites and adversarial checks before any rollout.</p>
+    <div class="lab-tags"><span class="lab-tag">evals</span><span class="lab-tag">red-team</span><span class="lab-tag">safety</span><span class="lab-tag">regression</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 2 refs</span>
+      <a href="/labs/eval-harness-red-team/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="20" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="fde-applied-sciences" data-ecosystem="FDE &amp; Applied Sciences" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="opentelemetry prometheus grafana sre" data-vendors="OpenTelemetry Grafana">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 20</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/otel-production-cutover/">OpenTelemetry Cutover Studio</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Days 1–30</p>
+    <p class="lab-tagline">Instrument traces, metrics, and logs for zero-surprise staging-to-live cutovers.</p>
+    <div class="lab-tags"><span class="lab-tag">opentelemetry</span><span class="lab-tag">prometheus</span><span class="lab-tag">grafana</span><span class="lab-tag">sre</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 3 refs</span>
+      <a href="/labs/otel-production-cutover/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="21" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="fde-applied-sciences" data-ecosystem="FDE &amp; Applied Sciences" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="science reproducibility python data" data-vendors="Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 21</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/scientific-computing-workflows/">Applied Scientific Computing Lab</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Days 31–60</p>
+    <p class="lab-tagline">Structure reproducible notebooks, numerical pipelines, and automated experiment logs.</p>
+    <div class="lab-tags"><span class="lab-tag">science</span><span class="lab-tag">reproducibility</span><span class="lab-tag">python</span><span class="lab-tag">data</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 3 hours · 2 refs</span>
+      <a href="/labs/scientific-computing-workflows/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="22" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="fde-applied-sciences" data-ecosystem="FDE &amp; Applied Sciences" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="security sigstore cosign opa" data-vendors="Sigstore OPA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 22</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/zero-trust-supply-chain/">Supply-Chain Signing &amp; Cosign</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Days 31–60</p>
+    <p class="lab-tagline">Sign artifacts, verify container provenance, and enforce policy gates in CI.</p>
+    <div class="lab-tags"><span class="lab-tag">security</span><span class="lab-tag">sigstore</span><span class="lab-tag">cosign</span><span class="lab-tag">opa</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 2 refs</span>
+      <a href="/labs/zero-trust-supply-chain/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="23" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="fde-applied-sciences" data-ecosystem="FDE &amp; Applied Sciences" data-status="coming-soon" data-phase="days-61-90" data-level="pilot" data-time="medium" data-tags="reliability chaos resilience runbooks" data-vendors="OpenTelemetry">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 23</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/systems-reliability-chaos/">Reliability &amp; Failure Drills</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Days 61–90</p>
+    <p class="lab-tagline">Model timeouts, circuit breakers, and retry storms inside a safe sandbox.</p>
+    <div class="lab-tags"><span class="lab-tag">reliability</span><span class="lab-tag">chaos</span><span class="lab-tag">resilience</span><span class="lab-tag">runbooks</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 3 hours · 2 refs</span>
+      <a href="/labs/systems-reliability-chaos/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lilac" data-seq="24" data-domain="fde-applied-sciences" data-track="fde-applied-sciences" data-legacy="fde-applied-sciences" data-ecosystem="FDE &amp; Applied Sciences" data-status="coming-soon" data-phase="days-61-90" data-level="navigator" data-time="medium" data-tags="rag citations evals grounding" data-vendors="NVIDIA Docling">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 24</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/applied-rag-verification/">Grounded RAG &amp; Citation Audit</a></h3>
+    <p class="lab-track-line">FDE &amp; Applied Sciences · Days 61–90</p>
+    <p class="lab-tagline">Score retrieval recall, citation faithfulness, and abstention on hard queries.</p>
+    <div class="lab-tags"><span class="lab-tag">rag</span><span class="lab-tag">citations</span><span class="lab-tag">evals</span><span class="lab-tag">grounding</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 2 refs</span>
+      <a href="/labs/applied-rag-verification/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="25" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="in-sprint" data-phase="days-1-30" data-level="explorer" data-time="medium" data-tags="anthropic claude-code devops ci" data-vendors="Anthropic">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 25</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/claude-code-devops-workflows/">Claude Code DevOps Workflows</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 1–30</p>
+    <p class="lab-tagline">Run disciplined plan-edit-verify loops with hooks, permissions, and CI gates.</p>
+    <div class="lab-tags"><span class="lab-tag">anthropic</span><span class="lab-tag">claude-code</span><span class="lab-tag">devops</span><span class="lab-tag">ci</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 2 refs</span>
+      <a href="/labs/claude-code-devops-workflows/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="26" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="mcp protocol tools schemas" data-vendors="Anthropic MCP">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 26</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/mcp-server-engineering/">MCP Server Engineering Studio</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 1–30</p>
+    <p class="lab-tagline">Design typed Model Context Protocol servers with safe tools, schemas, and auth.</p>
+    <div class="lab-tags"><span class="lab-tag">mcp</span><span class="lab-tag">protocol</span><span class="lab-tag">tools</span><span class="lab-tag">schemas</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 2 refs</span>
+      <a href="/labs/mcp-server-engineering/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="27" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="in-sprint" data-phase="days-1-30" data-level="explorer" data-time="medium" data-tags="anthropic skills workflows agents" data-vendors="Anthropic">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 27</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/anthropic-agent-skills/">Agent Skills &amp; Playbook Design</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 1–30</p>
+    <p class="lab-tagline">Package reusable instructions, templates, and verifiers as modular agent skills.</p>
+    <div class="lab-tags"><span class="lab-tag">anthropic</span><span class="lab-tag">skills</span><span class="lab-tag">workflows</span><span class="lab-tag">agents</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 2 refs</span>
+      <a href="/labs/anthropic-agent-skills/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="28" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="mcp python sdk async" data-vendors="MCP">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 28</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/mcp-python-sdk-lab/">MCP Python SDK Deep Dive</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 31–60</p>
+    <p class="lab-tagline">Build async Python MCP servers with structured outputs, resources, and prompts.</p>
+    <div class="lab-tags"><span class="lab-tag">mcp</span><span class="lab-tag">python</span><span class="lab-tag">sdk</span><span class="lab-tag">async</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 1 ref</span>
+      <a href="/labs/mcp-python-sdk-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="29" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="mcp typescript sdk validation" data-vendors="MCP">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 29</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/mcp-typescript-sdk-lab/">MCP TypeScript SDK Lab</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 31–60</p>
+    <p class="lab-tagline">Ship type-safe TypeScript MCP connectors with strict runtime input checks.</p>
+    <div class="lab-tags"><span class="lab-tag">mcp</span><span class="lab-tag">typescript</span><span class="lab-tag">sdk</span><span class="lab-tag">validation</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 1 ref</span>
+      <a href="/labs/mcp-typescript-sdk-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="30" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="coming-soon" data-phase="days-31-60" data-level="starter" data-time="medium" data-tags="anthropic cookbook patterns citations" data-vendors="Anthropic">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 30</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/anthropic-cookbooks-lab/">Anthropic Cookbooks Patterns</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 31–60</p>
+    <p class="lab-tagline">Practice prompt caching, tool orchestration, citations, and structured extraction.</p>
+    <div class="lab-tags"><span class="lab-tag">anthropic</span><span class="lab-tag">cookbook</span><span class="lab-tag">patterns</span><span class="lab-tag">citations</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 2 hours · 2 refs</span>
+      <a href="/labs/anthropic-cookbooks-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="31" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="anthropic python streaming tools" data-vendors="Anthropic">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 31</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/anthropic-sdk-python-lab/">Anthropic Python SDK Mastery</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 31–60</p>
+    <p class="lab-tagline">Stream responses, handle retries cleanly, and orchestrate typed tool calls.</p>
+    <div class="lab-tags"><span class="lab-tag">anthropic</span><span class="lab-tag">python</span><span class="lab-tag">streaming</span><span class="lab-tag">tools</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/anthropic-sdk-python-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="32" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="anthropic typescript streaming sse" data-vendors="Anthropic">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 32</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/anthropic-sdk-ts-lab/">Anthropic TypeScript SDK Lab</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 61–90</p>
+    <p class="lab-tagline">Create web-ready TypeScript agent loops with strict typing and safe timeouts.</p>
+    <div class="lab-tags"><span class="lab-tag">anthropic</span><span class="lab-tag">typescript</span><span class="lab-tag">streaming</span><span class="lab-tag">sse</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/anthropic-sdk-ts-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="33" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="coming-soon" data-phase="days-61-90" data-level="navigator" data-time="medium" data-tags="anthropic evals safety guardrails" data-vendors="Anthropic">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 33</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/anthropic-evals-safety/">Anthropic Evals &amp; Guardrails</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 61–90</p>
+    <p class="lab-tagline">Study refusal calibration, prompt-injection defense, and automated eval suites.</p>
+    <div class="lab-tags"><span class="lab-tag">anthropic</span><span class="lab-tag">evals</span><span class="lab-tag">safety</span><span class="lab-tag">guardrails</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/anthropic-evals-safety/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="34" data-domain="anthropic-devops" data-track="anthropic-devops" data-legacy="anthropic-devops" data-ecosystem="Anthropic &amp; MCP" data-status="coming-soon" data-phase="days-61-90" data-level="pilot" data-time="medium" data-tags="gitops argocd kubernetes ci-cd" data-vendors="Argo CD Kubernetes">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 34</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/gitops-argocd-agent-delivery/">GitOps Agent Delivery (Argo CD)</a></h3>
+    <p class="lab-track-line">Anthropic &amp; MCP · Days 61–90</p>
+    <p class="lab-tagline">Automate declarative rollouts, drift detection, and instant rollbacks on Git merges.</p>
+    <div class="lab-tags"><span class="lab-tag">gitops</span><span class="lab-tag">argocd</span><span class="lab-tag">kubernetes</span><span class="lab-tag">ci-cd</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 3 hours · 2 refs</span>
+      <a href="/labs/gitops-argocd-agent-delivery/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="35" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="openai agents handoffs tracing" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 35</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/openai-agents-sdk-lab/">OpenAI Agents SDK Lab</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 1–30</p>
+    <p class="lab-tagline">Compose multi-agent handoffs, guardrails, sessions, and traces in Python.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">agents</span><span class="lab-tag">handoffs</span><span class="lab-tag">tracing</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 2 refs</span>
+      <a href="/labs/openai-agents-sdk-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="36" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="in-sprint" data-phase="days-1-30" data-level="explorer" data-time="medium" data-tags="openai codex cli sandbox" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 36</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/openai-codex-cli-workflows/">OpenAI Codex CLI Studio</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 1–30</p>
+    <p class="lab-tagline">Run sandboxed coding loops with strict diff checks, approvals, and tests.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">codex</span><span class="lab-tag">cli</span><span class="lab-tag">sandbox</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/openai-codex-cli-workflows/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="37" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="openai evals benchmarks metrics" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 37</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/openai-evals-benchmark/">OpenAI Evals Framework Lab</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 31–60</p>
+    <p class="lab-tagline">Write reproducible benchmark specs and track model accuracy over time.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">evals</span><span class="lab-tag">benchmarks</span><span class="lab-tag">metrics</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 1 ref</span>
+      <a href="/labs/openai-evals-benchmark/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="38" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="openai realtime voice webrtc" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 38</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/openai-realtime-voice/">OpenAI Realtime Voice Console</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 31–60</p>
+    <p class="lab-tagline">Stream bi-directional speech over WebRTC with tool calls and turn control.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">realtime</span><span class="lab-tag">voice</span><span class="lab-tag">webrtc</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/openai-realtime-voice/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="39" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="coming-soon" data-phase="days-31-60" data-level="starter" data-time="medium" data-tags="openai cookbook structured embeddings" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 39</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/openai-cookbook-studio/">OpenAI Cookbook Engineering</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 31–60</p>
+    <p class="lab-tagline">Apply verified recipes for structured outputs, embeddings, and multimodal parsing.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">cookbook</span><span class="lab-tag">structured</span><span class="lab-tag">embeddings</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 2 hours · 1 ref</span>
+      <a href="/labs/openai-cookbook-studio/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="40" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="openai python sdk pydantic" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 40</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/openai-python-sdk-lab/">OpenAI Python SDK Patterns</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 31–60</p>
+    <p class="lab-tagline">Master typed Responses calls, async concurrency, and robust retry limits.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">python</span><span class="lab-tag">sdk</span><span class="lab-tag">pydantic</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/openai-python-sdk-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="41" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="coming-soon" data-phase="days-61-90" data-level="starter" data-time="short" data-tags="openai swarm handoffs patterns" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 41</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/openai-swarm-ergonomics/">Lightweight Handoff Patterns</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 61–90</p>
+    <p class="lab-tagline">Compare minimal educational multi-agent handoffs with full production runtimes.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">swarm</span><span class="lab-tag">handoffs</span><span class="lab-tag">patterns</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 90 minutes · 1 ref</span>
+      <a href="/labs/openai-swarm-ergonomics/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="42" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="openai whisper asr multilingual" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 42</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/openai-whisper-asr/">Whisper Speech Recognition Lab</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 61–90</p>
+    <p class="lab-tagline">Run local multilingual transcription and measure word-error-rate on noisy audio.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">whisper</span><span class="lab-tag">asr</span><span class="lab-tag">multilingual</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/openai-whisper-asr/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="43" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="coming-soon" data-phase="days-61-90" data-level="starter" data-time="short" data-tags="openai tiktoken tokens context" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 43</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/openai-tiktoken-budgets/">Tiktoken &amp; Context Budgeting</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 61–90</p>
+    <p class="lab-tagline">Profile token counts, chunk boundaries, and prompt budgets accurately.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">tiktoken</span><span class="lab-tag">tokens</span><span class="lab-tag">context</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 90 minutes · 1 ref</span>
+      <a href="/labs/openai-tiktoken-budgets/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="44" data-domain="openai-codex" data-track="openai-codex" data-legacy="openai-codex" data-ecosystem="OpenAI &amp; Codex" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="openai json-schema contracts validation" data-vendors="OpenAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 44</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/openai-structured-contracts/">Structured JSON Contract Lab</a></h3>
+    <p class="lab-track-line">OpenAI &amp; Codex · Days 61–90</p>
+    <p class="lab-tagline">Enforce strict JSON schemas between model outputs and downstream APIs.</p>
+    <div class="lab-tags"><span class="lab-tag">openai</span><span class="lab-tag">json-schema</span><span class="lab-tag">contracts</span><span class="lab-tag">validation</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/openai-structured-contracts/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="45" data-domain="xai-spacex-systems" data-track="xai-spacex-systems" data-legacy="xai-spacex-systems" data-ecosystem="xAI &amp; Aerospace" data-status="in-sprint" data-phase="days-1-30" data-level="explorer" data-time="medium" data-tags="xai grok python sdk" data-vendors="xAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 45</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/xai-grok-sdk-studio/">xAI Grok SDK &amp; Tooling Lab</a></h3>
+    <p class="lab-track-line">xAI &amp; Aerospace · Days 1–30</p>
+    <p class="lab-tagline">Build typed Grok workflows with streaming, search grounding, and structured calls.</p>
+    <div class="lab-tags"><span class="lab-tag">xai</span><span class="lab-tag">grok</span><span class="lab-tag">python</span><span class="lab-tag">sdk</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 2 refs</span>
+      <a href="/labs/xai-grok-sdk-studio/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="46" data-domain="xai-spacex-systems" data-track="xai-spacex-systems" data-legacy="xai-spacex-systems" data-ecosystem="xAI &amp; Aerospace" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="aerospace telemetry openmct dashboards" data-vendors="SpaceX NASA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 46</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/spacex-telemetry-dashboard/">Mission-Control Telemetry UI</a></h3>
+    <p class="lab-track-line">xAI &amp; Aerospace · Days 1–30</p>
+    <p class="lab-tagline">Build high-clarity launch telemetry consoles inspired by aerospace mission rooms.</p>
+    <div class="lab-tags"><span class="lab-tag">aerospace</span><span class="lab-tag">telemetry</span><span class="lab-tag">openmct</span><span class="lab-tag">dashboards</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 2 refs</span>
+      <a href="/labs/spacex-telemetry-dashboard/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="47" data-domain="xai-spacex-systems" data-track="xai-spacex-systems" data-legacy="xai-spacex-systems" data-ecosystem="xAI &amp; Aerospace" data-status="coming-soon" data-phase="days-31-60" data-level="pilot" data-time="long" data-tags="xai grok-1 moe transformers" data-vendors="xAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 47</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/xai-grok1-architecture/">Grok-1 Open Weights Architecture</a></h3>
+    <p class="lab-track-line">xAI &amp; Aerospace · Days 31–60</p>
+    <p class="lab-tagline">Walk through Mixture-of-Experts routing, sharding, and JAX tensor layouts.</p>
+    <div class="lab-tags"><span class="lab-tag">xai</span><span class="lab-tag">grok-1</span><span class="lab-tag">moe</span><span class="lab-tag">transformers</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 4 hours · 2 refs</span>
+      <a href="/labs/xai-grok1-architecture/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="48" data-domain="xai-spacex-systems" data-track="xai-spacex-systems" data-legacy="xai-spacex-systems" data-ecosystem="xAI &amp; Aerospace" data-status="coming-soon" data-phase="days-31-60" data-level="pilot" data-time="long" data-tags="aerospace fprime embedded safety" data-vendors="NASA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 48</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/nasa-fprime-flight-software/">Flight Software (NASA F Prime)</a></h3>
+    <p class="lab-track-line">xAI &amp; Aerospace · Days 31–60</p>
+    <p class="lab-tagline">Model component-based embedded flight software with deterministic message ports.</p>
+    <div class="lab-tags"><span class="lab-tag">aerospace</span><span class="lab-tag">fprime</span><span class="lab-tag">embedded</span><span class="lab-tag">safety</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 4 hours · 1 ref</span>
+      <a href="/labs/nasa-fprime-flight-software/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="49" data-domain="xai-spacex-systems" data-track="xai-spacex-systems" data-legacy="xai-spacex-systems" data-ecosystem="xAI &amp; Aerospace" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="kafka streaming telemetry events" data-vendors="Apache">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 49</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/kafka-realtime-telemetry/">Kafka Event Streaming Pipelines</a></h3>
+    <p class="lab-track-line">xAI &amp; Aerospace · Days 31–60</p>
+    <p class="lab-tagline">Partition high-throughput telemetry events with backpressure and replay drills.</p>
+    <div class="lab-tags"><span class="lab-tag">kafka</span><span class="lab-tag">streaming</span><span class="lab-tag">telemetry</span><span class="lab-tag">events</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/kafka-realtime-telemetry/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="50" data-domain="xai-spacex-systems" data-track="xai-spacex-systems" data-legacy="xai-spacex-systems" data-ecosystem="xAI &amp; Aerospace" data-status="coming-soon" data-phase="days-61-90" data-level="pilot" data-time="medium" data-tags="flink streaming windowing analytics" data-vendors="Apache">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 50</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/flink-stream-analytics/">Flink Stateful Stream Analytics</a></h3>
+    <p class="lab-track-line">xAI &amp; Aerospace · Days 61–90</p>
+    <p class="lab-tagline">Compute windowed aggregations and real-time anomaly alerts over live event streams.</p>
+    <div class="lab-tags"><span class="lab-tag">flink</span><span class="lab-tag">streaming</span><span class="lab-tag">windowing</span><span class="lab-tag">analytics</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 3 hours · 1 ref</span>
+      <a href="/labs/flink-stream-analytics/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="51" data-domain="xai-spacex-systems" data-track="xai-spacex-systems" data-legacy="xai-spacex-systems" data-ecosystem="xAI &amp; Aerospace" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="spacex checklists reliability launch" data-vendors="SpaceX">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 51</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/spacex-mission-checklists/">Aerospace Go/No-Go Release Gates</a></h3>
+    <p class="lab-track-line">xAI &amp; Aerospace · Days 61–90</p>
+    <p class="lab-tagline">Adapt flight-readiness checklists to zero-defect software launch approvals.</p>
+    <div class="lab-tags"><span class="lab-tag">spacex</span><span class="lab-tag">checklists</span><span class="lab-tag">reliability</span><span class="lab-tag">launch</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/spacex-mission-checklists/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="52" data-domain="xai-spacex-systems" data-track="xai-spacex-systems" data-legacy="xai-spacex-systems" data-ecosystem="xAI &amp; Aerospace" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="xai cookbook multimodal vision" data-vendors="xAI">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 52</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/xai-cookbook-multimodal/">xAI Cookbook Multimodal Lab</a></h3>
+    <p class="lab-track-line">xAI &amp; Aerospace · Days 61–90</p>
+    <p class="lab-tagline">Combine text, images, and structured extraction in concise Grok workflows.</p>
+    <div class="lab-tags"><span class="lab-tag">xai</span><span class="lab-tag">cookbook</span><span class="lab-tag">multimodal</span><span class="lab-tag">vision</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/xai-cookbook-multimodal/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="53" data-domain="xai-spacex-systems" data-track="xai-spacex-systems" data-legacy="xai-spacex-systems" data-ecosystem="xAI &amp; Aerospace" data-status="coming-soon" data-phase="days-61-90" data-level="navigator" data-time="medium" data-tags="rust indexing local-first storage" data-vendors="Spacedrive">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 53</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/high-throughput-data-indexing/">Local-First File &amp; Media Indexing</a></h3>
+    <p class="lab-track-line">xAI &amp; Aerospace · Days 61–90</p>
+    <p class="lab-tagline">Explore Rust-powered content-addressed indexing across multi-device archives.</p>
+    <div class="lab-tags"><span class="lab-tag">rust</span><span class="lab-tag">indexing</span><span class="lab-tag">local-first</span><span class="lab-tag">storage</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 1 ref</span>
+      <a href="/labs/high-throughput-data-indexing/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="54" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="in-sprint" data-phase="days-1-30" data-level="starter" data-time="medium" data-tags="huggingface transformers oss inference" data-vendors="Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 54</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/hf-transformers-studio/">Transformers Core Pipeline Lab</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 1–30</p>
+    <p class="lab-tagline">Load open-weight models, tokenizers, and pipelines cleanly on CPU or GPU.</p>
+    <div class="lab-tags"><span class="lab-tag">huggingface</span><span class="lab-tag">transformers</span><span class="lab-tag">oss</span><span class="lab-tag">inference</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 2 hours · 2 refs</span>
+      <a href="/labs/hf-transformers-studio/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="55" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="in-sprint" data-phase="days-1-30" data-level="explorer" data-time="medium" data-tags="huggingface smolagents agents python" data-vendors="Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 55</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/hf-smolagents-lab/">SmolAgents Code-First Agents</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 1–30</p>
+    <p class="lab-tagline">Build minimal, inspectable Python agents that reason and compose tools cleanly.</p>
+    <div class="lab-tags"><span class="lab-tag">huggingface</span><span class="lab-tag">smolagents</span><span class="lab-tag">agents</span><span class="lab-tag">python</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/hf-smolagents-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="56" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="huggingface diffusers image pipelines" data-vendors="Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 56</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/hf-diffusers-visual-lab/">Diffusers Visual Generation Lab</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 31–60</p>
+    <p class="lab-tagline">Understand denoising schedulers, pipelines, and deterministic seed control.</p>
+    <div class="lab-tags"><span class="lab-tag">huggingface</span><span class="lab-tag">diffusers</span><span class="lab-tag">image</span><span class="lab-tag">pipelines</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 3 hours · 1 ref</span>
+      <a href="/labs/hf-diffusers-visual-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="57" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="coming-soon" data-phase="days-31-60" data-level="starter" data-time="short" data-tags="gradio ui demos python" data-vendors="Gradio Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 57</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/hf-gradio-interactive-apps/">Gradio Interactive AI Demos</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 31–60</p>
+    <p class="lab-tagline">Turn Python pipelines into clean, shareable interactive web interfaces fast.</p>
+    <div class="lab-tags"><span class="lab-tag">gradio</span><span class="lab-tag">ui</span><span class="lab-tag">demos</span><span class="lab-tag">python</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 90 minutes · 1 ref</span>
+      <a href="/labs/hf-gradio-interactive-apps/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="58" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="huggingface datasets arrow curation" data-vendors="Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 58</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/hf-datasets-curation/">Datasets Curation &amp; Streaming</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 31–60</p>
+    <p class="lab-tagline">Stream Apache Arrow datasets, deduplicate records, and version clean splits.</p>
+    <div class="lab-tags"><span class="lab-tag">huggingface</span><span class="lab-tag">datasets</span><span class="lab-tag">arrow</span><span class="lab-tag">curation</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/hf-datasets-curation/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="59" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="huggingface peft lora finetune" data-vendors="Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 59</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/hf-peft-lora-finetune/">PEFT &amp; LoRA Fine-Tuning Lab</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 31–60</p>
+    <p class="lab-tagline">Adapt open models efficiently with low-rank adapters and quantized checkpoints.</p>
+    <div class="lab-tags"><span class="lab-tag">huggingface</span><span class="lab-tag">peft</span><span class="lab-tag">lora</span><span class="lab-tag">finetune</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/hf-peft-lora-finetune/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="60" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="coming-soon" data-phase="days-61-90" data-level="pilot" data-time="long" data-tags="huggingface trl dpo alignment" data-vendors="Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 60</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/hf-trl-alignment-lab/">TRL Alignment &amp; DPO Lab</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 61–90</p>
+    <p class="lab-tagline">Explore supervised fine-tuning and preference optimization on small open models.</p>
+    <div class="lab-tags"><span class="lab-tag">huggingface</span><span class="lab-tag">trl</span><span class="lab-tag">dpo</span><span class="lab-tag">alignment</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 4 hours · 1 ref</span>
+      <a href="/labs/hf-trl-alignment-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="61" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="coming-soon" data-phase="days-61-90" data-level="navigator" data-time="medium" data-tags="vllm serving paged-attention latency" data-vendors="vLLM">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 61</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/vllm-high-throughput-serving/">vLLM PagedAttention Serving</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 61–90</p>
+    <p class="lab-tagline">Serve open models with continuous batching and KV-cache throughput profiling.</p>
+    <div class="lab-tags"><span class="lab-tag">vllm</span><span class="lab-tag">serving</span><span class="lab-tag">paged-attention</span><span class="lab-tag">latency</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/vllm-high-throughput-serving/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="62" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="coming-soon" data-phase="days-61-90" data-level="navigator" data-time="medium" data-tags="huggingface tgi containers metrics" data-vendors="Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 62</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/hf-tgi-production-lab/">Text Generation Inference Lab</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 61–90</p>
+    <p class="lab-tagline">Deploy containerized open-weight endpoints with health probes and token limits.</p>
+    <div class="lab-tags"><span class="lab-tag">huggingface</span><span class="lab-tag">tgi</span><span class="lab-tag">containers</span><span class="lab-tag">metrics</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 1 ref</span>
+      <a href="/labs/hf-tgi-production-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-lemon" data-seq="63" data-domain="huggingface-oss" data-track="huggingface-oss" data-legacy="huggingface-oss" data-ecosystem="Hugging Face" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="huggingface leaderboards evals benchmarks" data-vendors="Hugging Face">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 63</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/hf-open-eval-leaderboards/">Open Eval Leaderboard Design</a></h3>
+    <p class="lab-track-line">Hugging Face · Days 61–90</p>
+    <p class="lab-tagline">Audit benchmark contamination, prompt formatting, and confidence intervals.</p>
+    <div class="lab-tags"><span class="lab-tag">huggingface</span><span class="lab-tag">leaderboards</span><span class="lab-tag">evals</span><span class="lab-tag">benchmarks</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 2 refs</span>
+      <a href="/labs/hf-open-eval-leaderboards/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="64" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="nvidia nim containers inference" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 64</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/nvidia-nim-deploy-lab/">NVIDIA NIM Deployment Studio</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 1–30</p>
+    <p class="lab-tagline">Package and serve optimized inference containers with OpenAI-compatible APIs.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">nim</span><span class="lab-tag">containers</span><span class="lab-tag">inference</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 2 refs</span>
+      <a href="/labs/nvidia-nim-deploy-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="65" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="in-sprint" data-phase="days-1-30" data-level="explorer" data-time="medium" data-tags="nvidia nemo guardrails safety" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 65</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/nvidia-nemo-guardrails/">NeMo Guardrails Safety Rails</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 1–30</p>
+    <p class="lab-tagline">Add programmable input, dialog, retrieval, and output rails to agent apps.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">nemo</span><span class="lab-tag">guardrails</span><span class="lab-tag">safety</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/nvidia-nemo-guardrails/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="66" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="nvidia nemo asr tts" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 66</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/nvidia-nemo-speech-llm/">NeMo Speech &amp; LLM Framework</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 31–60</p>
+    <p class="lab-tagline">Train and customize ASR, TTS, and language pipelines inside one modular toolkit.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">nemo</span><span class="lab-tag">asr</span><span class="lab-tag">tts</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/nvidia-nemo-speech-llm/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="67" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="coming-soon" data-phase="days-31-60" data-level="pilot" data-time="long" data-tags="nvidia tensorrt fp8 optimization" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 67</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/nvidia-tensorrt-llm/">TensorRT-LLM Optimization Lab</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 31–60</p>
+    <p class="lab-tagline">Benchmark FP8/INT4 quantization, in-flight batching, and kernel fusion.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">tensorrt</span><span class="lab-tag">fp8</span><span class="lab-tag">optimization</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 4 hours · 1 ref</span>
+      <a href="/labs/nvidia-tensorrt-llm/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="68" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="long" data-tags="nvidia cuda gpu kernels" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 68</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/nvidia-cuda-samples-lab/">CUDA Parallel Basics Lab</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 31–60</p>
+    <p class="lab-tagline">Trace threads, blocks, shared memory, and coalesced reads in real GPU kernels.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">cuda</span><span class="lab-tag">gpu</span><span class="lab-tag">kernels</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 4 hours · 1 ref</span>
+      <a href="/labs/nvidia-cuda-samples-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="69" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="nvidia triton serving ensembles" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 69</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/nvidia-triton-inference/">Triton Inference Server Lab</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 31–60</p>
+    <p class="lab-tagline">Serve multi-framework model ensembles with dynamic batching and GPU metrics.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">triton</span><span class="lab-tag">serving</span><span class="lab-tag">ensembles</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/nvidia-triton-inference/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="70" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="coming-soon" data-phase="days-61-90" data-level="pilot" data-time="long" data-tags="nvidia bionemo biology science" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 70</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/nvidia-bionemo-applied-sci/">BioNeMo Life Sciences Lab</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 61–90</p>
+    <p class="lab-tagline">Explore open biomolecular modeling workflows for protein and sequence research.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">bionemo</span><span class="lab-tag">biology</span><span class="lab-tag">science</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 4 hours · 1 ref</span>
+      <a href="/labs/nvidia-bionemo-applied-sci/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="71" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="coming-soon" data-phase="days-61-90" data-level="pilot" data-time="long" data-tags="nvidia isaac robotics simulation" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 71</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/nvidia-isaac-physical-ai/">Isaac Lab Physical AI &amp; Robotics</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 61–90</p>
+    <p class="lab-tagline">Study GPU-accelerated robot learning, sim-to-real transfer, and sensor loops.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">isaac</span><span class="lab-tag">robotics</span><span class="lab-tag">simulation</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 4 hours · 1 ref</span>
+      <a href="/labs/nvidia-isaac-physical-ai/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="72" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="nvidia rapids cudf dataframes" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 72</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/nvidia-rapids-cudf-lab/">RAPIDS cuDF Data Acceleration</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 61–90</p>
+    <p class="lab-tagline">Accelerate dataframe joins, filters, and Spark pipelines directly on GPUs.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">rapids</span><span class="lab-tag">cudf</span><span class="lab-tag">dataframes</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 2 refs</span>
+      <a href="/labs/nvidia-rapids-cudf-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-mint" data-seq="73" data-domain="nvidia-infra" data-track="nvidia-infra" data-legacy="nvidia-infra" data-ecosystem="NVIDIA" data-status="coming-soon" data-phase="days-61-90" data-level="pilot" data-time="long" data-tags="nvidia megatron distributed training" data-vendors="NVIDIA">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 73</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/nvidia-megatron-lm-scale/">Megatron-LM Distributed Scale</a></h3>
+    <p class="lab-track-line">NVIDIA · Days 61–90</p>
+    <p class="lab-tagline">Map tensor, pipeline, and data parallelism across multi-node GPU training runs.</p>
+    <div class="lab-tags"><span class="lab-tag">nvidia</span><span class="lab-tag">megatron</span><span class="lab-tag">distributed</span><span class="lab-tag">training</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 4 hours · 1 ref</span>
+      <a href="/labs/nvidia-megatron-lm-scale/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="74" data-domain="ibm-quantum" data-track="ibm-quantum" data-legacy="ibm-quantum" data-ecosystem="IBM &amp; Qiskit" data-status="in-sprint" data-phase="days-1-30" data-level="starter" data-time="medium" data-tags="ibm docling pdf parsing" data-vendors="IBM Docling">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 74</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/ibm-docling-document-ai/">Docling Document Parsing Lab</a></h3>
+    <p class="lab-track-line">IBM &amp; Qiskit · Days 1–30</p>
+    <p class="lab-tagline">Convert complex PDFs, tables, and slides into clean, grounded Markdown and JSON.</p>
+    <div class="lab-tags"><span class="lab-tag">ibm</span><span class="lab-tag">docling</span><span class="lab-tag">pdf</span><span class="lab-tag">parsing</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 2 hours · 2 refs</span>
+      <a href="/labs/ibm-docling-document-ai/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="75" data-domain="ibm-quantum" data-track="ibm-quantum" data-legacy="ibm-quantum" data-ecosystem="IBM &amp; Qiskit" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="ibm granite open-weights rag" data-vendors="IBM">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 75</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/ibm-granite-open-models/">IBM Granite Open Models Lab</a></h3>
+    <p class="lab-track-line">IBM &amp; Qiskit · Days 31–60</p>
+    <p class="lab-tagline">Evaluate transparent open Granite language models for code, RAG, and tool use.</p>
+    <div class="lab-tags"><span class="lab-tag">ibm</span><span class="lab-tag">granite</span><span class="lab-tag">open-weights</span><span class="lab-tag">rag</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/ibm-granite-open-models/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="76" data-domain="ibm-quantum" data-track="ibm-quantum" data-legacy="ibm-quantum" data-ecosystem="IBM &amp; Qiskit" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="ibm granite safety guardrails" data-vendors="IBM">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 76</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/ibm-granite-guardian/">Granite Guardian Risk Checks</a></h3>
+    <p class="lab-track-line">IBM &amp; Qiskit · Days 31–60</p>
+    <p class="lab-tagline">Score groundedness, prompt safety, and policy risks with small guard models.</p>
+    <div class="lab-tags"><span class="lab-tag">ibm</span><span class="lab-tag">granite</span><span class="lab-tag">safety</span><span class="lab-tag">guardrails</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/ibm-granite-guardian/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="77" data-domain="ibm-quantum" data-track="ibm-quantum" data-legacy="ibm-quantum" data-ecosystem="IBM &amp; Qiskit" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="ibm time-series forecasting tsfm" data-vendors="IBM">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 77</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/ibm-granite-tsfm/">Granite Time-Series Foundation</a></h3>
+    <p class="lab-track-line">IBM &amp; Qiskit · Days 31–60</p>
+    <p class="lab-tagline">Forecast telemetry, load curves, and seasonal metrics with open time-series models.</p>
+    <div class="lab-tags"><span class="lab-tag">ibm</span><span class="lab-tag">time-series</span><span class="lab-tag">forecasting</span><span class="lab-tag">tsfm</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/ibm-granite-tsfm/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="78" data-domain="ibm-quantum" data-track="ibm-quantum" data-legacy="ibm-quantum" data-ecosystem="IBM &amp; Qiskit" data-status="coming-soon" data-phase="days-61-90" data-level="navigator" data-time="medium" data-tags="ibm beeai agents orchestration" data-vendors="IBM">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 78</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/ibm-beeai-framework/">BeeAI Multi-Agent Framework</a></h3>
+    <p class="lab-track-line">IBM &amp; Qiskit · Days 61–90</p>
+    <p class="lab-tagline">Build composable agent workflows with typed tools, memory, and observability.</p>
+    <div class="lab-tags"><span class="lab-tag">ibm</span><span class="lab-tag">beeai</span><span class="lab-tag">agents</span><span class="lab-tag">orchestration</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/ibm-beeai-framework/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="79" data-domain="ibm-quantum" data-track="ibm-quantum" data-legacy="ibm-quantum" data-ecosystem="IBM &amp; Qiskit" data-status="coming-soon" data-phase="days-61-90" data-level="navigator" data-time="medium" data-tags="ibm mcp gateway governance" data-vendors="IBM MCP">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 79</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/ibm-mcp-context-forge/">IBM MCP Context Forge Gateway</a></h3>
+    <p class="lab-track-line">IBM &amp; Qiskit · Days 61–90</p>
+    <p class="lab-tagline">Federate, govern, and observe multiple MCP tool servers behind one gateway.</p>
+    <div class="lab-tags"><span class="lab-tag">ibm</span><span class="lab-tag">mcp</span><span class="lab-tag">gateway</span><span class="lab-tag">governance</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 1 ref</span>
+      <a href="/labs/ibm-mcp-context-forge/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="80" data-domain="ibm-quantum" data-track="ibm-quantum" data-legacy="ibm-quantum" data-ecosystem="IBM &amp; Qiskit" data-status="coming-soon" data-phase="days-61-90" data-level="starter" data-time="medium" data-tags="ibm qiskit quantum circuits" data-vendors="IBM Qiskit">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 80</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/ibm-qiskit-quantum-intro/">Qiskit Quantum Circuits Lab</a></h3>
+    <p class="lab-track-line">IBM &amp; Qiskit · Days 61–90</p>
+    <p class="lab-tagline">Build, simulate, and visualize qubits, entanglement, and Bell states locally.</p>
+    <div class="lab-tags"><span class="lab-tag">ibm</span><span class="lab-tag">qiskit</span><span class="lab-tag">quantum</span><span class="lab-tag">circuits</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 3 hours · 1 ref</span>
+      <a href="/labs/ibm-qiskit-quantum-intro/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-sky" data-seq="81" data-domain="ibm-quantum" data-track="ibm-quantum" data-legacy="ibm-quantum" data-ecosystem="IBM &amp; Qiskit" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="ibm instructlab watsonx taxonomy" data-vendors="IBM">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 81</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/ibm-instructlab-watsonx/">InstructLab &amp; watsonx SDK Lab</a></h3>
+    <p class="lab-track-line">IBM &amp; Qiskit · Days 61–90</p>
+    <p class="lab-tagline">Organize taxonomy-driven synthetic data and clean model-adaptation scripts.</p>
+    <div class="lab-tags"><span class="lab-tag">ibm</span><span class="lab-tag">instructlab</span><span class="lab-tag">watsonx</span><span class="lab-tag">taxonomy</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 2 refs</span>
+      <a href="/labs/ibm-instructlab-watsonx/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="82" data-domain="aws-bedrock" data-track="aws-bedrock" data-legacy="aws-bedrock" data-ecosystem="Amazon AWS" data-status="in-sprint" data-phase="days-1-30" data-level="explorer" data-time="medium" data-tags="aws bedrock rag guardrails" data-vendors="Amazon Web Services">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 82</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/aws-bedrock-agents-studio/">Amazon Bedrock Samples Studio</a></h3>
+    <p class="lab-track-line">Amazon AWS · Days 1–30</p>
+    <p class="lab-tagline">Explore foundation model invocation, knowledge bases, and safety guardrails on AWS.</p>
+    <div class="lab-tags"><span class="lab-tag">aws</span><span class="lab-tag">bedrock</span><span class="lab-tag">rag</span><span class="lab-tag">guardrails</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 3 hours · 2 refs</span>
+      <a href="/labs/aws-bedrock-agents-studio/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="83" data-domain="aws-bedrock" data-track="aws-bedrock" data-legacy="aws-bedrock" data-ecosystem="Amazon AWS" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="aws strands agents python" data-vendors="Amazon Web Services">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 83</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/aws-strands-agents-lab/">AWS Strands Agents SDK Lab</a></h3>
+    <p class="lab-track-line">Amazon AWS · Days 1–30</p>
+    <p class="lab-tagline">Build model-driven Python agents with native tool orchestration and MCP support.</p>
+    <div class="lab-tags"><span class="lab-tag">aws</span><span class="lab-tag">strands</span><span class="lab-tag">agents</span><span class="lab-tag">python</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 1 ref</span>
+      <a href="/labs/aws-strands-agents-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="84" data-domain="aws-bedrock" data-track="aws-bedrock" data-legacy="aws-bedrock" data-ecosystem="Amazon AWS" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="aws mcp iac docs" data-vendors="Amazon Web Services MCP">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 84</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/aws-labs-mcp-servers/">AWS Open-Source MCP Servers</a></h3>
+    <p class="lab-track-line">Amazon AWS · Days 31–60</p>
+    <p class="lab-tagline">Inspect official AWS MCP servers for docs search, IaC validation, and read-only ops.</p>
+    <div class="lab-tags"><span class="lab-tag">aws</span><span class="lab-tag">mcp</span><span class="lab-tag">iac</span><span class="lab-tag">docs</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/aws-labs-mcp-servers/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="85" data-domain="aws-bedrock" data-track="aws-bedrock" data-legacy="aws-bedrock" data-ecosystem="Amazon AWS" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="aws cdk iac typescript" data-vendors="Amazon Web Services">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 85</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/aws-cdk-iac-blueprints/">AWS CDK Infrastructure Lab</a></h3>
+    <p class="lab-track-line">Amazon AWS · Days 31–60</p>
+    <p class="lab-tagline">Define repeatable serverless and AI stacks in TypeScript with snapshot tests.</p>
+    <div class="lab-tags"><span class="lab-tag">aws</span><span class="lab-tag">cdk</span><span class="lab-tag">iac</span><span class="lab-tag">typescript</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/aws-cdk-iac-blueprints/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="86" data-domain="aws-bedrock" data-track="aws-bedrock" data-legacy="aws-bedrock" data-ecosystem="Amazon AWS" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="aws sam lambda serverless" data-vendors="Amazon Web Services">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 86</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/aws-sam-serverless-lab/">AWS SAM Serverless Workflows</a></h3>
+    <p class="lab-track-line">Amazon AWS · Days 31–60</p>
+    <p class="lab-tagline">Test Lambda handlers, event payloads, and API routes locally before packaging.</p>
+    <div class="lab-tags"><span class="lab-tag">aws</span><span class="lab-tag">sam</span><span class="lab-tag">lambda</span><span class="lab-tag">serverless</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/aws-sam-serverless-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="87" data-domain="aws-bedrock" data-track="aws-bedrock" data-legacy="aws-bedrock" data-ecosystem="Amazon AWS" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="aws amazon-connect ccp webrtc" data-vendors="Amazon Web Services">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 87</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/aws-connect-streams-js/">Amazon Connect Streams JS Lab</a></h3>
+    <p class="lab-track-line">Amazon AWS · Days 31–60</p>
+    <p class="lab-tagline">Embed custom agent contact control panels and handle real-time voice state events.</p>
+    <div class="lab-tags"><span class="lab-tag">aws</span><span class="lab-tag">amazon-connect</span><span class="lab-tag">ccp</span><span class="lab-tag">webrtc</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/aws-connect-streams-js/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="88" data-domain="aws-bedrock" data-track="aws-bedrock" data-legacy="aws-bedrock" data-ecosystem="Amazon AWS" data-status="coming-soon" data-phase="days-61-90" data-level="starter" data-time="medium" data-tags="aws amplify frontend typescript" data-vendors="Amazon Web Services">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 88</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/aws-amplify-web-apps/">AWS Amplify Full-Stack Lab</a></h3>
+    <p class="lab-track-line">Amazon AWS · Days 61–90</p>
+    <p class="lab-tagline">Wire clean TypeScript frontends to cloud auth, APIs, and preview branches.</p>
+    <div class="lab-tags"><span class="lab-tag">aws</span><span class="lab-tag">amplify</span><span class="lab-tag">frontend</span><span class="lab-tag">typescript</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 2 hours · 1 ref</span>
+      <a href="/labs/aws-amplify-web-apps/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="89" data-domain="aws-bedrock" data-track="aws-bedrock" data-legacy="aws-bedrock" data-ecosystem="Amazon AWS" data-status="coming-soon" data-phase="days-61-90" data-level="navigator" data-time="medium" data-tags="aws opentelemetry tracing metrics" data-vendors="Amazon Web Services OpenTelemetry">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 89</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/aws-otel-observability/">AWS OpenTelemetry Collector</a></h3>
+    <p class="lab-track-line">Amazon AWS · Days 61–90</p>
+    <p class="lab-tagline">Export unified vendor-neutral traces and metrics from serverless and container apps.</p>
+    <div class="lab-tags"><span class="lab-tag">aws</span><span class="lab-tag">opentelemetry</span><span class="lab-tag">tracing</span><span class="lab-tag">metrics</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 1 ref</span>
+      <a href="/labs/aws-otel-observability/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-peach" data-seq="90" data-domain="aws-bedrock" data-track="aws-bedrock" data-legacy="aws-bedrock" data-ecosystem="Amazon AWS" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="aws bedrock safety redaction" data-vendors="Amazon Web Services">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 90</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/aws-bedrock-eval-guardrails/">Bedrock Guardrail Verification</a></h3>
+    <p class="lab-track-line">Amazon AWS · Days 61–90</p>
+    <p class="lab-tagline">Test topic filters, PII redaction, and grounding checks with repeatable fixtures.</p>
+    <div class="lab-tags"><span class="lab-tag">aws</span><span class="lab-tag">bedrock</span><span class="lab-tag">safety</span><span class="lab-tag">redaction</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/aws-bedrock-eval-guardrails/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-blush" data-seq="91" data-domain="microsoft-foundry-azure" data-track="microsoft-foundry-azure" data-legacy="microsoft-foundry-azure" data-ecosystem="Microsoft Azure" data-status="in-sprint" data-phase="days-1-30" data-level="explorer" data-time="medium" data-tags="azure foundry agents evals" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 91</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/ms-foundry-samples-lab/">Azure AI Foundry Samples Lab</a></h3>
+    <p class="lab-track-line">Microsoft Azure · Days 1–30</p>
+    <p class="lab-tagline">Explore model catalogs, evaluation flows, and agent blueprints on Azure AI Foundry.</p>
+    <div class="lab-tags"><span class="lab-tag">azure</span><span class="lab-tag">foundry</span><span class="lab-tag">agents</span><span class="lab-tag">evals</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 3 hours · 2 refs</span>
+      <a href="/labs/ms-foundry-samples-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-blush" data-seq="92" data-domain="microsoft-foundry-azure" data-track="microsoft-foundry-azure" data-legacy="microsoft-foundry-azure" data-ecosystem="Microsoft Azure" data-status="in-sprint" data-phase="days-1-30" data-level="navigator" data-time="medium" data-tags="microsoft agent-framework workflows mcp" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 92</span>
+      <span class="status-badge status-in-sprint">In Sprint</span>
+    </div>
+    <h3><a href="/labs/ms-agent-framework-lab/">Microsoft Agent Framework Lab</a></h3>
+    <p class="lab-track-line">Microsoft Azure · Days 1–30</p>
+    <p class="lab-tagline">Design multi-agent workflows uniting typed tools, telemetry, and human checkpoints.</p>
+    <div class="lab-tags"><span class="lab-tag">microsoft</span><span class="lab-tag">agent-framework</span><span class="lab-tag">workflows</span><span class="lab-tag">mcp</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 2 refs</span>
+      <a href="/labs/ms-agent-framework-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-blush" data-seq="93" data-domain="microsoft-foundry-azure" data-track="microsoft-foundry-azure" data-legacy="microsoft-foundry-azure" data-ecosystem="Microsoft Azure" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="microsoft autogen multi-agent routing" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 93</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/ms-autogen-multi-agent/">AutoGen Multi-Agent Patterns</a></h3>
+    <p class="lab-track-line">Microsoft Azure · Days 31–60</p>
+    <p class="lab-tagline">Prototype collaborative critic-planner-executor loops with explicit stop rules.</p>
+    <div class="lab-tags"><span class="lab-tag">microsoft</span><span class="lab-tag">autogen</span><span class="lab-tag">multi-agent</span><span class="lab-tag">routing</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 3 hours · 1 ref</span>
+      <a href="/labs/ms-autogen-multi-agent/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-blush" data-seq="94" data-domain="microsoft-foundry-azure" data-track="microsoft-foundry-azure" data-legacy="microsoft-foundry-azure" data-ecosystem="Microsoft Azure" data-status="coming-soon" data-phase="days-31-60" data-level="navigator" data-time="medium" data-tags="microsoft semantic-kernel plugins dotnet" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 94</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/ms-semantic-kernel-lab/">Semantic Kernel Orchestration</a></h3>
+    <p class="lab-track-line">Microsoft Azure · Days 31–60</p>
+    <p class="lab-tagline">Compose plugins, filters, and memory connectors in Python and .NET.</p>
+    <div class="lab-tags"><span class="lab-tag">microsoft</span><span class="lab-tag">semantic-kernel</span><span class="lab-tag">plugins</span><span class="lab-tag">dotnet</span></div>
+    <div class="lab-card-foot">
+      <span>navigator · 2 hours · 1 ref</span>
+      <a href="/labs/ms-semantic-kernel-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-blush" data-seq="95" data-domain="microsoft-foundry-azure" data-track="microsoft-foundry-azure" data-legacy="microsoft-foundry-azure" data-ecosystem="Microsoft Azure" data-status="coming-soon" data-phase="days-31-60" data-level="pilot" data-time="medium" data-tags="azure aks kubernetes containers" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 95</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/azure-aks-cloud-native/">Azure AKS Cloud-Native AI Lab</a></h3>
+    <p class="lab-track-line">Microsoft Azure · Days 31–60</p>
+    <p class="lab-tagline">Run containerized inference APIs on Kubernetes with autoscaling and health probes.</p>
+    <div class="lab-tags"><span class="lab-tag">azure</span><span class="lab-tag">aks</span><span class="lab-tag">kubernetes</span><span class="lab-tag">containers</span></div>
+    <div class="lab-card-foot">
+      <span>pilot · 3 hours · 1 ref</span>
+      <a href="/labs/azure-aks-cloud-native/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-blush" data-seq="96" data-domain="microsoft-foundry-azure" data-track="microsoft-foundry-azure" data-legacy="microsoft-foundry-azure" data-ecosystem="Microsoft Azure" data-status="coming-soon" data-phase="days-31-60" data-level="explorer" data-time="medium" data-tags="azure bicep iac templates" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 96</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/azure-bicep-iac-lab/">Azure Bicep IaC Templates</a></h3>
+    <p class="lab-track-line">Microsoft Azure · Days 31–60</p>
+    <p class="lab-tagline">Author modular, linted Azure infrastructure with zero drift across environments.</p>
+    <div class="lab-tags"><span class="lab-tag">azure</span><span class="lab-tag">bicep</span><span class="lab-tag">iac</span><span class="lab-tag">templates</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/azure-bicep-iac-lab/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-blush" data-seq="97" data-domain="microsoft-foundry-azure" data-track="microsoft-foundry-azure" data-legacy="microsoft-foundry-azure" data-ecosystem="Microsoft Azure" data-status="coming-soon" data-phase="days-61-90" data-level="starter" data-time="short" data-tags="azure azd cli devops" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 97</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/azure-azd-developer-cli/">Azure Developer CLI (azd) Flow</a></h3>
+    <p class="lab-track-line">Microsoft Azure · Days 61–90</p>
+    <p class="lab-tagline">Standardize project scaffolding, env variables, and reproducible teardown hooks.</p>
+    <div class="lab-tags"><span class="lab-tag">azure</span><span class="lab-tag">azd</span><span class="lab-tag">cli</span><span class="lab-tag">devops</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 90 minutes · 1 ref</span>
+      <a href="/labs/azure-azd-developer-cli/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-blush" data-seq="98" data-domain="microsoft-foundry-azure" data-track="microsoft-foundry-azure" data-legacy="microsoft-foundry-azure" data-ecosystem="Microsoft Azure" data-status="coming-soon" data-phase="days-61-90" data-level="explorer" data-time="medium" data-tags="azure python identity zero-trust" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 98</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/azure-sdk-python-identity/">Azure Python SDK &amp; Zero-Trust</a></h3>
+    <p class="lab-track-line">Microsoft Azure · Days 61–90</p>
+    <p class="lab-tagline">Replace static API keys with managed identities and scoped RBAC tokens.</p>
+    <div class="lab-tags"><span class="lab-tag">azure</span><span class="lab-tag">python</span><span class="lab-tag">identity</span><span class="lab-tag">zero-trust</span></div>
+    <div class="lab-card-foot">
+      <span>explorer · 2 hours · 1 ref</span>
+      <a href="/labs/azure-sdk-python-identity/">View blueprint →</a>
+    </div>
+  </article><article class="lab-card-99 edge-blush" data-seq="99" data-domain="microsoft-foundry-azure" data-track="microsoft-foundry-azure" data-legacy="microsoft-foundry-azure" data-ecosystem="Microsoft Azure" data-status="coming-soon" data-phase="days-61-90" data-level="starter" data-time="short" data-tags="azure samples starters agents" data-vendors="Microsoft">
+    <div class="lab-card-top">
+      <span class="lab-num">LAB 99</span>
+      <span class="status-badge status-coming-soon">Coming Soon</span>
+    </div>
+    <h3><a href="/labs/azure-get-started-ai-agents/">Foundry Agent Starter Blueprints</a></h3>
+    <p class="lab-track-line">Microsoft Azure · Days 61–90</p>
+    <p class="lab-tagline">Clone clean starter templates for grounded Q&amp;A, tool use, and trace inspection.</p>
+    <div class="lab-tags"><span class="lab-tag">azure</span><span class="lab-tag">samples</span><span class="lab-tag">starters</span><span class="lab-tag">agents</span></div>
+    <div class="lab-card-foot">
+      <span>starter · 90 minutes · 1 ref</span>
+      <a href="/labs/azure-get-started-ai-agents/">View blueprint →</a>
+    </div>
+  </article></div>
+    </section></main>
   <aside class="dock" id="dock" aria-label="Utility dock" data-pagefind-ignore>
     <div class="dock-tabs" role="tablist" aria-label="Dock">
       <button type="button" role="tab" data-dock-tab="switcher" aria-selected="true">Labs</button>
